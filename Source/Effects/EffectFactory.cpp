@@ -142,7 +142,7 @@ namespace
     {
     public:
         // Map display names to the BinaryData symbol names generated from the
-        // IR filenames in lib/FxmeFX/Source/Cab/IR/.
+        // IR filenames in FxmeFX Source/Cab/IR/.
         static constexpr std::pair<const char*, const char*> kIRs[] = {
             { "2off-pres5",                           "_2offpres5_wav"                      },
             { "Allure 67 Brit Greenback",              "Allure_67_Brit_Greenback_wav"         },
@@ -194,7 +194,7 @@ namespace
     {
     public:
         // Map display names to BinaryData symbols from
-        // lib/FxmeFX/Source/ConvolReverb/ir/. Same order as FxmeFX's own
+        // FxmeFX Source/ConvolReverb/ir/. Same order as FxmeFX's own
         // ConvolReverb plugin: the IR parameter is an index, and the
         // effect's module presets (shared with that plugin) store it.
         // The first three are recorded as mid / side and are decoded to

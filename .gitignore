@@ -28,3 +28,7 @@ Thumbs.db
 
 *.code-workspace
 
+
+# Dependencies are sibling clones or FetchContent pins (cmake/Dependencies.cmake),
+# never submodules: keep a stray lib/ checkout out of the index.
+/lib/

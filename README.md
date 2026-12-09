@@ -572,15 +572,17 @@ Unzip and copy `MechanOdd.vst3` into your VST3 folder (`~/.vst3` on Linux, `C:\P
 
 ## Building
 
-Prerequisites: JUCE 8 (8.0.12 is what CI builds against), CMake ≥ 3.22, a C++17 compiler. JUCE is expected as a sibling directory of this repository (`../JUCE`), and the submodules must be checked out recursively:
-
-```bash
-git submodule update --init --recursive
-```
+Prerequisites: CMake ≥ 3.22, a C++17 compiler, git. The dependencies (JUCE 9, [FxmeTools](https://github.com/odoare/FxmeTools) and [FxmeFX](https://github.com/odoare/FxmeFX)) are pinned in `cmake/Dependencies.cmake`. There are no submodules: CMake uses a sibling clone (`../JUCE`, `../FxmeTools`, `../FxmeFX`) when there is one, and otherwise downloads the pinned commit. The configure step prints which one it took for each.
 
 ```bash
 cmake -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release
+```
+
+For a release, ignore the sibling clones and build from the pins only:
+
+```bash
+cmake -B build -DCMAKE_BUILD_TYPE=Release -DFXME_USE_SIBLINGS=OFF
 ```
 
 The embedded binary-data target holds the impulse-response WAVs and is memory-hungry to compile, so it is worth building it on its own first and keeping the parallelism low for the rest:

@@ -20,14 +20,10 @@ project(MechanOdd VERSION 0.1.0 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# JUCE is expected as a sibling of this repo, mirroring the FxmeFX layout:
-#   ../JUCE/   (juce-framework/JUCE checkout)
-add_subdirectory(../JUCE JUCE)
-
-# FxmeTools (shared GUI controls, look-and-feel, DSP, and the WDL convolution
-# engine) ships inside the FxmeFX submodule. Including its .cmake registers the
-# `FxmeTools` JUCE module and the fxmetools_attach() helper.
-include(${CMAKE_CURRENT_SOURCE_DIR}/lib/FxmeFX/lib/FxmeTools/cmake/FxmeTools.cmake)
+# JUCE, FxmeTools and FxmeFX: sibling clones (../JUCE, ...) or the pinned
+# commits; sets JUCE_DIR, FXMETOOLS_DIR and FXMEFX_DIR, adds JUCE and
+# includes FxmeTools.cmake (the module, FxmeCore, fxmetools_attach()).
+include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/Dependencies.cmake)
 
 juce_add_plugin(MechanOdd
     COMPANY_NAME                "FX-Mechanics"
@@ -79,12 +75,12 @@ target_include_directories(MechanOdd PRIVATE ${MECHANODD_INCLUDE_DIRS})
 # lands on the include path via the FxmeCommonBinaryData target. Registering and
 # linking it is what every FxmeFX plugin CMakeLists does; without it the build
 # fails on all platforms with "'FxmeCommonBinaryData.h' file not found".
-include(${CMAKE_CURRENT_SOURCE_DIR}/lib/FxmeFX/Source/Common/CommonAssets.cmake)
+include(${FXMEFX_DIR}/Source/Common/CommonAssets.cmake)
 target_link_libraries(MechanOdd PRIVATE FxmeCommonBinaryData)
 set(FXMEFX_EFFECTS StereoDelay Tube Equalizer Oct VuMeter Compressor Limiter Transient Cab ConvolReverb)
 set(FXMEFX_ASSETS "")
 foreach(_fx IN LISTS FXMEFX_EFFECTS)
-    set(_fxdir ${CMAKE_CURRENT_SOURCE_DIR}/lib/FxmeFX/Source/${_fx})
+    set(_fxdir ${FXMEFX_DIR}/Source/${_fx})
     file(GLOB _fxsrcs ${_fxdir}/*.cpp)
     list(FILTER _fxsrcs EXCLUDE REGEX "(PluginProcessor|PluginEditor|PdMain)\\.cpp$")
     target_sources(MechanOdd PRIVATE ${_fxsrcs})
@@ -108,7 +104,7 @@ list(APPEND FXMEFX_ASSETS ${MECHANODD_ASSETS})
 # namespace (FxmeModulePresets); also defines FXMEFX_HAS_MODULE_PRESETS. The
 # effects' user presets live in FX-Mechanics/Modules/<Effect>/Presets, shared
 # with FxmeFX's own plugins. VuMeter is a helper, not a slot effect.
-include(${CMAKE_CURRENT_SOURCE_DIR}/lib/FxmeFX/cmake/FxmeModulePresets.cmake)
+include(${FXMEFX_DIR}/cmake/FxmeModulePresets.cmake)
 fxmefx_add_module_presets(MechanOdd
     StereoDelay Tube Equalizer Oct Compressor Limiter Transient Cab ConvolReverb)
 
