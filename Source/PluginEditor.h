@@ -18,6 +18,7 @@
 #include "GlobalPanel.h"
 #include "OutputMeter.h"
 #include "Theme.h"
+#include "MechanOddVersion.h"   // generated: MECHANODD_VERSION_DISPLAY
 #include "AppSettings.h"
 
 // TabbedComponent that paints the shared StrinGO gradient behind every tab
@@ -55,7 +56,7 @@ private:
     // stereo meter), the global presets ("..." opens the browser), the gear
     // for the global settings and the help, then the version.
     fxme::TopBar topBar { MechanOddTheme::displayName, MechanOddTheme::tagline,
-                          JucePlugin_VersionString, logoImage() };
+                          MECHANODD_VERSION_DISPLAY, logoImage() };
     fxme::FxmeSlider outputSlider;
     OutputMeter outputMeter { audioProcessor };
     fxme::PresetBarComponent presetBar { audioProcessor.getPresetManager() };

@@ -1,0 +1,114 @@
+# Changelog
+
+All notable changes to MechanOdd. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
+[Semantic Versioning](https://semver.org/).
+
+To release: rename `[Unreleased]` to `[X.Y.Z] - YYYY-MM-DD`, start a new empty
+`[Unreleased]` above it, commit, then tag `vX.Y.Z`. The version comes from the
+tag alone (`cmake/Version.cmake`). The release workflow publishes that section
+as the release notes, and stops before building if the tag has no section
+here (`.github/changelog-notes.sh`).
+
+## [Unreleased]
+
+### Added
+
+- **A top bar** in place of the bottom bar: the FX-Mechanics logo, the name,
+  the version and a link to fx-mechanics.com, then the output level, the
+  output meter, the preset bar, a gear (Voices and Portamento) and an info
+  button with an overview of the plugin. The window is 654 pixels high
+  instead of 700, and the tabs keep their size.
+- **A preset browser** ("..." in the preset bar) to load, save, rename and
+  delete presets. It replaces the Presets tab and the L / S buttons.
+- **Presets for each effect.** Each effect in a slot has a preset bar of its
+  own, with the same presets as the effect's FxmeFX plugin: a preset saved in
+  MechanOdd shows up there, in every slot, and the other way round. They live
+  in `FX-Mechanics/Modules/<Effect>/Presets`. Factory presets come with every
+  effect but Tube.
+- **Tooltips** on every control, with a "?" switch in the gear's panel to
+  turn them off (remembered for the whole machine).
+- **From the new FxmeFX effects** (the effects in the slots are now FxmeFX
+  0.6.1's, from 0.4.2):
+  - Limiter: a True Peak mode, which also holds the peaks between samples.
+  - Equalizer: each band can work on the stereo signal, the mid or the side.
+  - Tube: oversampling (Off, 2x, 4x) against aliasing on hard drive.
+  - ConvolReverb: Low Cut and High Cut on the reverb.
+  - Compressor: a high-pass and a low-pass on the detector.
+  - StereoDelay: a Ping-pong switch.
+  - Cab: an IR file of your own on each side, stored in the session.
+
+  All of them are off by default, so existing sessions sound as before.
+
+### Changed
+
+- **User presets move** to `FX-Mechanics/MechanOdd/Presets` (under
+  `~/.config` on Linux, `~/Library/Application Support` on macOS, `%APPDATA%`
+  on Windows). The presets of the old `MechanOdd/Presets` folder are copied
+  there on first run; the old folder is left as it was.
+- **Faster loading.** A plugin instance no longer creates every effect of
+  every slot (eight convolution reverbs, each decoding a 5 s IR): an IR is
+  loaded only once a slot is set to Cab or Reverb, and an effect panel is
+  made only when shown.
+- **The new look of the FxmeFX effects**: an accent colour per effect family,
+  console-style faders, reworked layouts, frequency knobs on a logarithmic
+  scale.
+- The plugin is built with JUCE 9.
+
+### Fixed
+
+- **Cab and Reverb played their IR at the wrong speed** in any session not at
+  44.1 kHz (at 48 kHz, about 1.5 semitones high and 8 % shorter), until
+  another IR was picked. Existing sessions at 48 kHz and above now sound as
+  intended, so different from before.
+- **Three reverb IRs** (Council Chamber, Forest short, Forest long) are
+  recorded as mid / side and were played as left / right, loud and lopsided
+  to the left. Sessions and presets using them sound different, now right.
+- Picking another IR in a Cab or Reverb panel did not update its drawing, and
+  the meters and gain reduction of an effect panel showed nothing.
+- The effects no longer go silent for good, or output NaN, after a bad
+  sample from upstream.
+- Hosts showed version 0.1.0 whatever the release; the version now comes from
+  the release tag.
+
+### Known issues
+
+- Tube's oversampling and the Limiter's True Peak mode delay the effect
+  chain by a few samples without reporting it to the host. Both are off by
+  default.
+
+### For developers
+
+- No more submodules: JUCE, FxmeTools and FxmeFX are sibling clones or the
+  commits pinned in `cmake/Dependencies.cmake` (`-DFXME_USE_SIBLINGS=OFF` for
+  a release build).
+- The version comes from the git tag (`cmake/Version.cmake`), and the release
+  notes from this file.
+
+## [0.3.1] - 2026-08-03
+
+See the [GitHub release](https://github.com/odoare/Mechanodd/releases/tag/v0.3.1).
+
+## [0.3.0] - 2026-07-05
+
+See the [GitHub release](https://github.com/odoare/Mechanodd/releases/tag/v0.3.0).
+
+## [0.2.0] - 2026-07-02
+
+See the [GitHub release](https://github.com/odoare/Mechanodd/releases/tag/v0.2.0).
+
+## [0.1.0] - 2026-06-26
+
+See the [GitHub release](https://github.com/odoare/Mechanodd/releases/tag/v0.1.0).
+
+## [0.0.1] - 2026-06-11
+
+The releases before this file have their notes on the
+[GitHub releases page](https://github.com/odoare/Mechanodd/releases).
+
+[Unreleased]: https://github.com/odoare/Mechanodd/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/odoare/Mechanodd/compare/v0.3.0...v0.3.1
+[0.3.0]: https://github.com/odoare/Mechanodd/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/odoare/Mechanodd/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/odoare/Mechanodd/compare/v0.0.1...v0.1.0
+[0.0.1]: https://github.com/odoare/Mechanodd/releases/tag/v0.0.1

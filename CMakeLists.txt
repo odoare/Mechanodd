@@ -15,7 +15,9 @@ if(APPLE)
     set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "Target architectures")
 endif()
 
-project(MechanOdd VERSION 0.1.0 LANGUAGES C CXX)
+# The version is the git tag's (cmake/Version.cmake), nowhere else.
+include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/Version.cmake)
+project(MechanOdd VERSION ${MECHANODD_VERSION_NUMBER} LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -51,6 +53,15 @@ file(GLOB_RECURSE MECHANODD_SOURCES CONFIGURE_DEPENDS
 )
 
 target_sources(MechanOdd PRIVATE ${MECHANODD_SOURCES})
+
+# The version the window shows, in a generated header (rewritten only when
+# it changes, so a new commit recompiles the editor, not the whole plugin);
+# version.txt for the release workflow (the macOS installer's version, and
+# the check against the tag).
+configure_file(${CMAKE_CURRENT_SOURCE_DIR}/cmake/MechanOddVersion.h.in
+               ${CMAKE_CURRENT_BINARY_DIR}/generated/MechanOddVersion.h @ONLY)
+file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/version.txt "${MECHANODD_VERSION_NUMBER}\n")
+target_include_directories(MechanOdd PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/generated)
 
 # Link the FxmeTools module and compile + expose the WDL convolution engine
 # (used by the reused Cab / ConvolReverb effects and FxmeTools' FirFilter).

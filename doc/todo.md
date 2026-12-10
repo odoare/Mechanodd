@@ -18,8 +18,8 @@ effects. Camshaft is the reference for the build and the top bar.
 
 | Step | Item | What |
 |---|---|---|
-| 1 | 15 | Siblings and pins, JUCE 9 (build system) |
-| 2 | 16 | Version from the git tag, CHANGELOG, release workflow |
+| 1 | 15 | Siblings and pins, JUCE 9 (done) |
+| 2 | 16 | Version from the git tag, CHANGELOG, release workflow (done) |
 | 3 | 24 | CLAP |
 | 4 | 17 | The standard top bar, splash and icon |
 | 5 | 18 | The improved look-and-feel, JUCE deprecations |
@@ -27,69 +27,11 @@ effects. Camshaft is the reference for the build and the top bar.
 | 7 | 20 | New FxmeFX effects in the slots |
 | 8 | 21 | Docs and release |
 
-Steps 1 and 2 go together in time: step 1 removes the submodule, which the
-current `release.yml` still checks out, so CI stays broken until step 2.
-
 Decisions still open: the CLAP ID (`com.fx-mechanics.MechanOdd` proposed, the
 bundle ID stays `com.FXMechanics.MechanOdd`); the output slider in the top bar
 or in the Global panel.
 
 ## Phase 1: FX-Mechanics standards
-
-15. **Step 1: siblings and pins, JUCE 9.** Today FxmeFX is the `lib/FxmeFX`
-    submodule at `1511320`, FxmeTools comes through
-    `lib/FxmeFX/lib/FxmeTools`, JUCE through `../JUCE` (8.0.12 in CI).
-    - First remove the unused `EffectChainComponent` / `EffectSlotComponent`
-      (item 9): less code to port to the new FxmeFX.
-    - `cmake/FxmeDeps.cmake` copied verbatim from FxmeFX;
-      `cmake/Dependencies.cmake` with the pins: JUCE `9.0.4`, FxmeTools
-      `3fc3820`, FxmeFX `91bd8c1`, clap-juce-extensions `7adee3a` (the
-      sibling clones are at these commits, Camshaft pins the same; check
-      again for gitlinks with `git ls-tree -r <sha> | grep ^160000`).
-    - Every `lib/FxmeFX/...` path in `CMakeLists.txt` becomes
-      `${FXMEFX_DIR}` / `${FXMETOOLS_DIR}` (`FxmeTools.cmake`,
-      `CommonAssets.cmake`, `FxmeModulePresets.cmake` with `FXMEFX_ROOT`).
-    - Remove the submodule and `.gitmodules`
-      (`git submodule deinit -f lib/FxmeFX`, `git rm -f lib/FxmeFX`,
-      `rm -rf .git/modules/lib/FxmeFX`).
-    - FxmeFX jumps 45 commits (compact panels, FxmeNet conversion, new theme,
-      changed constructors such as `CompressorComponent`'s). This step only
-      fixes what that breaks, keeping today's behaviour; adopting the new
-      features is step 6.
-    - Check: configure and build with siblings on (the status lines show the
-      clones), the 18 factory presets and an old session load and sound the
-      same.
-
-16. **Step 2: version from the git tag, CHANGELOG, release workflow.** The
-    version comes from the tag and nowhere else; `CHANGELOG.md` provides the
-    GitHub release notes. Copy from Camshaft (or Mango), prefix renamed
-    (`CAMSHAFT_` to `MECHANODD_`, `Camshaft` to `MechanOdd`).
-    - `cmake/Version.cmake`, included before `project()`, whose `VERSION`
-      becomes `${MECHANODD_VERSION_NUMBER}`. Fixes a real bug:
-      `project(MechanOdd VERSION 0.1.0)` while the last tag is `v0.3.1`, so
-      hosts see 0.1.0.
-    - `cmake/MechanOddVersion.h.in`, `configure_file` to `generated/`
-      (include dir on the plugin target), and `version.txt` in the build
-      dir for the workflow.
-    - The top bar shows `MECHANODD_VERSION_DISPLAY` (from the generated
-      `MechanOddVersion.h`) in place of `JucePlugin_VersionString`.
-    - `CHANGELOG.md` (Keep a Changelog, the release instructions at its top as
-      in Camshaft's): an `[Unreleased]` section filled from
-      `git log v0.3.1..HEAD` and [done.md](done.md), the FxmeFX / FxmeTools
-      jump of step 1 described by what changes for the user; earlier
-      releases get a heading each and a pointer to the GitHub releases page.
-    - `.github/changelog-notes.sh` copied from Camshaft.
-    - `release.yml` like Camshaft's: a `changelog` job first (every build
-      `needs` it, it stops a tag that has no section), pins with
-      `-DFXME_USE_SIBLINGS=OFF`, no submodules and no JUCE checkout,
-      `fetch-depth: 0` on every checkout, libxi-dev / libegl-dev on Linux,
-      every `VERSION=` read from `build/version.txt`, a "check the version
-      against the tag" step after each build, release notes through
-      `body_path` (no `generate_release_notes`), `macos-15`.
-    - Check: configure prints `version 0.3.1-N-g... (hosts see 0.3.1)`;
-      the script on a copy of the changelog with `[Unreleased]` renamed; a
-      `workflow_dispatch` run on the three OSes. Until the next tag, hosts
-      see 0.3.1.
 
 24. **Step 3: CLAP.**
     - `fxmetools_add_clap(MechanOdd ID com.fx-mechanics.MechanOdd FEATURES
@@ -151,6 +93,15 @@ or in the Global panel.
       true peak, per-band M/S in the Equalizer, Tube oversampling.
     - List the parameter IDs that changed: sessions, host automation, the 18
       factory presets and the module presets depend on them.
+    - Latency: Tube's oversampling and the Limiter's True Peak mode (both
+      already reachable since step 1, off by default) delay the chain by a
+      few samples that the processor does not report (`Tube::
+      getLatencySamples()`, the limiter's 6 samples). Report the sum through
+      `setLatencySamples`, or accept it and say so (CHANGELOG "Known
+      issues" for now).
+    - Cab's external IR (Load... per side, new in FxmeFX) is reachable from
+      the panel: check that it is stored in MechanOdd's sessions and
+      presets like in FxmeFX's own plugin.
     - Decide what the Compressor's sidechain means in a synth's effect chain
       (hidden, or fed from somewhere).
     - (7) Listen to the effects' factory presets in MechanOdd's context.
@@ -193,10 +144,6 @@ or in the Global panel.
 
 ## Code
 
-9. **Remove the unused `EffectChainComponent` / `EffectSlotComponent`**: no
-   longer referenced by the editor (the Effects tab replaced them), and their
-   Cab and Reverb panels would show an empty IR list if used again. Done at
-   the start of item 15.
 10. **Tooltips for the meters.** The resonator slots' and the matrix's meters
     are FxmeFX's `VuMeterComponent` (`Source/VuMeter` in FxmeFX), not a
     tooltip client, so they have no tip (the top bar's meter has one). Either

@@ -1,19 +1,38 @@
 name: Release
 
+# Cut a release by pushing a version tag (e.g. `git tag v0.1.0 && git push --tags`).
+# `workflow_dispatch` lets you run the three platform builds by hand (from the
+# Actions tab) to test them without publishing — the release job is skipped
+# unless the run was triggered by a tag.
 on:
   push:
     tags:
       - 'v[0-9]+.[0-9]+.[0-9]+'
-  # Lets the three builds (and the macOS verification) be exercised by hand
-  # without publishing a release.
   workflow_dispatch:
 
-env:
-  JUCE_VERSION: 8.0.12
+# JUCE, FxmeTools and FxmeFX are fetched by CMake at the commits pinned in
+# cmake/Dependencies.cmake; -DFXME_USE_SIBLINGS=OFF makes sure of it.
+#
+# The version is the tag's: cmake/Version.cmake reads it with git describe
+# (hence fetch-depth: 0), for the hosts, the window and the macOS installer
+# (through build/version.txt). A manual run builds whatever the latest tag
+# gives. The release notes are the tag's section of CHANGELOG.md
+# (.github/changelog-notes.sh): a tag without one stops the workflow at its
+# first job.
 
 jobs:
+  # ── CHANGELOG.md has the tag's section ────────────────────────────────────
+  changelog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check CHANGELOG.md has the tag's section
+        if: startsWith(github.ref, 'refs/tags/')
+        run: bash .github/changelog-notes.sh "${GITHUB_REF_NAME#v}" > /dev/null
+
   # ── Linux x86_64 ──────────────────────────────────────────────────────────
   build-linux-x86_64:
+    needs: changelog
     runs-on: ubuntu-latest
     steps:
       - name: Install system dependencies
@@ -22,30 +41,34 @@ jobs:
           sudo apt install -y \
             libasound2-dev libx11-dev libxrandr-dev libxinerama-dev \
             libxcursor-dev libfreetype-dev libfontconfig1-dev libgl1-mesa-dev \
-            libcurl4-openssl-dev libwebkit2gtk-4.1-dev
+            libcurl4-openssl-dev libwebkit2gtk-4.1-dev \
+            libxi-dev libegl-dev    # JUCE 9: XInput2 (multi-touch), EGL (OpenGL)
 
       - uses: actions/checkout@v4
         with:
-          path: Mechanodd
-          submodules: recursive
-
-      - uses: actions/checkout@v4
-        with:
-          repository: juce-framework/JUCE
-          ref: ${{ env.JUCE_VERSION }}
-          path: JUCE
+          path: MechanOdd
+          fetch-depth: 0   # history and tags: the version is the tag's (cmake/Version.cmake)
 
       - name: Configure & Build
         run: |
-          cmake -B Mechanodd/build -S Mechanodd -DCMAKE_BUILD_TYPE=Release
-          # The embedded WAV/IR binary-data target is RAM-hungry — build it alone first.
-          cmake --build Mechanodd/build --config Release --target MechanOddBinaryData --parallel 1
-          # Build the rest (capped at 2 to stay within the runner's RAM).
-          cmake --build Mechanodd/build --config Release --parallel 2
+          cmake -B MechanOdd/build -S MechanOdd -DCMAKE_BUILD_TYPE=Release -DFXME_USE_SIBLINGS=OFF
+          # The embedded IRs and presets compile as one large blob: build that
+          # target alone first to keep peak RAM down, then the rest.
+          cmake --build MechanOdd/build --config Release --target MechanOddBinaryData --parallel 1
+          cmake --build MechanOdd/build --config Release --parallel 2
+
+      - name: Check the version against the tag
+        shell: bash
+        run: |
+          BUILT=$(tr -d '[:space:]' < MechanOdd/build/version.txt)
+          echo "Version built: $BUILT"
+          if [[ "$GITHUB_REF" == refs/tags/* && "$BUILT" != "${GITHUB_REF_NAME#v}" ]]; then
+            echo "::error::built $BUILT, but the tag is $GITHUB_REF_NAME"; exit 1
+          fi
 
       - name: Package
         run: |
-          ART=Mechanodd/build/MechanOdd_artefacts/Release
+          ART=MechanOdd/build/MechanOdd_artefacts/Release
           mkdir -p staging
           cp -r "$ART/VST3/MechanOdd.vst3" staging/
           cp -r "$ART/Standalone/MechanOdd" staging/
@@ -58,18 +81,13 @@ jobs:
 
   # ── Windows x86_64 ────────────────────────────────────────────────────────
   build-windows:
+    needs: changelog
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          path: Mechanodd
-          submodules: recursive
-
-      - uses: actions/checkout@v4
-        with:
-          repository: juce-framework/JUCE
-          ref: ${{ env.JUCE_VERSION }}
-          path: JUCE
+          path: MechanOdd
+          fetch-depth: 0   # history and tags: the version is the tag's (cmake/Version.cmake)
 
       - name: Set up MSVC environment
         uses: ilammy/msvc-dev-cmd@v1
@@ -78,14 +96,23 @@ jobs:
 
       - name: Configure & Build
         run: |
-          cmake -B Mechanodd/build -S Mechanodd -G Ninja -DCMAKE_BUILD_TYPE=Release
-          cmake --build Mechanodd/build --target MechanOddBinaryData --parallel 1
-          cmake --build Mechanodd/build --parallel
+          cmake -B MechanOdd/build -S MechanOdd -G Ninja -DCMAKE_BUILD_TYPE=Release -DFXME_USE_SIBLINGS=OFF
+          cmake --build MechanOdd/build --target MechanOddBinaryData --parallel 1
+          cmake --build MechanOdd/build --parallel
+
+      - name: Check the version against the tag
+        shell: bash
+        run: |
+          BUILT=$(tr -d '[:space:]' < MechanOdd/build/version.txt)
+          echo "Version built: $BUILT"
+          if [[ "$GITHUB_REF" == refs/tags/* && "$BUILT" != "${GITHUB_REF_NAME#v}" ]]; then
+            echo "::error::built $BUILT, but the tag is $GITHUB_REF_NAME"; exit 1
+          fi
 
       - name: Package
         shell: bash
         run: |
-          ART=Mechanodd/build/MechanOdd_artefacts/Release
+          ART=MechanOdd/build/MechanOdd_artefacts/Release
           mkdir -p staging
           cp -r "$ART/VST3/MechanOdd.vst3" staging/
           cp -r "$ART/Standalone/MechanOdd.exe" staging/
@@ -98,40 +125,45 @@ jobs:
 
   # ── macOS universal (arm64 + x86_64) ──────────────────────────────────────
   build-macos:
-    runs-on: macos-14
+    needs: changelog
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
         with:
-          path: Mechanodd
-          submodules: recursive
-
-      - uses: actions/checkout@v4
-        with:
-          repository: juce-framework/JUCE
-          ref: ${{ env.JUCE_VERSION }}
-          path: JUCE
+          path: MechanOdd
+          fetch-depth: 0   # history and tags: the version is the tag's (cmake/Version.cmake)
 
       - name: Configure & Build
         run: |
-          # The architectures and deployment target are also set before
-          # project() in CMakeLists.txt. Passing them here as well is belt and
-          # braces: a command-line -D is in the cache before any CMakeLists
-          # line runs, so it cannot be lost to file ordering.
-          cmake -B Mechanodd/build -S Mechanodd \
+          # Passed explicitly as well as set in CMakeLists: a -D on the command
+          # line is in the cache before any CMakeLists line runs, so it cannot
+          # be missed the way an in-file set() after project() can.
+          cmake -B MechanOdd/build -S MechanOdd \
             -DCMAKE_BUILD_TYPE=Release \
+            -DFXME_USE_SIBLINGS=OFF \
             -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" \
             -DCMAKE_OSX_DEPLOYMENT_TARGET=10.13
-          cmake --build Mechanodd/build --config Release --target MechanOddBinaryData --parallel 1
-          # Capped at 2 (universal-binary builds double the compile/link load).
-          cmake --build Mechanodd/build --config Release --parallel 2
+          cmake --build MechanOdd/build --config Release --target MechanOddBinaryData --parallel 1
+          # Capped at 2: the universal build doubles the compile/link load.
+          cmake --build MechanOdd/build --config Release --parallel 2
 
-      # A verification step that cannot fail is not one: lipo -info printing
-      # "arm64" while the job goes green is exactly how a broken release ships.
-      # All three bundles are checked — they are separate link steps.
+      - name: Check the version against the tag
+        shell: bash
+        run: |
+          BUILT=$(tr -d '[:space:]' < MechanOdd/build/version.txt)
+          echo "Version built: $BUILT"
+          if [[ "$GITHUB_REF" == refs/tags/* && "$BUILT" != "${GITHUB_REF_NAME#v}" ]]; then
+            echo "::error::built $BUILT, but the tag is $GITHUB_REF_NAME"; exit 1
+          fi
+
+      # This step has to be able to fail. A verification that only prints
+      # `lipo -info` lets a single-architecture build sail through and ship,
+      # and the runners are Apple Silicon, so the slice that goes missing is
+      # always the one nobody here would notice.
       - name: Verify universal binaries
         run: |
           set -euo pipefail
-          ART=Mechanodd/build/MechanOdd_artefacts/Release
+          ART=MechanOdd/build/MechanOdd_artefacts/Release
           status=0
           for bundle in \
             "$ART/VST3/MechanOdd.vst3/Contents/MacOS/MechanOdd" \
@@ -144,34 +176,33 @@ jobs:
             info=$(lipo -info "$bundle")
             echo "$info"
             for arch in x86_64 arm64; do
-              grep -qw "$arch" <<< "$info" || { echo "::error::$bundle has no $arch slice"; status=1; }
+              if ! grep -qw "$arch" <<< "$info"; then
+                echo "::error::$bundle has no $arch slice"; status=1
+              fi
             done
+            # Intel users on Catalina need this to be <= 10.15.
             vtool -show-build "$bundle" | grep -E 'minos|platform' || true
           done
           exit $status
 
-      # Ad-hoc signature: free, no Apple account. It only makes each bundle
-      # internally consistent (arm64 code needs *some* signature to run, and
-      # packaging can invalidate the linker's). It is not notarisation and does
-      # nothing for Gatekeeper — see the README's macOS install note.
+      # Ad-hoc signature. Unsigned bundles built on another machine are a
+      # classic "the plugin never appears in the scan": recent macOS refuses to
+      # load them, and AU validation rejects them outright. This is not
+      # notarisation — users still have to clear the download quarantine — but
+      # it removes the failure that costs nothing to remove.
       - name: Ad-hoc codesign
         run: |
           set -euo pipefail
-          ART=Mechanodd/build/MechanOdd_artefacts/Release
-          for b in "$ART/VST3/MechanOdd.vst3" "$ART/AU/MechanOdd.component" "$ART/Standalone/MechanOdd.app"; do
-            codesign --force --deep --sign - --timestamp=none "$b"
-            codesign --verify --verbose "$b"
+          ART=MechanOdd/build/MechanOdd_artefacts/Release
+          for bundle in "$ART/VST3/MechanOdd.vst3" "$ART/AU/MechanOdd.component" "$ART/Standalone/MechanOdd.app"; do
+            codesign --force --deep --sign - --timestamp=none "$bundle"
+            codesign --verify --verbose "$bundle"
           done
 
       - name: Build pkg installer
         run: |
-          set -euo pipefail
-          VERSION="${{ github.ref_name }}"
-          VERSION="${VERSION#v}"
-          # Manual (workflow_dispatch) runs have no tag; keep this in step with
-          # project(MechanOdd VERSION ...) in CMakeLists.txt.
-          [[ "$VERSION" =~ ^[0-9] ]] || VERSION="0.1.0"
-          ART=Mechanodd/build/MechanOdd_artefacts/Release
+          VERSION=$(tr -d '[:space:]' < MechanOdd/build/version.txt)   # the tag's, as CMake found it
+          ART=MechanOdd/build/MechanOdd_artefacts/Release
           mkdir -p pkg_root/Library/Audio/Plug-Ins/VST3
           mkdir -p pkg_root/Library/Audio/Plug-Ins/Components
           cp -r "$ART/VST3/MechanOdd.vst3" pkg_root/Library/Audio/Plug-Ins/VST3/
@@ -190,7 +221,7 @@ jobs:
 
       - name: Package VST3, AU and Standalone zips
         run: |
-          ART=Mechanodd/build/MechanOdd_artefacts/Release
+          ART=MechanOdd/build/MechanOdd_artefacts/Release
           mkdir -p staging
           cp -r "$ART/VST3/MechanOdd.vst3" staging/
           cp -r "$ART/AU/MechanOdd.component" staging/
@@ -202,15 +233,22 @@ jobs:
           name: macos-zip
           path: MechanOdd-macOS-universal.zip
 
-  # ── Publish GitHub Release ────────────────────────────────────────────────
+  # ── Publish GitHub Release (tag pushes only) ──────────────────────────────
   release:
     needs: [build-linux-x86_64, build-windows, build-macos]
-    # Manual runs build and verify but must not publish.
     if: startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            CHANGELOG.md
+            .github
+      - name: Release notes from CHANGELOG.md
+        run: bash .github/changelog-notes.sh "${GITHUB_REF_NAME#v}" > release-notes.md
+
       - name: Download all artefacts
         uses: actions/download-artifact@v4
         with:
@@ -223,4 +261,4 @@ jobs:
           files: |
             artifacts/*.zip
             artifacts/*.pkg
-          generate_release_notes: true
+          body_path: release-notes.md

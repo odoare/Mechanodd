@@ -3,6 +3,47 @@
 Implemented items, newest first. Items that came from [todo.md](todo.md) keep
 their number there.
 
+## 16. Version from the git tag, CHANGELOG, release workflow (2026-12-09)
+
+Step 2 of the standards roadmap, copied from Camshaft.
+
+- `cmake/Version.cmake`, before `project()`: the version is the latest
+  `vX.Y.Z` tag reachable from HEAD (`git describe`), `MECHANODD_VERSION_NUMBER`
+  for `project()` and the hosts, `MECHANODD_VERSION_DISPLAY` for the window
+  (`0.3.1-9-gccf2644` between tags). `-DMECHANODD_VERSION=X.Y.Z` overrides
+  it. This fixes the hosts seeing 0.1.0 (the number in `project()` had never
+  been bumped). Until the next tag they see 0.3.1.
+- `cmake/MechanOddVersion.h.in`, generated into `build/generated/`; the top
+  bar shows `MECHANODD_VERSION_DISPLAY`. `build/version.txt` for the workflow.
+- `CHANGELOG.md` (Keep a Changelog): `[Unreleased]` from
+  `git log v0.3.1..HEAD`, this file and FxmeFX's changelog from 0.4.2 to
+  0.6.1; the earlier releases point to their GitHub release.
+- `.github/changelog-notes.sh` and `release.yml` as Camshaft's: a
+  `changelog` job first, pins (`-DFXME_USE_SIBLINGS=OFF`), no submodule nor
+  JUCE checkout, `fetch-depth: 0`, libxi-dev / libegl-dev, the version
+  checked against the tag, every version read from `build/version.txt`,
+  release notes from the changelog, `macos-15`. No CLAP yet (item 24). The
+  macOS installer keeps its identifier `com.FXMechanics.MechanOdd`.
+
+Checked: configure, the notes script on a copy of the changelog (and its
+failure on a missing version), the workflow parses. Not yet: a build, a
+`workflow_dispatch` run.
+
+## 15. Siblings and pins, JUCE 9 (2026-12-09)
+
+Step 1 of the standards roadmap. The `lib/FxmeFX` submodule (and its nested
+FxmeTools) is gone: `cmake/FxmeDeps.cmake` (verbatim from FxmeFX) and
+`cmake/Dependencies.cmake` resolve JUCE, FxmeTools and FxmeFX to sibling
+clones or to the pins (JUCE 9.0.4, FxmeTools `3fc3820`, FxmeFX `91bd8c1`,
+that is FxmeFX 0.4.2 to 0.6.1). `/lib/` is ignored. No source change was
+needed: every new FxmeFX constructor and `addParameters` argument is
+defaulted, the IRs are unchanged, and the effect preset format is still 1.
+Built and tested by the user.
+
+## 9. Unused `EffectChainComponent` / `EffectSlotComponent` removed (2026-12-09)
+
+Done with item 15, so they did not have to be ported.
+
 ## Effect panels show what plays: bound to the processor's effects (2026-10-05)
 
 Picking another IR in a Cab or Reverb panel did not update its drawing (nor
