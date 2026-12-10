@@ -44,45 +44,38 @@ namespace
         "Modulation: twelve LFOs or envelopes, each on any parameter "
         "(module, then parameter).\n"
         "\n"
-        "Top bar: the output level and meter, the presets (\"...\" opens the "
-        "browser to save, rename and delete), and the gear for the voices, the "
-        "portamento and the \"?\" that turns these hover tips on and off.\n"
+        "Top bar: the presets (\"...\" opens the browser to save, rename and "
+        "delete), and the gear for the voices, the portamento and the \"?\" that "
+        "turns these hover tips on and off. The output level and meter are in the "
+        "Effects tab, under the master chain.\n"
         "\n"
         "Right-click a knob to type a value.";
 }
 
 MechanOddAudioProcessorEditor::MechanOddAudioProcessorEditor (MechanOddAudioProcessor& p)
     : AudioProcessorEditor (&p),
-      audioProcessor (p),
-      outputSlider (p.apvts, MechanOddAudioProcessor::outputVolumeId, "Output", MechanOddTheme::modulation)
+      audioProcessor (p)
 {
     // ---- Top bar ----------------------------------------------------------------
-    laf.setAccentColour (MechanOddTheme::modulation);
     topBar.setAccentColour (MechanOddTheme::modulation);
+    topBar.setDecoration (assetImage ("icon_png"));
+    topBar.onLogoClicked = [this] { splash.show (-1); };   // logo or icon: the about box
     addAndMakeVisible (topBar);
-
-    outputSlider.setSliderStyle (juce::Slider::LinearHorizontal);
-    outputSlider.setTextValueSuffix (" dB");
-    outputSlider.setLookAndFeel (&laf);
-    MechanOddTheme::accentSlider (outputSlider, MechanOddTheme::modulation);
-    outputSlider.setColour (juce::Slider::backgroundColourId, juce::Colours::black.withAlpha (0.4f));
 
     presetBar.setAccentColour (MechanOddTheme::modulation);
     presetBar.setBrowserButtonVisible (true);   // "...": the full browser in a callout
     presetBar.setBrowserSize (320, 380);
 
+    globalButton.setAccent (MechanOddTheme::modulation);
     globalButton.onClick = [this] { showGlobalPanel(); };
 
     infoButton.setColours ({ MechanOddTheme::modulation, juce::Colour (0xffd8d8e0),
                              juce::Colour (0xff20202c), juce::Colour (0xff3a3a4c) });
     infoButton.setInfo (MechanOddTheme::displayName, helpBody);
 
-    outputSlider.setTooltip (mechanodd::tips::bar::output);
-    outputMeter.setTooltip (mechanodd::tips::bar::meter);
     globalButton.setTooltip (mechanodd::tips::bar::global);
 
-    topBar.setRightControls ({ { &outputSlider, 120 }, { &outputMeter, 130 },
-                               { &presetBar, 236 }, { &globalButton, 24 }, { &infoButton, 22 } });
+    topBar.setRightControls ({ { &presetBar, 236 }, { &globalButton, 24 }, { &infoButton, 22 } });
 
     // ---- Tabs ---------------------------------------------------------------------
     sourcesTab = std::make_unique<juce::Component>();
@@ -126,12 +119,18 @@ MechanOddAudioProcessorEditor::MechanOddAudioProcessorEditor (MechanOddAudioProc
     setResizable (true, true);
     // The bottom bar this replaces was 100 px; the top bar takes 54 of it.
     setSize (1280, 654);
+
+    // ---- Splash, last -------------------------------------------------------------
+    splash.setImage (assetImage ("splash_png"));
+    splash.setLink ("fx-mechanics.com", juce::URL ("https://fx-mechanics.com"), assetImage ("logo686_png"));
+    splash.setLinkColour (MechanOddTheme::modulation);
+    addChildComponent (splash);
+    splash.setBounds (getLocalBounds());
+    if (audioProcessor.takeFirstSplash())
+        splash.show (3000);
 }
 
-MechanOddAudioProcessorEditor::~MechanOddAudioProcessorEditor()
-{
-    outputSlider.setLookAndFeel (nullptr);
-}
+MechanOddAudioProcessorEditor::~MechanOddAudioProcessorEditor() = default;
 
 void MechanOddAudioProcessorEditor::showGlobalPanel()
 {
@@ -140,9 +139,12 @@ void MechanOddAudioProcessorEditor::showGlobalPanel()
                                             this);
 }
 
-juce::Image MechanOddAudioProcessorEditor::logoImage()
+juce::Image MechanOddAudioProcessorEditor::assetImage (const char* resourceName)
 {
-    return juce::ImageCache::getFromMemory (BinaryData::logo686_png, BinaryData::logo686_pngSize);
+    int size = 0;
+    if (const char* data = BinaryData::getNamedResource (resourceName, size))
+        return juce::ImageCache::getFromMemory (data, size);
+    return {};
 }
 
 void MechanOddAudioProcessorEditor::paint (juce::Graphics& g)
@@ -156,6 +158,7 @@ void MechanOddAudioProcessorEditor::resized()
 
     topBar.setBounds (area.removeFromTop (MechanOddTheme::topBarHeight));
     tabs.setBounds (area);
+    splash.setBounds (getLocalBounds());
 
     if (sourcesTab != nullptr)
     {

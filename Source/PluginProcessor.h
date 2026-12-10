@@ -17,6 +17,7 @@
 #include "EffectChain.h"
 #include "ModEngine.h"
 #include <map>
+#include <utility>
 
 class MechanOddAudioProcessor  : public juce::AudioProcessor
 {
@@ -60,6 +61,10 @@ public:
     // top-bar preset bar (and its browser) and the host program list both drive this.
     fxme::PresetManager& getPresetManager() noexcept { return presetManager; }
 
+    /** True the first time it is asked, for this plugin instance: the editor
+        shows the splash once per instance, not each time it is reopened. */
+    bool takeFirstSplash() noexcept { return ! std::exchange (splashShown, true); }
+
     // The module presets of one effect in one slot (local presets, shared
     // with FxmeFX's own effect plugins: FX-Mechanics/Modules/<Effect>/Presets),
     // by the slot's per-type prefix (EffectSlot::perTypePrefix, e.g.
@@ -87,7 +92,7 @@ public:
                    .load (std::memory_order_relaxed);
     }
 
-    // Post-master output level for the bottom-bar stereo meter, in dB. Two
+    // Post-master output level for the output meter (Effects tab), in dB. Two
     // ballistics per channel: a fast peak (the moving bar) and a slow peak-hold
     // (the trailing marker). Audio thread writes, GUI reads.
     float getOutputLevelDb (int ch) const { return outLevel[(size_t) juce::jlimit (0, 1, ch)].load (std::memory_order_relaxed); }
@@ -103,6 +108,8 @@ private:
     static juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout();
 
     fxme::PresetManager presetManager;   // must be declared after apvts
+
+    bool splashShown = false;   // takeFirstSplash(); not saved
 
     // Effect module presets: one library per effect type (aligned with
     // EffectFactory::types()), shared by every slot, so a preset saved in one

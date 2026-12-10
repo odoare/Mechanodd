@@ -16,7 +16,6 @@
 #include "EffectsTabComponent.h"
 #include "ModulationComponent.h"
 #include "GlobalPanel.h"
-#include "OutputMeter.h"
 #include "Theme.h"
 #include "MechanOddVersion.h"   // generated: MECHANODD_VERSION_DISPLAY
 #include "AppSettings.h"
@@ -43,24 +42,20 @@ private:
     /** Opens the voice count and portamento in a callout under the gear. */
     void showGlobalPanel();
 
-    /** The FX-Mechanics logo, from the binary data. */
-    static juce::Image logoImage();
+    /** An image from the binary data (e.g. "logo686_png"); invalid if absent. */
+    static juce::Image assetImage (const char* resourceName);
 
     MechanOddAudioProcessor& audioProcessor;
 
-    // For the top bar's own controls (the output fader); the tabs keep their
-    // look-and-feels.
-    fxme::FxmeLookAndFeel laf;
-
-    // The top bar: logo, name, then the output level (a fader and the
-    // stereo meter), the global presets ("..." opens the browser), the gear
-    // for the global settings and the help, then the version.
+    // The top bar: the FX-Mechanics logo, name, tagline, the plugin's icon,
+    // then the global presets ("..." opens the browser), the gear for the
+    // global settings, the help, the version and the fx-mechanics.com link.
+    // (The output level and meter are in the Effects tab, after the master
+    // chain.)
     fxme::TopBar topBar { MechanOddTheme::displayName, MechanOddTheme::tagline,
-                          MECHANODD_VERSION_DISPLAY, logoImage() };
-    fxme::FxmeSlider outputSlider;
-    OutputMeter outputMeter { audioProcessor };
+                          MECHANODD_VERSION_DISPLAY, assetImage ("logo686_png") };
     fxme::PresetBarComponent presetBar { audioProcessor.getPresetManager() };
-    GearButton globalButton { MechanOddTheme::modulation };
+    fxme::GearButton globalButton;
     fxme::InfoButton infoButton;
 
     GradientTabbedComponent tabs;
@@ -95,6 +90,10 @@ private:
     // Typing in the preset browsers' name fields (and in the knobs' value
     // entry) in a hosted window. Exactly one, declared after the children.
     fxme::TextEntryFocusFixer textEntryFixer { *this };
+
+    // The about box: 3 s once per plugin instance, and until clicked from the
+    // top bar's logo or icon. The last child, so it covers everything.
+    fxme::SplashOverlay splash;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (MechanOddAudioProcessorEditor)
 };

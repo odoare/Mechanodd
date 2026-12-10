@@ -22,9 +22,6 @@ namespace mechanodd::tips
 /** The top bar (PluginEditor). */
 namespace bar
 {
-    inline constexpr auto output = "Output: the final level, after the master effects. "
-                                   "Right-click to type a value.";
-    inline constexpr auto meter  = "Output level, left over right: peak, held peak, red over 0 dBFS.";
     inline constexpr auto global = "Global settings: voices and portamento. "
                                    "Its \"?\" turns these tips on and off.";
 }
@@ -149,6 +146,9 @@ namespace effects
     inline constexpr auto postMaster = "Post master: run the send chain after the master chain "
                                        "rather than before it.";
     inline constexpr auto sendLevel  = "Send level: the send chain's output into the mix.";
+    inline constexpr auto output     = "Output: the final level, after the master effects. "
+                                       "Right-click to type a value.";
+    inline constexpr auto meter      = "Output level, left over right: peak, held peak, red over 0 dBFS.";
 }
 
 //==============================================================================
