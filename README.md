@@ -26,6 +26,7 @@
 8. [Under FxmeNet](#under-fxmenet)
 9. [Installing](#installing)
 10. [Building](#building)
+11. [Licence](#licence)
 
 ---
 
@@ -561,13 +562,13 @@ Both copies must be the same build. The displays are light, apart from an EQ, Cr
 
 ## Installing
 
-Release builds are published on the Releases page as a zip per platform, plus a `.pkg` installer for macOS. The macOS build is a universal binary (arm64 and x86_64) targeting macOS 10.13 and later.
+Release builds are published on the Releases page as a zip per platform (the plugins and the licence), plus a `.pkg` installer for macOS. The macOS build is a universal binary (arm64 and x86_64) targeting macOS 10.13 and later.
 
 ### macOS
 
 MechanOdd is a free plugin and is not signed with an Apple Developer ID, so it is not notarised. macOS puts a quarantine attribute on anything downloaded through a browser, and a quarantined plugin bundle is silently skipped during the plugin scan: the DAW simply shows nothing, usually with no error message at all.
 
-If you use the `.pkg` installer, right-click it and choose Open (double-clicking an unsigned installer is refused).
+If you use the `.pkg` installer, right-click it and choose Open (double-clicking an unsigned installer is refused). It installs the plugins in the standard folders and the licence in `/Library/Application Support/FX-Mechanics/MechanOdd`.
 
 If you install from the zip, copy the bundles to the standard locations and then clear the quarantine attribute:
 
@@ -629,3 +630,11 @@ lipo -info build/MechanOdd_artefacts/Release/VST3/MechanOdd.vst3/Contents/MacOS/
 How the code is organised (registries, parameter IDs, threads, state and presets) is described in [doc/architecture.md](doc/architecture.md).
 
 The plugin builds as VST3, CLAP, AU (macOS) and Standalone. Plugin binaries are placed in the standard system locations by the JUCE CMake API.
+
+---
+
+## Licence
+
+AGPL-3.0-or-later, or commercial terms from the author for holders of a commercial JUCE licence. See [LICENSE.md](LICENSE.md) for the details and the licences of the components built into the plugin (JUCE, FxmeTools, FxmeFX, WDL, the CLAP extensions); the full AGPLv3 text is in [LICENSE](LICENSE).
+
+Copyright (c) 2026 Olivier Doaré.

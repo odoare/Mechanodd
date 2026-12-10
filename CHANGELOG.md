@@ -59,6 +59,12 @@ here (`.github/changelog-notes.sh`).
 
   All of them are off by default, so existing sessions sound as before.
 
+- **A licence**: AGPL-3.0-or-later, or commercial terms from the author for
+  holders of a commercial JUCE licence (`LICENSE`, `LICENSE.md`), also in
+  every release zip and installed by the macOS package in
+  `/Library/Application Support/FX-Mechanics/MechanOdd`. The repository had
+  none.
+
 ### Changed
 
 - **User presets move** to `FX-Mechanics/MechanOdd/Presets` (under

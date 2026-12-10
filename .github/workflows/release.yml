@@ -73,6 +73,7 @@ jobs:
           cp -r "$ART/VST3/MechanOdd.vst3" staging/
           cp "$ART/CLAP/MechanOdd.clap" staging/
           cp -r "$ART/Standalone/MechanOdd" staging/
+          cp MechanOdd/LICENSE MechanOdd/LICENSE.md staging/   # the AGPL asks for the licence with the binaries
           zip -r ${{ github.workspace }}/MechanOdd-Linux-x86_64.zip staging/
 
       - uses: actions/upload-artifact@v4
@@ -118,6 +119,7 @@ jobs:
           cp -r "$ART/VST3/MechanOdd.vst3" staging/
           cp "$ART/CLAP/MechanOdd.clap" staging/
           cp -r "$ART/Standalone/MechanOdd.exe" staging/
+          cp MechanOdd/LICENSE MechanOdd/LICENSE.md staging/   # the AGPL asks for the licence with the binaries
           7z a MechanOdd-Windows-x86_64.zip ./staging/*
 
       - uses: actions/upload-artifact@v4
@@ -212,6 +214,10 @@ jobs:
           cp -r "$ART/VST3/MechanOdd.vst3" pkg_root/Library/Audio/Plug-Ins/VST3/
           cp -r "$ART/AU/MechanOdd.component" pkg_root/Library/Audio/Plug-Ins/Components/
           cp -r "$ART/CLAP/MechanOdd.clap" pkg_root/Library/Audio/Plug-Ins/CLAP/
+          # The licence: not inside the bundles (signed above) nor beside them
+          # in the plug-in folders (hosts scan those).
+          mkdir -p "pkg_root/Library/Application Support/FX-Mechanics/MechanOdd"
+          cp MechanOdd/LICENSE MechanOdd/LICENSE.md "pkg_root/Library/Application Support/FX-Mechanics/MechanOdd/"
           pkgbuild \
             --root pkg_root \
             --identifier com.FXMechanics.MechanOdd \
@@ -232,6 +238,7 @@ jobs:
           cp -r "$ART/AU/MechanOdd.component" staging/
           cp -r "$ART/CLAP/MechanOdd.clap" staging/
           cp -r "$ART/Standalone/MechanOdd.app" staging/
+          cp MechanOdd/LICENSE MechanOdd/LICENSE.md staging/   # the AGPL asks for the licence with the binaries
           zip -r ${{ github.workspace }}/MechanOdd-macOS-universal.zip staging/
 
       - uses: actions/upload-artifact@v4
