@@ -3,6 +3,44 @@
 Implemented items, newest first. Items that came from [todo.md](todo.md) keep
 their number there.
 
+## 17 (1, 2, 8). The standard top bar, splash and icon (2026-12-10)
+
+Step 4 of the standards roadmap.
+
+- **Top bar**, as the FX-Mechanics standard: logo, name, tagline, the
+  plugin's icon (`setDecoration`), the preset bar with its browser, the gear,
+  the info button, the version (from the tag, item 16) and the link. The
+  output fader and meter left it, at the user's request.
+- **Output section in the Effects tab**, under the master chain (the signal
+  order): the `outputVolume` fader and `OutputMeter`, their tooltips moved
+  from `tips::bar` to `tips::effects`. Nothing changes in the processor.
+- (1) **Splash**: `fxme::SplashOverlay` with the fx-mechanics.com link,
+  3 s once per instance (`takeFirstSplash()` on the processor), and until
+  clicked from the top bar's logo or icon. `Source/Assets/splash.png` is a
+  dark blank placeholder (1024 x 560) until there is art.
+- (2) **Icon**: `Source/Assets/icon.png`, a transparent 256 x 256
+  placeholder; replace the file to show the artwork (it is centred and
+  scaled to the bar's height).
+- (8) **`fxme::GearButton`** in place of the local copy (removed from
+  `GlobalPanel.h/.cpp`).
+- The editor's own look-and-feel (it only served the output fader) is gone;
+  `assetImage()` replaces `logoImage()`. Help text and README updated.
+
+Checked: configure. Not yet: a build, a host.
+
+## 24. CLAP (2026-12-10)
+
+Step 3 of the standards roadmap. clap-juce-extensions pinned at `7adee3a`
+(JUCE 9 support; its last tag predates it) in `cmake/Dependencies.cmake`,
+`fxmetools_add_clap(MechanOdd ID com.fx-mechanics.MechanOdd FEATURES
+instrument synthesizer stereo)`: a `MechanOdd_CLAP` target, also built by
+`MechanOdd_All`, copied to `~/.clap` after the build like the VST3. The CLAP
+ID is permanent. `release.yml` puts the CLAP in every zip, the pkg, the
+universal-binary check and the codesign (Camshaft's workflow, which it now
+matches but for the names). README: formats and installation.
+
+Checked: configure (the target exists). Not yet: a build, a host.
+
 ## 16. Version from the git tag, CHANGELOG, release workflow (2026-12-09)
 
 Step 2 of the standards roadmap, copied from Camshaft.

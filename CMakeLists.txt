@@ -45,6 +45,12 @@ juce_add_plugin(MechanOdd
     BUNDLE_ID                   "com.FXMechanics.MechanOdd"
 )
 
+# CLAP, beside AU/VST3/Standalone (clap-juce-extensions; see
+# fxmetools_add_clap in FxmeTools.cmake). The ID is permanent once released.
+fxmetools_add_clap(MechanOdd
+    ID       "com.fx-mechanics.MechanOdd"
+    FEATURES instrument synthesizer stereo)
+
 # Source files are discovered recursively so adding a new module/component
 # does not require editing this file. Re-run CMake configure after adding files.
 file(GLOB_RECURSE MECHANODD_SOURCES CONFIGURE_DEPENDS

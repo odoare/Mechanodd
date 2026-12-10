@@ -19,8 +19,14 @@ fxme_dependency(FxmeTools https://github.com/odoare/FxmeTools
     3fc3820d066d722a989e059f82c45b9bd9bab2ee)
 fxme_dependency(FxmeFX https://github.com/odoare/FxmeFX
     91bd8c100f4ba2b9fc92ef833aa699018e867bb3)
+# CLAP format (fxmetools_add_clap). Its last tag predates JUCE 9 support:
+# pinned to a commit. Brings the clap and clap-helpers submodules along.
+fxme_dependency(ClapJuceExtensions https://github.com/free-audio/clap-juce-extensions
+    7adee3a1bd4684d4caa5601100e364abccff4b4d
+    SIBLING clap-juce-extensions)
 
 add_subdirectory(${JUCE_DIR} JUCE)
 
-# Registers the `FxmeTools` JUCE module, FxmeCore and fxmetools_attach().
+# Registers the `FxmeTools` JUCE module, FxmeCore, fxmetools_attach() and
+# fxmetools_add_clap().
 include(${FXMETOOLS_DIR}/cmake/FxmeTools.cmake)

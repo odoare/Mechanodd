@@ -71,6 +71,7 @@ jobs:
           ART=MechanOdd/build/MechanOdd_artefacts/Release
           mkdir -p staging
           cp -r "$ART/VST3/MechanOdd.vst3" staging/
+          cp "$ART/CLAP/MechanOdd.clap" staging/
           cp -r "$ART/Standalone/MechanOdd" staging/
           zip -r ${{ github.workspace }}/MechanOdd-Linux-x86_64.zip staging/
 
@@ -115,6 +116,7 @@ jobs:
           ART=MechanOdd/build/MechanOdd_artefacts/Release
           mkdir -p staging
           cp -r "$ART/VST3/MechanOdd.vst3" staging/
+          cp "$ART/CLAP/MechanOdd.clap" staging/
           cp -r "$ART/Standalone/MechanOdd.exe" staging/
           7z a MechanOdd-Windows-x86_64.zip ./staging/*
 
@@ -168,6 +170,7 @@ jobs:
           for bundle in \
             "$ART/VST3/MechanOdd.vst3/Contents/MacOS/MechanOdd" \
             "$ART/AU/MechanOdd.component/Contents/MacOS/MechanOdd" \
+            "$ART/CLAP/MechanOdd.clap/Contents/MacOS/MechanOdd" \
             "$ART/Standalone/MechanOdd.app/Contents/MacOS/MechanOdd"
           do
             if [[ ! -f "$bundle" ]]; then
@@ -194,7 +197,7 @@ jobs:
         run: |
           set -euo pipefail
           ART=MechanOdd/build/MechanOdd_artefacts/Release
-          for bundle in "$ART/VST3/MechanOdd.vst3" "$ART/AU/MechanOdd.component" "$ART/Standalone/MechanOdd.app"; do
+          for bundle in "$ART/VST3/MechanOdd.vst3" "$ART/AU/MechanOdd.component" "$ART/CLAP/MechanOdd.clap" "$ART/Standalone/MechanOdd.app"; do
             codesign --force --deep --sign - --timestamp=none "$bundle"
             codesign --verify --verbose "$bundle"
           done
@@ -205,8 +208,10 @@ jobs:
           ART=MechanOdd/build/MechanOdd_artefacts/Release
           mkdir -p pkg_root/Library/Audio/Plug-Ins/VST3
           mkdir -p pkg_root/Library/Audio/Plug-Ins/Components
+          mkdir -p pkg_root/Library/Audio/Plug-Ins/CLAP
           cp -r "$ART/VST3/MechanOdd.vst3" pkg_root/Library/Audio/Plug-Ins/VST3/
           cp -r "$ART/AU/MechanOdd.component" pkg_root/Library/Audio/Plug-Ins/Components/
+          cp -r "$ART/CLAP/MechanOdd.clap" pkg_root/Library/Audio/Plug-Ins/CLAP/
           pkgbuild \
             --root pkg_root \
             --identifier com.FXMechanics.MechanOdd \
@@ -219,12 +224,13 @@ jobs:
           name: macos-pkg
           path: MechanOdd-macOS.pkg
 
-      - name: Package VST3, AU and Standalone zips
+      - name: Package VST3, AU, CLAP and Standalone zips
         run: |
           ART=MechanOdd/build/MechanOdd_artefacts/Release
           mkdir -p staging
           cp -r "$ART/VST3/MechanOdd.vst3" staging/
           cp -r "$ART/AU/MechanOdd.component" staging/
+          cp -r "$ART/CLAP/MechanOdd.clap" staging/
           cp -r "$ART/Standalone/MechanOdd.app" staging/
           zip -r ${{ github.workspace }}/MechanOdd-macOS-universal.zip staging/
 

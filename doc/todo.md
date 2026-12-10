@@ -20,39 +20,14 @@ effects. Camshaft is the reference for the build and the top bar.
 |---|---|---|
 | 1 | 15 | Siblings and pins, JUCE 9 (done) |
 | 2 | 16 | Version from the git tag, CHANGELOG, release workflow (done) |
-| 3 | 24 | CLAP |
-| 4 | 17 | The standard top bar, splash and icon |
+| 3 | 24 | CLAP (done) |
+| 4 | 17 | The standard top bar, splash and icon (done) |
 | 5 | 18 | The improved look-and-feel, JUCE deprecations |
 | 6 | 19 | The latest versions of the embedded FxmeFX effects |
 | 7 | 20 | New FxmeFX effects in the slots |
 | 8 | 21 | Docs and release |
 
-Decisions still open: the CLAP ID (`com.fx-mechanics.MechanOdd` proposed, the
-bundle ID stays `com.FXMechanics.MechanOdd`); the output slider in the top bar
-or in the Global panel.
-
 ## Phase 1: FX-Mechanics standards
-
-24. **Step 3: CLAP.**
-    - `fxmetools_add_clap(MechanOdd ID com.fx-mechanics.MechanOdd FEATURES
-      instrument synthesizer stereo)`. The CLAP ID is permanent once released.
-    - `release.yml`: CLAP in the zips, the pkg, lipo and codesign.
-    - Check: the CLAP loads in a host (Reaper or Bitwig); a
-      `workflow_dispatch` run.
-
-17. **Step 4: the standard top bar.** Order, left to right: FX-Mechanics logo,
-    title, description, plugin icon, meter, presets, buttons, version, link.
-    It absorbs three older items:
-    - (1) **Splash.** `fxme::SplashOverlay` with the fx-mechanics.com link:
-      3 s once per instance (`takeFirstSplash()` on the processor), and until
-      clicked from the top bar's logo (`topBar.onLogoClicked`). Placeholder
-      art until there is some.
-    - (2) **Plugin icon** (`topBar.setDecoration`), a transparent PNG in
-      `Source/Assets`; a placeholder until the artwork exists.
-    - (8) **`GearButton`**: FxmeTools now has `fxme::GearButton`; drop the
-      local copy in `GlobalPanel.h`.
-    - The meter: an FxmeTools meter in place of `Source/OutputMeter.h` if one
-      fits, else keep it (Camshaft keeps its own).
 
 18. **Step 5: the improved look-and-feel** (`laf-controls-upgrade.md`
     checklist, then the audit's remaining retrofit findings).
@@ -129,7 +104,7 @@ or in the Global panel.
 21. **Step 8: docs and release.**
     - (5) `doc/architecture.md`: signal flow, classes, parameters, threading,
       state.
-    - README: CLAP, the installation section, the new effects.
+    - README: the new effects, the new top bar.
     - CHANGELOG, then the tag.
 
 ## Presets

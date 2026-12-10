@@ -1,6 +1,6 @@
 # MechanOdd
 
-**MechanOdd** is a polyphonic physical-modelling synthesizer plugin (VST3/AU) built with JUCE. It synthesizes sound by exciting simulated mechanical resonators (strings, plates, membranes, and beams) and routing the results through a feedback matrix, effects chains, and a modulation engine.
+**MechanOdd** is a polyphonic physical-modelling synthesizer plugin (VST3, CLAP and AU) built with JUCE. It synthesizes sound by exciting simulated mechanical resonators (strings, plates, membranes, and beams) and routing the results through a feedback matrix, effects chains, and a modulation engine.
 
 ---
 
@@ -133,6 +133,8 @@ Two serial effect chains of four slots each:
 | **Bus** | Applied to the send signal accumulated from all voices and resonators. Its output also re-enters the feedback matrix (column 9), forming a re-entrant effect loop |
 | **Master** | Applied to the final stereo mix, after the bus chain |
 
+Under the two chains, the **Output** section holds the plugin's output level (−60 to +6 dB, after the master chain) and its stereo peak-hold meter.
+
 Available effects per slot: Delay, Tube saturation, EQ, Octaver, Compressor, Limiter/maximizer, Transient shaper, Cabinet IR, Convolution Reverb.
 
 Each effect has presets of its own, shown in a preset bar above its panel ("..." opens the browser to save, rename and delete). They are the same presets as the effect's standalone FxmeFX plugin: a preset saved in MechanOdd shows up there and in every slot, and the other way round. They are stored in `FX-Mechanics/Modules/<Effect>/Presets` (under `~/.config` on Linux, `~/Library/Application Support` on macOS, `%APPDATA%` on Windows).
@@ -150,14 +152,15 @@ Per-voice ADSRs mirror the global ADSR modulators but track individual note gate
 
 ### Top Bar
 
-Persistent controls visible on all tabs, from left to right:
+Visible on all tabs: the FX-Mechanics logo (click it, or the plugin's icon, for the about box with a link to fx-mechanics.com), the name, then, from left to right:
 
-| Control | Range | Description |
-|---------|-------|-------------|
-| Output | −60 to +6 dB | Output gain (horizontal fader) |
-| Meter | | Stereo peak-hold VU meter of the output |
-| Presets | | Previous / next, and "..." to open the preset browser (save, rename, delete) |
-| Gear | | Opens the global settings below |
+| Control | Description |
+|---------|-------------|
+| Presets | Previous / next, and "..." to open the preset browser (save, rename, delete) |
+| Gear | Opens the global settings below |
+| i | An overview of the plugin |
+
+The version and a link to fx-mechanics.com close the bar. The output level and meter are in the Effects tab.
 
 Global settings (gear):
 
@@ -553,6 +556,10 @@ If you install from the zip, copy the bundles to the standard locations and then
 cp -r MechanOdd.vst3 /Library/Audio/Plug-Ins/VST3/
 xattr -dr com.apple.quarantine /Library/Audio/Plug-Ins/VST3/MechanOdd.vst3
 
+# CLAP
+cp -r MechanOdd.clap /Library/Audio/Plug-Ins/CLAP/
+xattr -dr com.apple.quarantine /Library/Audio/Plug-Ins/CLAP/MechanOdd.clap
+
 # Audio Unit
 cp -r MechanOdd.component /Library/Audio/Plug-Ins/Components/
 xattr -dr com.apple.quarantine /Library/Audio/Plug-Ins/Components/MechanOdd.component
@@ -566,7 +573,7 @@ Then rescan the plugin folder in your DAW (most hosts cache the scan result and 
 
 ### Linux and Windows
 
-Unzip and copy `MechanOdd.vst3` into your VST3 folder (`~/.vst3` on Linux, `C:\Program Files\Common Files\VST3` on Windows), then rescan in the DAW.
+Unzip and copy `MechanOdd.vst3` into your VST3 folder (`~/.vst3` on Linux, `C:\Program Files\Common Files\VST3` on Windows), or `MechanOdd.clap` into your CLAP folder (`~/.clap` on Linux, `C:\Program Files\Common Files\CLAP` on Windows), then rescan in the DAW.
 
 ---
 
@@ -599,4 +606,4 @@ lipo -info build/MechanOdd_artefacts/Release/VST3/MechanOdd.vst3/Contents/MacOS/
 # expected: Architectures in the fat file: ... x86_64 arm64
 ```
 
-The plugin builds as VST3, AU (macOS) and Standalone. Plugin binaries are placed in the standard system locations by the JUCE CMake API.
+The plugin builds as VST3, CLAP, AU (macOS) and Standalone. Plugin binaries are placed in the standard system locations by the JUCE CMake API.

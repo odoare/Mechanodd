@@ -14,11 +14,16 @@ here (`.github/changelog-notes.sh`).
 
 ### Added
 
+- **CLAP format**, beside VST3, AU and the standalone, in every package and
+  in the macOS installer.
 - **A top bar** in place of the bottom bar: the FX-Mechanics logo, the name,
-  the version and a link to fx-mechanics.com, then the output level, the
-  output meter, the preset bar, a gear (Voices and Portamento) and an info
-  button with an overview of the plugin. The window is 654 pixels high
-  instead of 700, and the tabs keep their size.
+  the preset bar, a gear (Voices and Portamento), an info button with an
+  overview of the plugin, the version and a link to fx-mechanics.com. The
+  window is 654 pixels high instead of 700, and the tabs keep their size.
+- **An about box**: shown for 3 s when the plugin window first opens, and
+  from the top bar's logo, with a link to fx-mechanics.com.
+- **The output level and meter** are in the Effects tab, in an Output section
+  under the master chain.
 - **A preset browser** ("..." in the preset bar) to load, save, rename and
   delete presets. It replaces the Presets tab and the L / S buttons.
 - **Presets for each effect.** Each effect in a slot has a preset bar of its
