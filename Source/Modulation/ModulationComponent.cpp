@@ -206,6 +206,7 @@ ModulationComponent::ModulationComponent (juce::AudioProcessorValueTreeState& st
         row.syncButton.setTooltip (tips::sync);
         addAndMakeVisible (row.syncButton);
         row.syncAtt = std::make_unique<ButtonAtt> (apvts, ModEngine::syncId (i), row.syncButton);
+        row.syncParam = apvts.getRawParameterValue (ModEngine::syncId (i));
 
         row.syncRateBox.addItemList (ModEngine::syncRateChoices(), 1);
         row.syncRateBox.setLookAndFeel (&fxmeLookAndFeel);
@@ -245,10 +246,26 @@ ModulationComponent::ModulationComponent (juce::AudioProcessorValueTreeState& st
 
         updateRowTypeVisibility (row);
     }
+
+    timerCallback();
+    startTimerHz (10);
+}
+
+void ModulationComponent::timerCallback()
+{
+    for (auto& row : rows)
+    {
+        if (row.syncParam == nullptr || row.rate == nullptr)
+            continue;
+        const bool synced = row.syncParam->load() > 0.5f;
+        row.rate->setEnabled (! synced);
+        row.syncRateBox.setEnabled (synced);
+    }
 }
 
 ModulationComponent::~ModulationComponent()
 {
+    stopTimer();
     for (auto& row : rows)
     {
         row.typeBox.setLookAndFeel (nullptr);

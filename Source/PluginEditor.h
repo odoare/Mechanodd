@@ -16,6 +16,7 @@
 #include "EffectsTabComponent.h"
 #include "ModulationComponent.h"
 #include "GlobalPanel.h"
+#include "OutputMeter.h"
 #include "Theme.h"
 #include "MechanOddVersion.h"   // generated: MECHANODD_VERSION_DISPLAY
 #include "AppSettings.h"
@@ -47,11 +48,15 @@ private:
 
     MechanOddAudioProcessor& audioProcessor;
 
+    // For the editor's own controls (the output fader) and the tooltips; set
+    // on those directly, not on the editor, so the tabs' components keep
+    // their own (each tinted with its section's accent).
+    fxme::FxmeLookAndFeel laf;
+
     // The top bar: the FX-Mechanics logo, name, tagline, the plugin's icon,
     // then the global presets ("..." opens the browser), the gear for the
     // global settings, the help, the version and the fx-mechanics.com link.
-    // (The output level and meter are in the Effects tab, after the master
-    // chain.)
+    // (The output level and meter are at the right end of the tab row.)
     fxme::TopBar topBar { MechanOddTheme::displayName, MechanOddTheme::tagline,
                           MECHANODD_VERSION_DISPLAY, assetImage ("logo686_png") };
     fxme::PresetBarComponent presetBar { audioProcessor.getPresetManager() };
@@ -59,6 +64,11 @@ private:
     fxme::InfoButton infoButton;
 
     GradientTabbedComponent tabs;
+
+    // The output level and meter, on every tab: over the right end of the
+    // tab row (declared after the tabs, so in front of them).
+    fxme::FxmeSlider outputSlider;
+    OutputMeter outputMeter { audioProcessor };
 
     std::unique_ptr<juce::Component> sourcesTab;
     std::vector<std::unique_ptr<SourceSlotComponent>> sourceSlots;

@@ -46,16 +46,20 @@ namespace
         "\n"
         "Top bar: the presets (\"...\" opens the browser to save, rename and "
         "delete), and the gear for the voices, the portamento and the \"?\" that "
-        "turns these hover tips on and off. The output level and meter are in the "
-        "Effects tab, under the master chain.\n"
+        "turns these hover tips on and off. The output level and meter are at the "
+        "right end of the tab row, on every tab.\n"
         "\n"
         "Right-click a knob to type a value.";
 }
 
 MechanOddAudioProcessorEditor::MechanOddAudioProcessorEditor (MechanOddAudioProcessor& p)
     : AudioProcessorEditor (&p),
-      audioProcessor (p)
+      audioProcessor (p),
+      outputSlider (p.apvts, MechanOddAudioProcessor::outputVolumeId, "Output", MechanOddTheme::modulation)
 {
+    laf.setAccentColour (MechanOddTheme::modulation);
+    tooltipWindow.setLookAndFeel (&laf);   // the house tooltip panel
+
     // ---- Top bar ----------------------------------------------------------------
     topBar.setAccentColour (MechanOddTheme::modulation);
     topBar.setDecoration (assetImage ("icon_png"));
@@ -116,6 +120,17 @@ MechanOddAudioProcessorEditor::MechanOddAudioProcessorEditor (MechanOddAudioProc
     tabs.addTab ("Modulation", MechanOddTheme::tabButton, modulationComponent.get(), false);
     addAndMakeVisible (tabs);
 
+    // ---- Output, at the right end of the tab row -----------------------------------
+    outputSlider.setSliderStyle (juce::Slider::LinearHorizontal);
+    outputSlider.setTextValueSuffix (" dB");
+    outputSlider.setLookAndFeel (&laf);
+    MechanOddTheme::accentSlider (outputSlider, MechanOddTheme::modulation);
+    outputSlider.setColour (juce::Slider::backgroundColourId, juce::Colours::black.withAlpha (0.4f));
+    outputSlider.setTooltip (mechanodd::tips::bar::output);
+    addAndMakeVisible (outputSlider);
+    outputMeter.setTooltip (mechanodd::tips::bar::meter);
+    addAndMakeVisible (outputMeter);
+
     setResizable (true, true);
     // The bottom bar this replaces was 100 px; the top bar takes 54 of it.
     setSize (1280, 654);
@@ -130,7 +145,11 @@ MechanOddAudioProcessorEditor::MechanOddAudioProcessorEditor (MechanOddAudioProc
         splash.show (3000);
 }
 
-MechanOddAudioProcessorEditor::~MechanOddAudioProcessorEditor() = default;
+MechanOddAudioProcessorEditor::~MechanOddAudioProcessorEditor()
+{
+    outputSlider.setLookAndFeel (nullptr);
+    tooltipWindow.setLookAndFeel (nullptr);
+}
 
 void MechanOddAudioProcessorEditor::showGlobalPanel()
 {
@@ -158,6 +177,12 @@ void MechanOddAudioProcessorEditor::resized()
 
     topBar.setBounds (area.removeFromTop (MechanOddTheme::topBarHeight));
     tabs.setBounds (area);
+
+    // The tab buttons take the left of the row; the output takes its right end.
+    auto row = area.withHeight (tabs.getTabBarDepth()).reduced (6, 3);
+    outputMeter.setBounds (row.removeFromRight (130).reduced (0, 2));
+    row.removeFromRight (8);
+    outputSlider.setBounds (row.removeFromRight (150));
     splash.setBounds (getLocalBounds());
 
     if (sourcesTab != nullptr)

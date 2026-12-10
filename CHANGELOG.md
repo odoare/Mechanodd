@@ -22,8 +22,8 @@ here (`.github/changelog-notes.sh`).
   window is 654 pixels high instead of 700, and the tabs keep their size.
 - **An about box**: shown for 3 s when the plugin window first opens, and
   from the top bar's logo, with a link to fx-mechanics.com.
-- **The output level and meter** are in the Effects tab, in an Output section
-  under the master chain.
+- **The output level and meter** are at the right end of the tab row,
+  visible on every tab.
 - **A preset browser** ("..." in the preset bar) to load, save, rename and
   delete presets. It replaces the Presets tab and the L / S buttons.
 - **Presets for each effect.** Each effect in a slot has a preset bar of its
@@ -58,6 +58,12 @@ here (`.github/changelog-notes.sh`).
 - **The new look of the FxmeFX effects**: an accent colour per effect family,
   console-style faders, reworked layouts, frequency knobs on a logarithmic
   scale.
+- **Drop-down menus** take the colour of their section (each source and
+  resonator its own, amber for the send chain), with the current choice
+  ticked in that colour; **tooltips** have the same dark panel.
+- **Settings that do not apply are greyed out**: a modulator's Rate when it
+  is synced to the tempo (and its note length when it is not), a resonator's
+  Base Hz when it is not global. They follow automation and presets too.
 - The plugin is built with JUCE 9.
 
 ### Fixed

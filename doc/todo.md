@@ -22,39 +22,14 @@ effects. Camshaft is the reference for the build and the top bar.
 | 2 | 16 | Version from the git tag, CHANGELOG, release workflow (done) |
 | 3 | 24 | CLAP (done) |
 | 4 | 17 | The standard top bar, splash and icon (done) |
-| 5 | 18 | The improved look-and-feel, JUCE deprecations |
+| 5 | 18 | The improved look-and-feel, JUCE deprecations (done) |
 | 6 | 19 | The latest versions of the embedded FxmeFX effects |
 | 7 | 20 | New FxmeFX effects in the slots |
 | 8 | 21 | Docs and release |
 
 ## Phase 1: FX-Mechanics standards
 
-18. **Step 5: the improved look-and-feel** (`laf-controls-upgrade.md`
-    checklist, then the audit's remaining retrofit findings).
-    - (audit R2) **`FxmeLookAndFeel::setAccentColour()`**: only the editor's
-      and `GlobalPanel`'s look-and-feels call it; 14 files own one. The six
-      with combo boxes first (`SourceSlotComponent`,
-      `WavetableOscSourceComponent`, `EffectsTabComponent`,
-      `ResonatorSlotComponent`, `ModulationComponent`, plus any left after
-      item 9), then the rest. Otherwise drop-down menus open in neutral grey.
-      Consider one look-and-feel set at editor level instead of one per
-      component.
-    - (audit R4) The deprecated font constructor
-      [EffectsTabComponent.cpp:40](../Source/Effects/EffectsTabComponent.cpp#L40):
-      `juce::Font (12.0f, juce::Font::bold)` becomes
-      `juce::Font (juce::FontOptions (12.0f).withStyle ("Bold"))`. The bare
-      `g.setFont (12.0f)` calls are a different, non-deprecated overload.
-    - (audit R5) Hand-attached toggles to `fxme::FxmeButton`: `prePostButton`
-      ([EffectsTabComponent.h:53](../Source/Effects/EffectsTabComponent.h#L53)),
-      `globalButton`
-      ([ResonatorSlotComponent.h:46](../Source/Resonators/ResonatorSlotComponent.h#L46)),
-      `syncButton`
-      ([ModulationComponent.h:62](../Source/Modulation/ModulationComponent.h#L62)).
-    - (audit R6) In each modulation row, `rate` is ignored when sync is on and
-      `syncRateBox` when it is off: `setEnabled()` on both, polled from a
-      ~10 Hz timer (so host automation of sync is seen), not from `onClick`.
-    - The JUCE 8/9 deprecation sweep: the compiler's warnings from the
-      step 1 build list them all.
+Done (items 15, 16, 24, 17, 18; see [done.md](done.md)).
 
 ## Phase 2: effects
 

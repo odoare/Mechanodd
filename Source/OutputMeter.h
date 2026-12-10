@@ -3,7 +3,7 @@
 
     OutputMeter.h
 
-    The stereo output meter (the Effects tab, under the master chain):
+    The stereo output meter (the right end of the tab row, on every tab):
     FxmeTools' three-colour
     HorizontalVuMeter, one thin bar per channel stacked (left on top). Green
     moving peak, amber peak-hold, red over 0 dBFS; -60 to +6 dB. Reads the

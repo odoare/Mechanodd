@@ -16,7 +16,8 @@
 #include <JuceHeader.h>
 #include "ModEngine.h"
 
-class ModulationComponent : public juce::Component
+class ModulationComponent : public juce::Component,
+                            private juce::Timer
 {
 public:
     explicit ModulationComponent (juce::AudioProcessorValueTreeState& apvts);
@@ -63,6 +64,7 @@ private:
         std::unique_ptr<fxme::FxmeSlider> rate, depth;
         std::unique_ptr<ComboAtt>  shapeAtt, syncRateAtt;
         std::unique_ptr<ButtonAtt> syncAtt;
+        std::atomic<float>* syncParam = nullptr;   // greys out Rate or the sync rate
 
         // ADSR controls.
         std::unique_ptr<fxme::FxmeSlider> attack, decay, sustain, release, amount;
@@ -75,6 +77,11 @@ private:
     void syncTargetBoxesFromFlat (Row& row);    // flat index -> module/param boxes
     void applyTargetFromBoxes (Row& row);       // module/param boxes -> flat index
     void updateRowTypeVisibility (Row& row);
+
+    // Polls each row's Sync parameter (so host automation and presets are
+    // seen too) and greys out the rate that does not apply: Rate when synced,
+    // the note-length box when not.
+    void timerCallback() override;
 
     juce::AudioProcessorValueTreeState& apvts;
     std::array<Row, ModEngine::numModulators> rows;

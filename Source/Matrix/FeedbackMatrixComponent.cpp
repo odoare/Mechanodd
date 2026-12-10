@@ -15,6 +15,10 @@ namespace tips = mechanodd::tips::matrix;
 FeedbackMatrixComponent::FeedbackMatrixComponent (juce::AudioProcessorValueTreeState& state)
     : apvts (state)
 {
+    // The rows carry their resonator's colour; the look-and-feel's own accent
+    // (menus, if any) stays neutral.
+    fxmeLookAndFeel.setAccentColour (MechanOddTheme::modulation);
+
     for (int c = 0; c < FeedbackMatrix::numSources; ++c)
         colHeaders.add ("S" + juce::String (c));
     for (int c = 0; c < FeedbackMatrix::numResonators; ++c)

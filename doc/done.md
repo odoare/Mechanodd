@@ -3,6 +3,44 @@
 Implemented items, newest first. Items that came from [todo.md](todo.md) keep
 their number there.
 
+## 18. The improved look-and-feel (2026-12-10)
+
+Step 5 of the standards roadmap (the FxMechanicsSuperSkill's
+`laf-controls-upgrade.md` checklist, and the 2026-08-20 audit's retrofit
+items).
+
+- **Output fader and meter on the tab row.** At the user's request they are
+  visible on every tab again: editor children over the right end of the tab
+  row (which the five tab buttons leave empty), not in the Effects tab as in
+  item 17, nor in the top bar. Tips back in `tips::bar`.
+- (audit R2) **Menus tinted.** `MechanOddTheme::applyAccent` also gives its
+  accent to every `FxmeLookAndFeel` it finds in the subtree, so each source
+  and resonator slot's menus take its colour, the modulation tab's steel. The
+  Effects tab has two look-and-feels (send amber, master steel), the matrix
+  and the global panel set theirs. The editor keeps its look-and-feel on its
+  own controls and on the tooltip window rather than on itself: one shared
+  instance would be re-tinted by every `applyAccent`.
+- **Tooltips** drawn by `FxmeLookAndFeel` (dark panel, accent hairline):
+  `tooltipWindow.setLookAndFeel`.
+- (audit R6) **Greyed-out controls**: in each modulation row, Rate when Sync
+  is on, the note-length box when it is off (a 10 Hz timer on the Sync
+  parameters, so automation is seen); a resonator's Base Hz and its label
+  when Global is off (the slot's existing timer).
+- (audit R4) The last deprecated `juce::Font (float, int)`
+  (`EffectsTabComponent`). A grep finds no other `juce::Font`,
+  `Label::setFont (float)` or `createWriterFor`; the compiler's warnings
+  would show anything else.
+- (audit R5) **Not done, on purpose**: `fxme::FxmeButton` around the three
+  hand-attached toggles. It wraps the same `ToggleButton`, drawn the same,
+  so nothing changes for the user, while their tooltips would have to move
+  to the inner button and the modulation rows be restructured.
+- Combo boxes: all have their component's look-and-feel already (checked
+  in the audit; the Effects tab's now one of two).
+- Knob style left classic. `FxmeLookAndFeel::KnobStyle::flat` (Camshaft's,
+  FxmeFX's compact panels) is one line per look-and-feel if wanted.
+
+Checked: configure. Not yet: a build, a host.
+
 ## 17 (1, 2, 8). The standard top bar, splash and icon (2026-12-10)
 
 Step 4 of the standards roadmap.

@@ -13,7 +13,6 @@
 #include "../PluginProcessor.h"
 #include "../Theme.h"
 #include "../Tooltips.h"
-#include "../OutputMeter.h"
 
 namespace tips = mechanodd::tips::effects;
 
@@ -26,7 +25,6 @@ namespace
     constexpr int kRowGap     = 3;
     constexpr int kSectionGap = 14;
     constexpr int kShowBtnW   = 26;
-    constexpr int kMeterH     = 22;    // the output meter: two stacked bars
     constexpr int kContPad    = 14;    // the panel container around the effect
     constexpr int kPresetBarW = 300;
     constexpr int kPresetBarH = 26;
@@ -36,16 +34,18 @@ namespace
 EffectsTabComponent::EffectsTabComponent (MechanOddAudioProcessor& p)
     : processor (p), apvts (p.apvts)
 {
+    laf.setAccentColour (MechanOddTheme::busColour());         // send chain
+    masterLaf.setAccentColour (MechanOddTheme::modulation);    // master chain
+
     auto styleLabel = [&] (juce::Label& l, const juce::String& text)
     {
         l.setText (text, juce::dontSendNotification);
-        l.setFont (juce::Font (12.0f, juce::Font::bold));
+        l.setFont (juce::Font (juce::FontOptions (12.0f, juce::Font::bold)));
         l.setColour (juce::Label::textColourId, juce::Colours::white.withAlpha (0.55f));
         addAndMakeVisible (l);
     };
     styleLabel (sendLabel,  "SEND");
     styleLabel (masterLabel, "MASTER");
-    styleLabel (outputLabel, "OUTPUT");
 
     placeholderLabel.setText ("Select a slot  \xe2\x96\xb6  to show its controls",
                               juce::dontSendNotification);
@@ -71,20 +71,6 @@ EffectsTabComponent::EffectsTabComponent (MechanOddAudioProcessor& p)
     MechanOddTheme::accentSlider (*sendVolumeSlider, MechanOddTheme::busColour());
     addAndMakeVisible (*sendVolumeSlider);
 
-    outputSlider = std::make_unique<fxme::FxmeSlider> (
-        apvts, MechanOddAudioProcessor::outputVolumeId, "Output", MechanOddTheme::modulation);
-    outputSlider->setSliderStyle (juce::Slider::LinearHorizontal);
-    outputSlider->setTextValueSuffix (" dB");
-    outputSlider->setLookAndFeel (&laf);
-    outputSlider->setTooltip (tips::output);
-    MechanOddTheme::accentSlider (*outputSlider, MechanOddTheme::modulation);
-    outputSlider->setColour (juce::Slider::backgroundColourId, juce::Colours::black.withAlpha (0.4f));
-    addAndMakeVisible (*outputSlider);
-
-    outputMeter = std::make_unique<OutputMeter> (p);
-    outputMeter->setTooltip (tips::meter);
-    addAndMakeVisible (*outputMeter);
-
     for (int i = 0; i < kSlotsPerChain; ++i)
         initSlot (i,                "bus",    i);
     for (int i = 0; i < kSlotsPerChain; ++i)
@@ -95,7 +81,6 @@ EffectsTabComponent::~EffectsTabComponent()
 {
     prePostButton.setLookAndFeel (nullptr);
     if (sendVolumeSlider) sendVolumeSlider->setLookAndFeel (nullptr);
-    if (outputSlider)     outputSlider->setLookAndFeel (nullptr);
     for (auto& s : slots)
         if (s) s->typeBox.setLookAndFeel (nullptr);
 }
@@ -108,7 +93,8 @@ void EffectsTabComponent::initSlot (int idx, const juce::String& chain, int pos)
 
     // Type selector
     e->typeBox.addItemList (EffectFactory::typeChoices(), 1);
-    e->typeBox.setLookAndFeel (&laf);
+    // Send and master have their own look-and-feel, for their menus' accent.
+    e->typeBox.setLookAndFeel (chain == "bus" ? &laf : &masterLaf);
     e->typeBox.setTooltip (chain == "bus" ? tips::sendSlot : tips::masterSlot);
     addAndMakeVisible (e->typeBox);
 
@@ -324,13 +310,6 @@ void EffectsTabComponent::resized()
     if (sendVolumeSlider) sendVolumeSlider->setBounds (left.removeFromTop (kRowH));
     left.removeFromTop (kSectionGap);
     layoutSection (masterLabel, kSlotsPerChain);
-
-    left.removeFromTop (kSectionGap - kRowGap);
-    outputLabel.setBounds (left.removeFromTop (kLabelH));
-    left.removeFromTop (4);
-    outputSlider->setBounds (left.removeFromTop (kRowH));
-    left.removeFromTop (kRowGap * 2);
-    outputMeter->setBounds (left.removeFromTop (kMeterH).reduced (4, 0));
 
     // Right panel: placeholder and whichever effect is active
     placeholderLabel.setBounds (rightBounds());

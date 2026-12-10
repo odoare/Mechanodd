@@ -92,7 +92,7 @@ public:
                    .load (std::memory_order_relaxed);
     }
 
-    // Post-master output level for the output meter (Effects tab), in dB. Two
+    // Post-master output level for the output meter (tab row), in dB. Two
     // ballistics per channel: a fast peak (the moving bar) and a slow peak-hold
     // (the trailing marker). Audio thread writes, GUI reads.
     float getOutputLevelDb (int ch) const { return outLevel[(size_t) juce::jlimit (0, 1, ch)].load (std::memory_order_relaxed); }

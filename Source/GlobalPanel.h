@@ -6,7 +6,7 @@
     The global settings opened by the top bar's gear button, in a callout:
     the voice count and the portamento time, and the "?" switch for the hover
     help (machine-wide, see AppSettings.h). (The output level and meter are
-    in the Effects tab, after the master chain.)
+    at the right end of the tab row.)
 
   ==============================================================================
 */

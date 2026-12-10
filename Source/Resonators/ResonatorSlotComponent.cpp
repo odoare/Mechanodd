@@ -81,6 +81,13 @@ ResonatorSlotComponent::~ResonatorSlotComponent()
 
 void ResonatorSlotComponent::timerCallback()
 {
+    // Base Hz only applies to a global resonator (per-note ones follow the
+    // notes): greyed out otherwise. The button follows the parameter through
+    // its attachment, so automation and presets are seen too.
+    const bool global = globalButton.getToggleState();
+    freqSlider->setEnabled (global);
+    freqLabel.setEnabled (global);
+
     if (! levelProvider)
         return;
 

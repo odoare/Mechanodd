@@ -4,8 +4,7 @@
     EffectsTabComponent.h
 
     Full-tab effects view: a left column with 8 type selectors (4 Send + 4
-    Master) each with an exclusive "show" button, then the plugin's output
-    (level and stereo meter, after the master chain), and a right panel that
+    Master) each with an exclusive "show" button, and a right panel that
     displays the selected slot's effect controls at full size, under a preset
     bar for that effect in that slot (its module presets, shared with the
     effect's own FxmeFX plugin; "..." opens the browser).
@@ -20,7 +19,6 @@
 #include "EffectFactory.h"
 
 class MechanOddAudioProcessor;
-class OutputMeter;
 
 class EffectsTabComponent : public juce::Component
 {
@@ -57,11 +55,6 @@ private:
 
     std::unique_ptr<fxme::FxmeSlider> sendVolumeSlider;
 
-    // The plugin's output, after the master chain: level and stereo meter.
-    juce::Label outputLabel;
-    std::unique_ptr<fxme::FxmeSlider> outputSlider;
-    std::unique_ptr<OutputMeter> outputMeter;
-
     // The shown effect's module presets. Remade when another slot or effect
     // is shown (a bar is tied to one bank for its lifetime).
     std::unique_ptr<fxme::PresetBarComponent> presetBar;
@@ -75,7 +68,8 @@ private:
     void showPanel (int slot, int type);
 
     int  activeSlot = -1;
-    fxme::FxmeLookAndFeel laf;
+    fxme::FxmeLookAndFeel laf;          // the send chain's controls
+    fxme::FxmeLookAndFeel masterLaf;    // the master chain's combo boxes
 
     void initSlot    (int slotIdx, const juce::String& chainPrefix, int posInChain);
     void activateSlot (int slotIdx);

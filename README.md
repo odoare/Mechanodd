@@ -133,8 +133,6 @@ Two serial effect chains of four slots each:
 | **Bus** | Applied to the send signal accumulated from all voices and resonators. Its output also re-enters the feedback matrix (column 9), forming a re-entrant effect loop |
 | **Master** | Applied to the final stereo mix, after the bus chain |
 
-Under the two chains, the **Output** section holds the plugin's output level (−60 to +6 dB, after the master chain) and its stereo peak-hold meter.
-
 Available effects per slot: Delay, Tube saturation, EQ, Octaver, Compressor, Limiter/maximizer, Transient shaper, Cabinet IR, Convolution Reverb.
 
 Each effect has presets of its own, shown in a preset bar above its panel ("..." opens the browser to save, rename and delete). They are the same presets as the effect's standalone FxmeFX plugin: a preset saved in MechanOdd shows up there and in every slot, and the other way round. They are stored in `FX-Mechanics/Modules/<Effect>/Presets` (under `~/.config` on Linux, `~/Library/Application Support` on macOS, `%APPDATA%` on Windows).
@@ -160,7 +158,14 @@ Visible on all tabs: the FX-Mechanics logo (click it, or the plugin's icon, for 
 | Gear | Opens the global settings below |
 | i | An overview of the plugin |
 
-The version and a link to fx-mechanics.com close the bar. The output level and meter are in the Effects tab.
+The version and a link to fx-mechanics.com close the bar.
+
+At the right end of the tab row, on every tab:
+
+| Control | Range | Description |
+|---------|-------|-------------|
+| Output | −60 to +6 dB | Output gain, after the master chain (horizontal fader) |
+| Meter | | Stereo peak-hold meter of the output (left over right) |
 
 Global settings (gear):
 

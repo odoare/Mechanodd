@@ -83,11 +83,18 @@ namespace MechanOddTheme
         b.setColour (juce::ToggleButton::tickDisabledColourId, accent.withAlpha (0.4f));
     }
 
-    // Tint every slider / combo box / toggle button in a component subtree.
+    // Tint every slider / combo box / toggle button in a component subtree,
+    // and the drop-down menus of its combo boxes: each FxmeLookAndFeel found
+    // on the way gets the accent (a menu is its own window and only sees its
+    // look-and-feel). Only call it on a subtree whose look-and-feels are its
+    // own: one inherited from above would be re-tinted too.
     inline void applyAccent (juce::Component& root, juce::Colour accent)
     {
         for (auto* child : root.getChildren())
         {
+            if (auto* fxmeLaf = dynamic_cast<fxme::FxmeLookAndFeel*> (&child->getLookAndFeel()))
+                fxmeLaf->setAccentColour (accent);
+
             if      (auto* s = dynamic_cast<juce::Slider*>        (child)) accentSlider (*s, accent);
             else if (auto* c = dynamic_cast<juce::ComboBox*>       (child)) accentComboBox (*c, accent);
             else if (auto* b = dynamic_cast<juce::ToggleButton*>   (child)) accentToggleButton (*b, accent);
