@@ -16,6 +16,18 @@
  #include <FxmeModulePresets.h>
 #endif
 
+namespace
+{
+    // The plugin state's format version, a property of the APVTS state's root
+    // (so saved in sessions and in the global presets, which are dumps of that
+    // state). A state without it is version 0: everything saved up to 0.3.1
+    // and until this was added. Bump it, and convert in setStateInformation,
+    // when a change would make an older state load wrong (a parameter renamed,
+    // removed, rescaled, or an effect type moved in EffectFactory::types()).
+    constexpr int stateVersion = 1;
+    const juce::Identifier stateVersionId { "stateVersion" };
+}
+
 //==============================================================================
 MechanOddAudioProcessor::MechanOddAudioProcessor()
 #ifndef JucePlugin_PreferredChannelConfigurations
@@ -56,6 +68,8 @@ MechanOddAudioProcessor::MechanOddAudioProcessor()
     synth.addSound (new SynthSound());
     for (int i = 0; i < numVoices; ++i)
         synth.addVoice (new SynthVoice());
+
+    apvts.state.setProperty (stateVersionId, stateVersion, nullptr);
 }
 
 void MechanOddAudioProcessor::createEffectPresets()
@@ -83,8 +97,18 @@ void MechanOddAudioProcessor::createEffectPresets()
             for (size_t t = 0; t < types.size(); ++t)
             {
                 const auto perTypePfx = EffectSlot::perTypePrefix (EffectChain::slotPrefix (chain, slot), types[t].name);
-                effectPresetTargets[perTypePfx] = std::make_unique<fxme::ModulePresetTarget> (
+                auto target = std::make_unique<fxme::ModulePresetTarget> (
                     *effectPresetLibraries[t], apvts, EffectFactory::presetPrefix (perTypePfx, types[t]));
+
+                // What the effect keeps beyond its parameters (the reverb's
+                // external IR), bound to this slot's instance of it.
+                if (types[t].bindPresetExtras)
+                {
+                    auto& effectChain = juce::String (chain) == "bus" ? busChain : masterChain;
+                    types[t].bindPresetExtras (effectChain.getSlot (slot).getEffect ((int) t), *target);
+                }
+
+                effectPresetTargets[perTypePfx] = std::move (target);
             }
 }
 
@@ -579,7 +603,9 @@ juce::AudioProcessorEditor* MechanOddAudioProcessor::createEditor()
 //==============================================================================
 void MechanOddAudioProcessor::getStateInformation (juce::MemoryBlock& destData)
 {
-    if (auto xml = apvts.copyState().createXml())
+    auto state = apvts.copyState();
+    state.setProperty (stateVersionId, stateVersion, nullptr);
+    if (auto xml = state.createXml())
         copyXmlToBinary (*xml, destData);
 }
 
@@ -587,7 +613,18 @@ void MechanOddAudioProcessor::setStateInformation (const void* data, int sizeInB
 {
     if (auto xml = getXmlFromBinary (data, sizeInBytes))
         if (xml->hasTagName (apvts.state.getType()))
-            apvts.replaceState (juce::ValueTree::fromXml (*xml));
+        {
+            auto state = juce::ValueTree::fromXml (*xml);
+
+            // 0: saved before the version existed. No conversion needed yet:
+            // up to version 1 parameters were only ever added (a missing one
+            // keeps its default).
+            const int savedVersion = (int) state.getProperty (stateVersionId, 0);
+            juce::ignoreUnused (savedVersion);
+
+            state.setProperty (stateVersionId, stateVersion, nullptr);   // now in the current format
+            apvts.replaceState (state);
+        }
 }
 
 //==============================================================================

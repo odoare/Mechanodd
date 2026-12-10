@@ -29,8 +29,9 @@ here (`.github/changelog-notes.sh`).
 - **Presets for each effect.** Each effect in a slot has a preset bar of its
   own, with the same presets as the effect's FxmeFX plugin: a preset saved in
   MechanOdd shows up there, in every slot, and the other way round. They live
-  in `FX-Mechanics/Modules/<Effect>/Presets`. Factory presets come with every
-  effect but Tube.
+  in `FX-Mechanics/Modules/<Effect>/Presets`. Each effect comes with three
+  factory presets. A Reverb preset also remembers its external IR file (by
+  its path: loading the preset finds it again if it is still there).
 - **Tooltips** on every control, with a "?" switch in the gear's panel to
   turn them off (remembered for the whole machine).
 - **From the new FxmeFX effects** (the effects in the slots are now FxmeFX
@@ -57,7 +58,8 @@ here (`.github/changelog-notes.sh`).
   made only when shown.
 - **The new look of the FxmeFX effects**: an accent colour per effect family,
   console-style faders, reworked layouts, frequency knobs on a logarithmic
-  scale.
+  scale. Each effect's panel has the size of the effect's own plugin window
+  (Tube wider and lower, Limiter and Transient lower, Reverb taller).
 - **Drop-down menus** take the colour of their section (each source and
   resonator its own, amber for the send chain), with the current choice
   ticked in that colour; **tooltips** have the same dark panel.
@@ -95,6 +97,8 @@ here (`.github/changelog-notes.sh`).
   a release build).
 - The version comes from the git tag (`cmake/Version.cmake`), and the release
   notes from this file.
+- The plugin state carries a format version (`stateVersion`, 1), in sessions
+  and global presets; a state without it is version 0.
 
 ## [0.3.1] - 2026-08-03
 

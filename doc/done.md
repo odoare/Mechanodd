@@ -3,6 +3,49 @@
 Implemented items, newest first. Items that came from [todo.md](todo.md) keep
 their number there.
 
+## 19 (6). The latest versions of the slot effects (2026-12-10)
+
+Step 6 of the roadmap. The effects themselves came with step 1 (FxmeFX 0.4.2
+to 0.6.1); this step checks and finishes what that implies for MechanOdd.
+
+- **Sessions are safe.** Between the two FxmeFX pins the nine effects'
+  parameters were only added (Del PingPong, Tube Oversampling, EQ band
+  `_Mode`, Comp ExtSc / ScHighPass / ScLowPass, Lim TruePeak, Rev
+  FilterLive / LowCut / HighCut), none renamed or removed, and no range or
+  default changed (the logarithmic frequency knobs are a display setting of
+  the panels). A missing parameter keeps its default, which is the old
+  behaviour for every one of them. Compared with a script over
+  `addParameters` at both commits.
+- (audit H1) **State version.** `stateVersion` (1) is a property of the APVTS
+  state's root: stamped at construction, on save, and after a restore, so
+  sessions and global presets carry it. A state without it is 0; nothing
+  needs converting yet (comment in `setStateInformation` says when to).
+- **Panel sizes** from FxmeFX's own editors (`kPreferredWidth` /
+  `kPreferredHeight` less its top bar): Delay 600 x 340, Tube 500 x 350,
+  Limiter 600 x 220, Transient 480 x 220, Reverb 530 x 460.
+- (6) **Reverb external IR in its module presets**, as in FxmeFX's own
+  plugin: its path in the preset's `<Extra>`. A new optional
+  `EffectTypeInfo::bindPresetExtras` hook, set for ConvolReverb, binds each
+  slot's reverb instance to its preset target (`createEffectPresets`).
+- **Cab's external IR** (new in FxmeFX) needed nothing: Cab embeds it in the
+  APVTS state itself (`fxme::EmbeddedAudio`, slot-prefixed), so sessions and
+  global presets carry it. Its module presets do not, as in FxmeFX.
+- **Decided, nothing to do:**
+  - Compressor side-chain: not offered. `addParameters` and the component
+    are called without it (the defaults), so there is no Ext SC switch;
+    the detector filters (SC HP / LP) work on the input as usual.
+  - Compact panels: not used; the Effects tab shows one effect at full size.
+  - Latency of Tube's oversampling and the Limiter's True Peak mode (a few
+    samples, both off by default): not reported. Inside the send chain it
+    is part of the feedback loop, where reporting means nothing, and an
+    instrument whose latency changes with a switch makes hosts re-sync.
+    Left in the CHANGELOG's "Known issues".
+- The changelog's "Tube has no factory presets" was stale: each of the nine
+  effects has three.
+
+Checked: configure. Not yet: a build, a host (an old session with effects,
+a Reverb module preset with an external IR saved and reloaded).
+
 ## 18. The improved look-and-feel (2026-12-10)
 
 Step 5 of the standards roadmap (the FxMechanicsSuperSkill's

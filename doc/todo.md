@@ -23,7 +23,7 @@ effects. Camshaft is the reference for the build and the top bar.
 | 3 | 24 | CLAP (done) |
 | 4 | 17 | The standard top bar, splash and icon (done) |
 | 5 | 18 | The improved look-and-feel, JUCE deprecations (done) |
-| 6 | 19 | The latest versions of the embedded FxmeFX effects |
+| 6 | 19 | The latest versions of the embedded FxmeFX effects (done) |
 | 7 | 20 | New FxmeFX effects in the slots |
 | 8 | 21 | Docs and release |
 
@@ -32,29 +32,6 @@ effects. Camshaft is the reference for the build and the top bar.
 Done (items 15, 16, 24, 17, 18; see [done.md](done.md)).
 
 ## Phase 2: effects
-
-19. **Step 6: the latest versions of the nine slot effects** (StereoDelay,
-    Tube, Equalizer, Oct, Compressor, Limiter, Transient, Cab, ConvolReverb).
-    - First (audit H1) **a version attribute on the plugin state**:
-      `getStateInformation` writes none, `setStateInformation` reads none.
-      Any state saved before it exists can only be guessed at, and this step
-      is the first that may need a conversion on load.
-    - Adopt what is new in FxmeFX: compact panels, the shared theme, Limiter
-      true peak, per-band M/S in the Equalizer, Tube oversampling.
-    - List the parameter IDs that changed: sessions, host automation, the 18
-      factory presets and the module presets depend on them.
-    - Latency: Tube's oversampling and the Limiter's True Peak mode (both
-      already reachable since step 1, off by default) delay the chain by a
-      few samples that the processor does not report (`Tube::
-      getLatencySamples()`, the limiter's 6 samples). Report the sum through
-      `setLatencySamples`, or accept it and say so (CHANGELOG "Known
-      issues" for now).
-    - Cab's external IR (Load... per side, new in FxmeFX) is reachable from
-      the panel: check that it is stored in MechanOdd's sessions and
-      presets like in FxmeFX's own plugin.
-    - Decide what the Compressor's sidechain means in a synth's effect chain
-      (hidden, or fed from somewhere).
-    - (7) Listen to the effects' factory presets in MechanOdd's context.
 
 20. **Step 7: new effects in the slots**, a few per commit, always appended at
     the end of `EffectFactory::typeChoices()`: the slot type parameter stores
@@ -84,13 +61,9 @@ Done (items 15, 16, 24, 17, 18; see [done.md](done.md)).
 
 ## Presets
 
-6. **ConvolReverb external IR in module presets.** FxmeFX's own plugin saves
-   the external IR path in the preset's `<Extra>`
-   (`onWriteExtra` / `onReadExtra`); MechanOdd's targets do not, so a reverb
-   preset saved here holds only the built-in IR index. Needs the audio-thread
-   `ConvolReverb` of each slot reachable from the processor (`EffectSlot`
-   keeps it private). The IR should travel as `fxme::EmbeddedAudio`, not as a
-   path. Look at it during step 6. Low priority.
+7. **Listen to the effect factory presets** in MechanOdd's context (three
+   per effect, drafted for FxmeFX's plugins): whether they suit a synth's
+   send and master chains. Low priority.
 
 ## Code
 

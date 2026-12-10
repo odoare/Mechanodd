@@ -255,16 +255,41 @@ namespace
 
 const std::vector<EffectTypeInfo>& EffectFactory::types()
 {
+    // Panel sizes: those of FxmeFX's own editors (their kPreferredWidth and
+    // kPreferredHeight, less FxmeFX's top bar), clamped to the tab's room.
     static const std::vector<EffectTypeInfo> registry = {
-        makeEntry<StereoDelay,  StereoDelayComponent>  ("Delay",     "StereoDelay", "Del",   600, 300),
-        makeEntry<Tube,         TubeComponent>          ("Tube",      "Tube",        "Tube",  640, 300),
+        makeEntry<StereoDelay,  StereoDelayComponent>  ("Delay",     "StereoDelay", "Del",   600, 340),
+        makeEntry<Tube,         TubeComponent>          ("Tube",      "Tube",        "Tube",  500, 350),
         makeEntry<Equalizer,    EqualizerComponent>     ("EQ",        "Equalizer",   "EQ",    600, 700),
         makeEntry<Oct,          OctComponent>           ("Oct",       "Oct",         "Oct",   520, 320),
         makeEntry<Compressor,   CompressorComponent>    ("Comp",      "Compressor",  "Comp",  600, 300),
-        makeEntry<Limiter,      LimiterComponent>       ("Limit",     "Limiter",     "Lim",   520, 280),
-        makeEntry<Transient,    TransientComponent>     ("Transient", "Transient",   "Trans", 480, 300),
+        makeEntry<Limiter,      LimiterComponent>       ("Limit",     "Limiter",     "Lim",   600, 220),
+        makeEntry<Transient,    TransientComponent>     ("Transient", "Transient",   "Trans", 480, 220),
         makeIREntry<CabAdapter,          CabComponent>          ("Cab",    "Cab",          "Cab", 600, 400),
-        makeIREntry<ConvolReverbAdapter, ConvolReverbComponent>  ("Reverb", "ConvolReverb", "Rev", 600, 400),
+        [] {
+            auto e = makeIREntry<ConvolReverbAdapter, ConvolReverbComponent> ("Reverb", "ConvolReverb", "Rev", 530, 460);
+            // As FxmeFX's own reverb plugin: a module preset keeps the external
+            // IR as its file's path (not the audio, which the session embeds
+            // but which would make preset files heavy). Loading one puts that
+            // file back in the External slot if it is still there; if not, the
+            // reverb falls back to its first built-in IR.
+            e.bindPresetExtras = [] (Effect& fx, fxme::ModulePresetTarget& target)
+            {
+                auto& reverb = static_cast<ConvolReverbAdapter&> (fx).get();
+                target.onWriteExtra = [&reverb] (juce::XmlElement& extra)
+                {
+                    if (reverb.hasExternalIR() && reverb.getExternalIRPath().isNotEmpty())
+                        extra.setAttribute ("externalIR", reverb.getExternalIRPath());
+                };
+                target.onReadExtra = [&reverb] (const juce::XmlElement* extra)
+                {
+                    const juce::File file (extra != nullptr ? extra->getStringAttribute ("externalIR") : juce::String());
+                    if (file != juce::File() && file.existsAsFile())
+                        reverb.setExternalIRFile (file);
+                };
+            };
+            return e;
+        }(),
     };
     return registry;
 }

@@ -36,6 +36,11 @@ struct EffectTypeInfo
     std::function<std::unique_ptr<juce::Component> (Effect&, juce::AudioProcessorValueTreeState&, const juce::String&)> createComponent;
     int preferredWidth  = 600;
     int preferredHeight = 400;
+
+    // Optional: what the effect keeps in its module presets beyond its
+    // parameters (ModulePresetTarget's onWriteExtra / onReadExtra), for one
+    // instance and its target. Set for ConvolReverb (its external IR).
+    std::function<void (Effect&, fxme::ModulePresetTarget&)> bindPresetExtras;
 };
 
 namespace EffectFactory
