@@ -16,6 +16,8 @@ here (`.github/changelog-notes.sh`).
 
 ### Added
 
+- 3 new factory presets
+
 - **FxmeNet support.** Under [FxmeNet](https://github.com/odoare/FxmeNet),
   MechanOdd plays on the server while its editor stays in the DAW and works
   as usual: the output meter, the matrix's and resonators' meters and the

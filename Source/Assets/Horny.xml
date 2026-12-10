@@ -1,0 +1,1936 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Parameters presetName="Horny" presetIsFactory="0" stateVersion="2">
+  <PARAM id="bus_fx0_Cab_Cab_Gain" value="0.0"/>
+  <PARAM id="bus_fx0_Cab_Cab_IRL" value="1.0"/>
+  <PARAM id="bus_fx0_Cab_Cab_IRR" value="2.0"/>
+  <PARAM id="bus_fx0_Cab_Cab_On" value="1.0"/>
+  <PARAM id="bus_fx0_Comp_Comp_Attack" value="10.0"/>
+  <PARAM id="bus_fx0_Comp_Comp_Gain" value="0.0"/>
+  <PARAM id="bus_fx0_Comp_Comp_Knee" value="0.0"/>
+  <PARAM id="bus_fx0_Comp_Comp_On" value="1.0"/>
+  <PARAM id="bus_fx0_Comp_Comp_PeakRms" value="0.0"/>
+  <PARAM id="bus_fx0_Comp_Comp_PreGain" value="0.0"/>
+  <PARAM id="bus_fx0_Comp_Comp_Ratio" value="8.479999542236328"/>
+  <PARAM id="bus_fx0_Comp_Comp_RelMode" value="0.0"/>
+  <PARAM id="bus_fx0_Comp_Comp_Release" value="100.0"/>
+  <PARAM id="bus_fx0_Comp_Comp_Thresh" value="-46.5"/>
+  <PARAM id="bus_fx0_Delay_Del_CrossFdbk" value="-60.0"/>
+  <PARAM id="bus_fx0_Delay_Del_DelayL" value="0.5"/>
+  <PARAM id="bus_fx0_Delay_Del_DelayR" value="0.75"/>
+  <PARAM id="bus_fx0_Delay_Del_DryGain" value="0.0"/>
+  <PARAM id="bus_fx0_Delay_Del_FdbkL" value="-6.0"/>
+  <PARAM id="bus_fx0_Delay_Del_FdbkR" value="-6.0"/>
+  <PARAM id="bus_fx0_Delay_Del_FilterCutoff" value="20000.0"/>
+  <PARAM id="bus_fx0_Delay_Del_FilterQ" value="0.7100000381469727"/>
+  <PARAM id="bus_fx0_Delay_Del_On" value="1.0"/>
+  <PARAM id="bus_fx0_Delay_Del_WetGain" value="-6.0"/>
+  <PARAM id="bus_fx0_EQ_EQ_B1_Freq" value="500.0"/>
+  <PARAM id="bus_fx0_EQ_EQ_B1_Gain" value="0.0"/>
+  <PARAM id="bus_fx0_EQ_EQ_B1_Q" value="1.0"/>
+  <PARAM id="bus_fx0_EQ_EQ_B1_Type" value="2.0"/>
+  <PARAM id="bus_fx0_EQ_EQ_B2_Freq" value="2000.0"/>
+  <PARAM id="bus_fx0_EQ_EQ_B2_Gain" value="0.0"/>
+  <PARAM id="bus_fx0_EQ_EQ_B2_Q" value="1.0"/>
+  <PARAM id="bus_fx0_EQ_EQ_B2_Type" value="2.0"/>
+  <PARAM id="bus_fx0_EQ_EQ_B3_Freq" value="3500.0"/>
+  <PARAM id="bus_fx0_EQ_EQ_B3_Gain" value="0.0"/>
+  <PARAM id="bus_fx0_EQ_EQ_B3_Q" value="1.0"/>
+  <PARAM id="bus_fx0_EQ_EQ_B3_Type" value="2.0"/>
+  <PARAM id="bus_fx0_EQ_EQ_HS_Freq" value="5000.0"/>
+  <PARAM id="bus_fx0_EQ_EQ_HS_Gain" value="0.0"/>
+  <PARAM id="bus_fx0_EQ_EQ_HS_Q" value="1.0"/>
+  <PARAM id="bus_fx0_EQ_EQ_HS_Type" value="4.0"/>
+  <PARAM id="bus_fx0_EQ_EQ_LS_Freq" value="1504.179931640625"/>
+  <PARAM id="bus_fx0_EQ_EQ_LS_Gain" value="-20.36000061035156"/>
+  <PARAM id="bus_fx0_EQ_EQ_LS_Q" value="1.0"/>
+  <PARAM id="bus_fx0_EQ_EQ_LS_Type" value="3.0"/>
+  <PARAM id="bus_fx0_EQ_EQ_On" value="1.0"/>
+  <PARAM id="bus_fx0_EQ_EQ_PostGain" value="-24.0"/>
+  <PARAM id="bus_fx0_Limit_Lim_Ceiling" value="-0.2999992370605469"/>
+  <PARAM id="bus_fx0_Limit_Lim_Drive" value="0.0"/>
+  <PARAM id="bus_fx0_Limit_Lim_On" value="0.0"/>
+  <PARAM id="bus_fx0_Limit_Lim_Release" value="50.0"/>
+  <PARAM id="bus_fx0_Oct_Oct_Detect" value="399.9999694824219"/>
+  <PARAM id="bus_fx0_Oct_Oct_Dry" value="0.0"/>
+  <PARAM id="bus_fx0_Oct_Oct_Oct1" value="-6.0"/>
+  <PARAM id="bus_fx0_Oct_Oct_Oct2" value="-60.0"/>
+  <PARAM id="bus_fx0_Oct_Oct_On" value="1.0"/>
+  <PARAM id="bus_fx0_Oct_Oct_Tone" value="2000.0"/>
+  <PARAM id="bus_fx0_Reverb_Rev_DryGain" value="-60.0"/>
+  <PARAM id="bus_fx0_Reverb_Rev_IR" value="1.0"/>
+  <PARAM id="bus_fx0_Reverb_Rev_Length" value="1.0"/>
+  <PARAM id="bus_fx0_Reverb_Rev_On" value="1.0"/>
+  <PARAM id="bus_fx0_Reverb_Rev_Shape" value="0.0"/>
+  <PARAM id="bus_fx0_Reverb_Rev_StartOffset" value="0.0"/>
+  <PARAM id="bus_fx0_Reverb_Rev_WetGain" value="0.0"/>
+  <PARAM id="bus_fx0_Transient_Trans_Attack" value="0.0"/>
+  <PARAM id="bus_fx0_Transient_Trans_Character" value="1.0"/>
+  <PARAM id="bus_fx0_Transient_Trans_Gain" value="0.0"/>
+  <PARAM id="bus_fx0_Transient_Trans_On" value="0.0"/>
+  <PARAM id="bus_fx0_Transient_Trans_PreGain" value="0.0"/>
+  <PARAM id="bus_fx0_Transient_Trans_Sustain" value="0.0"/>
+  <PARAM id="bus_fx0_Tube_Tube_Bias" value="0.0"/>
+  <PARAM id="bus_fx0_Tube_Tube_Drive" value="0.0"/>
+  <PARAM id="bus_fx0_Tube_Tube_Model" value="0.0"/>
+  <PARAM id="bus_fx0_Tube_Tube_On" value="0.0"/>
+  <PARAM id="bus_fx0_Tube_Tube_Out" value="0.0"/>
+  <PARAM id="bus_fx0_Tube_Tube_Sag" value="0.5"/>
+  <PARAM id="bus_fx0_Tube_Tube_Tone" value="0.0"/>
+  <PARAM id="bus_fx0_type" value="0.0"/>
+  <PARAM id="bus_fx1_Cab_Cab_Gain" value="0.0"/>
+  <PARAM id="bus_fx1_Cab_Cab_IRL" value="1.0"/>
+  <PARAM id="bus_fx1_Cab_Cab_IRR" value="2.0"/>
+  <PARAM id="bus_fx1_Cab_Cab_On" value="1.0"/>
+  <PARAM id="bus_fx1_Comp_Comp_Attack" value="10.0"/>
+  <PARAM id="bus_fx1_Comp_Comp_Gain" value="0.0"/>
+  <PARAM id="bus_fx1_Comp_Comp_Knee" value="0.0"/>
+  <PARAM id="bus_fx1_Comp_Comp_On" value="0.0"/>
+  <PARAM id="bus_fx1_Comp_Comp_PeakRms" value="0.0"/>
+  <PARAM id="bus_fx1_Comp_Comp_PreGain" value="0.0"/>
+  <PARAM id="bus_fx1_Comp_Comp_Ratio" value="1.0"/>
+  <PARAM id="bus_fx1_Comp_Comp_RelMode" value="0.0"/>
+  <PARAM id="bus_fx1_Comp_Comp_Release" value="100.0"/>
+  <PARAM id="bus_fx1_Comp_Comp_Thresh" value="0.0"/>
+  <PARAM id="bus_fx1_Delay_Del_CrossFdbk" value="-60.0"/>
+  <PARAM id="bus_fx1_Delay_Del_DelayL" value="0.5"/>
+  <PARAM id="bus_fx1_Delay_Del_DelayR" value="0.75"/>
+  <PARAM id="bus_fx1_Delay_Del_DryGain" value="0.0"/>
+  <PARAM id="bus_fx1_Delay_Del_FdbkL" value="-6.0"/>
+  <PARAM id="bus_fx1_Delay_Del_FdbkR" value="-6.0"/>
+  <PARAM id="bus_fx1_Delay_Del_FilterCutoff" value="20000.0"/>
+  <PARAM id="bus_fx1_Delay_Del_FilterQ" value="0.7100000381469727"/>
+  <PARAM id="bus_fx1_Delay_Del_On" value="1.0"/>
+  <PARAM id="bus_fx1_Delay_Del_WetGain" value="-6.0"/>
+  <PARAM id="bus_fx1_EQ_EQ_B1_Freq" value="500.0"/>
+  <PARAM id="bus_fx1_EQ_EQ_B1_Gain" value="0.0"/>
+  <PARAM id="bus_fx1_EQ_EQ_B1_Q" value="1.0"/>
+  <PARAM id="bus_fx1_EQ_EQ_B1_Type" value="2.0"/>
+  <PARAM id="bus_fx1_EQ_EQ_B2_Freq" value="2000.0"/>
+  <PARAM id="bus_fx1_EQ_EQ_B2_Gain" value="0.0"/>
+  <PARAM id="bus_fx1_EQ_EQ_B2_Q" value="1.0"/>
+  <PARAM id="bus_fx1_EQ_EQ_B2_Type" value="2.0"/>
+  <PARAM id="bus_fx1_EQ_EQ_B3_Freq" value="3500.0"/>
+  <PARAM id="bus_fx1_EQ_EQ_B3_Gain" value="0.0"/>
+  <PARAM id="bus_fx1_EQ_EQ_B3_Q" value="1.0"/>
+  <PARAM id="bus_fx1_EQ_EQ_B3_Type" value="2.0"/>
+  <PARAM id="bus_fx1_EQ_EQ_HS_Freq" value="5000.0"/>
+  <PARAM id="bus_fx1_EQ_EQ_HS_Gain" value="0.0"/>
+  <PARAM id="bus_fx1_EQ_EQ_HS_Q" value="1.0"/>
+  <PARAM id="bus_fx1_EQ_EQ_HS_Type" value="4.0"/>
+  <PARAM id="bus_fx1_EQ_EQ_LS_Freq" value="100.0"/>
+  <PARAM id="bus_fx1_EQ_EQ_LS_Gain" value="0.0"/>
+  <PARAM id="bus_fx1_EQ_EQ_LS_Q" value="1.0"/>
+  <PARAM id="bus_fx1_EQ_EQ_LS_Type" value="3.0"/>
+  <PARAM id="bus_fx1_EQ_EQ_On" value="0.0"/>
+  <PARAM id="bus_fx1_EQ_EQ_PostGain" value="0.0"/>
+  <PARAM id="bus_fx1_Limit_Lim_Ceiling" value="-0.2999992370605469"/>
+  <PARAM id="bus_fx1_Limit_Lim_Drive" value="0.0"/>
+  <PARAM id="bus_fx1_Limit_Lim_On" value="0.0"/>
+  <PARAM id="bus_fx1_Limit_Lim_Release" value="50.0"/>
+  <PARAM id="bus_fx1_Oct_Oct_Detect" value="399.9999694824219"/>
+  <PARAM id="bus_fx1_Oct_Oct_Dry" value="0.0"/>
+  <PARAM id="bus_fx1_Oct_Oct_Oct1" value="-6.0"/>
+  <PARAM id="bus_fx1_Oct_Oct_Oct2" value="-60.0"/>
+  <PARAM id="bus_fx1_Oct_Oct_On" value="1.0"/>
+  <PARAM id="bus_fx1_Oct_Oct_Tone" value="2000.0"/>
+  <PARAM id="bus_fx1_Reverb_Rev_DryGain" value="-60.0"/>
+  <PARAM id="bus_fx1_Reverb_Rev_IR" value="1.0"/>
+  <PARAM id="bus_fx1_Reverb_Rev_Length" value="1.0"/>
+  <PARAM id="bus_fx1_Reverb_Rev_On" value="1.0"/>
+  <PARAM id="bus_fx1_Reverb_Rev_Shape" value="0.0"/>
+  <PARAM id="bus_fx1_Reverb_Rev_StartOffset" value="0.0"/>
+  <PARAM id="bus_fx1_Reverb_Rev_WetGain" value="0.0"/>
+  <PARAM id="bus_fx1_Transient_Trans_Attack" value="0.0"/>
+  <PARAM id="bus_fx1_Transient_Trans_Character" value="1.0"/>
+  <PARAM id="bus_fx1_Transient_Trans_Gain" value="0.0"/>
+  <PARAM id="bus_fx1_Transient_Trans_On" value="0.0"/>
+  <PARAM id="bus_fx1_Transient_Trans_PreGain" value="0.0"/>
+  <PARAM id="bus_fx1_Transient_Trans_Sustain" value="0.0"/>
+  <PARAM id="bus_fx1_Tube_Tube_Bias" value="0.0"/>
+  <PARAM id="bus_fx1_Tube_Tube_Drive" value="0.0"/>
+  <PARAM id="bus_fx1_Tube_Tube_Model" value="0.0"/>
+  <PARAM id="bus_fx1_Tube_Tube_On" value="0.0"/>
+  <PARAM id="bus_fx1_Tube_Tube_Out" value="0.0"/>
+  <PARAM id="bus_fx1_Tube_Tube_Sag" value="0.5"/>
+  <PARAM id="bus_fx1_Tube_Tube_Tone" value="0.0"/>
+  <PARAM id="bus_fx1_type" value="0.0"/>
+  <PARAM id="bus_fx2_Cab_Cab_Gain" value="0.0"/>
+  <PARAM id="bus_fx2_Cab_Cab_IRL" value="1.0"/>
+  <PARAM id="bus_fx2_Cab_Cab_IRR" value="2.0"/>
+  <PARAM id="bus_fx2_Cab_Cab_On" value="1.0"/>
+  <PARAM id="bus_fx2_Comp_Comp_Attack" value="10.0"/>
+  <PARAM id="bus_fx2_Comp_Comp_Gain" value="0.0"/>
+  <PARAM id="bus_fx2_Comp_Comp_Knee" value="0.0"/>
+  <PARAM id="bus_fx2_Comp_Comp_On" value="0.0"/>
+  <PARAM id="bus_fx2_Comp_Comp_PeakRms" value="0.0"/>
+  <PARAM id="bus_fx2_Comp_Comp_PreGain" value="0.0"/>
+  <PARAM id="bus_fx2_Comp_Comp_Ratio" value="1.0"/>
+  <PARAM id="bus_fx2_Comp_Comp_RelMode" value="0.0"/>
+  <PARAM id="bus_fx2_Comp_Comp_Release" value="100.0"/>
+  <PARAM id="bus_fx2_Comp_Comp_Thresh" value="0.0"/>
+  <PARAM id="bus_fx2_Delay_Del_CrossFdbk" value="-60.0"/>
+  <PARAM id="bus_fx2_Delay_Del_DelayL" value="0.5"/>
+  <PARAM id="bus_fx2_Delay_Del_DelayR" value="0.75"/>
+  <PARAM id="bus_fx2_Delay_Del_DryGain" value="0.0"/>
+  <PARAM id="bus_fx2_Delay_Del_FdbkL" value="-6.0"/>
+  <PARAM id="bus_fx2_Delay_Del_FdbkR" value="-6.0"/>
+  <PARAM id="bus_fx2_Delay_Del_FilterCutoff" value="20000.0"/>
+  <PARAM id="bus_fx2_Delay_Del_FilterQ" value="0.7100000381469727"/>
+  <PARAM id="bus_fx2_Delay_Del_On" value="1.0"/>
+  <PARAM id="bus_fx2_Delay_Del_WetGain" value="-6.0"/>
+  <PARAM id="bus_fx2_EQ_EQ_B1_Freq" value="500.0"/>
+  <PARAM id="bus_fx2_EQ_EQ_B1_Gain" value="0.0"/>
+  <PARAM id="bus_fx2_EQ_EQ_B1_Q" value="1.0"/>
+  <PARAM id="bus_fx2_EQ_EQ_B1_Type" value="2.0"/>
+  <PARAM id="bus_fx2_EQ_EQ_B2_Freq" value="2000.0"/>
+  <PARAM id="bus_fx2_EQ_EQ_B2_Gain" value="0.0"/>
+  <PARAM id="bus_fx2_EQ_EQ_B2_Q" value="1.0"/>
+  <PARAM id="bus_fx2_EQ_EQ_B2_Type" value="2.0"/>
+  <PARAM id="bus_fx2_EQ_EQ_B3_Freq" value="3500.0"/>
+  <PARAM id="bus_fx2_EQ_EQ_B3_Gain" value="0.0"/>
+  <PARAM id="bus_fx2_EQ_EQ_B3_Q" value="1.0"/>
+  <PARAM id="bus_fx2_EQ_EQ_B3_Type" value="2.0"/>
+  <PARAM id="bus_fx2_EQ_EQ_HS_Freq" value="5000.0"/>
+  <PARAM id="bus_fx2_EQ_EQ_HS_Gain" value="0.0"/>
+  <PARAM id="bus_fx2_EQ_EQ_HS_Q" value="1.0"/>
+  <PARAM id="bus_fx2_EQ_EQ_HS_Type" value="4.0"/>
+  <PARAM id="bus_fx2_EQ_EQ_LS_Freq" value="100.0"/>
+  <PARAM id="bus_fx2_EQ_EQ_LS_Gain" value="0.0"/>
+  <PARAM id="bus_fx2_EQ_EQ_LS_Q" value="1.0"/>
+  <PARAM id="bus_fx2_EQ_EQ_LS_Type" value="3.0"/>
+  <PARAM id="bus_fx2_EQ_EQ_On" value="0.0"/>
+  <PARAM id="bus_fx2_EQ_EQ_PostGain" value="0.0"/>
+  <PARAM id="bus_fx2_Limit_Lim_Ceiling" value="-0.2999992370605469"/>
+  <PARAM id="bus_fx2_Limit_Lim_Drive" value="0.0"/>
+  <PARAM id="bus_fx2_Limit_Lim_On" value="0.0"/>
+  <PARAM id="bus_fx2_Limit_Lim_Release" value="50.0"/>
+  <PARAM id="bus_fx2_Oct_Oct_Detect" value="399.9999694824219"/>
+  <PARAM id="bus_fx2_Oct_Oct_Dry" value="0.0"/>
+  <PARAM id="bus_fx2_Oct_Oct_Oct1" value="-6.0"/>
+  <PARAM id="bus_fx2_Oct_Oct_Oct2" value="-60.0"/>
+  <PARAM id="bus_fx2_Oct_Oct_On" value="1.0"/>
+  <PARAM id="bus_fx2_Oct_Oct_Tone" value="2000.0"/>
+  <PARAM id="bus_fx2_Reverb_Rev_DryGain" value="-60.0"/>
+  <PARAM id="bus_fx2_Reverb_Rev_IR" value="1.0"/>
+  <PARAM id="bus_fx2_Reverb_Rev_Length" value="1.0"/>
+  <PARAM id="bus_fx2_Reverb_Rev_On" value="1.0"/>
+  <PARAM id="bus_fx2_Reverb_Rev_Shape" value="0.0"/>
+  <PARAM id="bus_fx2_Reverb_Rev_StartOffset" value="0.0"/>
+  <PARAM id="bus_fx2_Reverb_Rev_WetGain" value="0.0"/>
+  <PARAM id="bus_fx2_Transient_Trans_Attack" value="0.0"/>
+  <PARAM id="bus_fx2_Transient_Trans_Character" value="1.0"/>
+  <PARAM id="bus_fx2_Transient_Trans_Gain" value="0.0"/>
+  <PARAM id="bus_fx2_Transient_Trans_On" value="0.0"/>
+  <PARAM id="bus_fx2_Transient_Trans_PreGain" value="0.0"/>
+  <PARAM id="bus_fx2_Transient_Trans_Sustain" value="0.0"/>
+  <PARAM id="bus_fx2_Tube_Tube_Bias" value="0.0"/>
+  <PARAM id="bus_fx2_Tube_Tube_Drive" value="0.0"/>
+  <PARAM id="bus_fx2_Tube_Tube_Model" value="0.0"/>
+  <PARAM id="bus_fx2_Tube_Tube_On" value="0.0"/>
+  <PARAM id="bus_fx2_Tube_Tube_Out" value="0.0"/>
+  <PARAM id="bus_fx2_Tube_Tube_Sag" value="0.5"/>
+  <PARAM id="bus_fx2_Tube_Tube_Tone" value="0.0"/>
+  <PARAM id="bus_fx2_type" value="0.0"/>
+  <PARAM id="bus_fx3_Cab_Cab_Gain" value="0.0"/>
+  <PARAM id="bus_fx3_Cab_Cab_IRL" value="1.0"/>
+  <PARAM id="bus_fx3_Cab_Cab_IRR" value="2.0"/>
+  <PARAM id="bus_fx3_Cab_Cab_On" value="1.0"/>
+  <PARAM id="bus_fx3_Comp_Comp_Attack" value="10.0"/>
+  <PARAM id="bus_fx3_Comp_Comp_Gain" value="0.0"/>
+  <PARAM id="bus_fx3_Comp_Comp_Knee" value="0.0"/>
+  <PARAM id="bus_fx3_Comp_Comp_On" value="0.0"/>
+  <PARAM id="bus_fx3_Comp_Comp_PeakRms" value="0.0"/>
+  <PARAM id="bus_fx3_Comp_Comp_PreGain" value="0.0"/>
+  <PARAM id="bus_fx3_Comp_Comp_Ratio" value="1.0"/>
+  <PARAM id="bus_fx3_Comp_Comp_RelMode" value="0.0"/>
+  <PARAM id="bus_fx3_Comp_Comp_Release" value="100.0"/>
+  <PARAM id="bus_fx3_Comp_Comp_Thresh" value="0.0"/>
+  <PARAM id="bus_fx3_Delay_Del_CrossFdbk" value="-60.0"/>
+  <PARAM id="bus_fx3_Delay_Del_DelayL" value="0.5"/>
+  <PARAM id="bus_fx3_Delay_Del_DelayR" value="0.75"/>
+  <PARAM id="bus_fx3_Delay_Del_DryGain" value="0.0"/>
+  <PARAM id="bus_fx3_Delay_Del_FdbkL" value="-6.0"/>
+  <PARAM id="bus_fx3_Delay_Del_FdbkR" value="-6.0"/>
+  <PARAM id="bus_fx3_Delay_Del_FilterCutoff" value="20000.0"/>
+  <PARAM id="bus_fx3_Delay_Del_FilterQ" value="0.7100000381469727"/>
+  <PARAM id="bus_fx3_Delay_Del_On" value="1.0"/>
+  <PARAM id="bus_fx3_Delay_Del_WetGain" value="-6.0"/>
+  <PARAM id="bus_fx3_EQ_EQ_B1_Freq" value="500.0"/>
+  <PARAM id="bus_fx3_EQ_EQ_B1_Gain" value="0.0"/>
+  <PARAM id="bus_fx3_EQ_EQ_B1_Q" value="1.0"/>
+  <PARAM id="bus_fx3_EQ_EQ_B1_Type" value="2.0"/>
+  <PARAM id="bus_fx3_EQ_EQ_B2_Freq" value="2000.0"/>
+  <PARAM id="bus_fx3_EQ_EQ_B2_Gain" value="0.0"/>
+  <PARAM id="bus_fx3_EQ_EQ_B2_Q" value="1.0"/>
+  <PARAM id="bus_fx3_EQ_EQ_B2_Type" value="2.0"/>
+  <PARAM id="bus_fx3_EQ_EQ_B3_Freq" value="3500.0"/>
+  <PARAM id="bus_fx3_EQ_EQ_B3_Gain" value="0.0"/>
+  <PARAM id="bus_fx3_EQ_EQ_B3_Q" value="1.0"/>
+  <PARAM id="bus_fx3_EQ_EQ_B3_Type" value="2.0"/>
+  <PARAM id="bus_fx3_EQ_EQ_HS_Freq" value="5000.0"/>
+  <PARAM id="bus_fx3_EQ_EQ_HS_Gain" value="0.0"/>
+  <PARAM id="bus_fx3_EQ_EQ_HS_Q" value="1.0"/>
+  <PARAM id="bus_fx3_EQ_EQ_HS_Type" value="4.0"/>
+  <PARAM id="bus_fx3_EQ_EQ_LS_Freq" value="100.0"/>
+  <PARAM id="bus_fx3_EQ_EQ_LS_Gain" value="0.0"/>
+  <PARAM id="bus_fx3_EQ_EQ_LS_Q" value="1.0"/>
+  <PARAM id="bus_fx3_EQ_EQ_LS_Type" value="3.0"/>
+  <PARAM id="bus_fx3_EQ_EQ_On" value="0.0"/>
+  <PARAM id="bus_fx3_EQ_EQ_PostGain" value="0.0"/>
+  <PARAM id="bus_fx3_Limit_Lim_Ceiling" value="-0.2999992370605469"/>
+  <PARAM id="bus_fx3_Limit_Lim_Drive" value="0.0"/>
+  <PARAM id="bus_fx3_Limit_Lim_On" value="0.0"/>
+  <PARAM id="bus_fx3_Limit_Lim_Release" value="50.0"/>
+  <PARAM id="bus_fx3_Oct_Oct_Detect" value="399.9999694824219"/>
+  <PARAM id="bus_fx3_Oct_Oct_Dry" value="0.0"/>
+  <PARAM id="bus_fx3_Oct_Oct_Oct1" value="-6.0"/>
+  <PARAM id="bus_fx3_Oct_Oct_Oct2" value="-60.0"/>
+  <PARAM id="bus_fx3_Oct_Oct_On" value="1.0"/>
+  <PARAM id="bus_fx3_Oct_Oct_Tone" value="2000.0"/>
+  <PARAM id="bus_fx3_Reverb_Rev_DryGain" value="-60.0"/>
+  <PARAM id="bus_fx3_Reverb_Rev_IR" value="1.0"/>
+  <PARAM id="bus_fx3_Reverb_Rev_Length" value="1.0"/>
+  <PARAM id="bus_fx3_Reverb_Rev_On" value="1.0"/>
+  <PARAM id="bus_fx3_Reverb_Rev_Shape" value="0.0"/>
+  <PARAM id="bus_fx3_Reverb_Rev_StartOffset" value="0.0"/>
+  <PARAM id="bus_fx3_Reverb_Rev_WetGain" value="0.0"/>
+  <PARAM id="bus_fx3_Transient_Trans_Attack" value="0.0"/>
+  <PARAM id="bus_fx3_Transient_Trans_Character" value="1.0"/>
+  <PARAM id="bus_fx3_Transient_Trans_Gain" value="0.0"/>
+  <PARAM id="bus_fx3_Transient_Trans_On" value="0.0"/>
+  <PARAM id="bus_fx3_Transient_Trans_PreGain" value="0.0"/>
+  <PARAM id="bus_fx3_Transient_Trans_Sustain" value="0.0"/>
+  <PARAM id="bus_fx3_Tube_Tube_Bias" value="0.0"/>
+  <PARAM id="bus_fx3_Tube_Tube_Drive" value="0.0"/>
+  <PARAM id="bus_fx3_Tube_Tube_Model" value="0.0"/>
+  <PARAM id="bus_fx3_Tube_Tube_On" value="0.0"/>
+  <PARAM id="bus_fx3_Tube_Tube_Out" value="0.0"/>
+  <PARAM id="bus_fx3_Tube_Tube_Sag" value="0.5"/>
+  <PARAM id="bus_fx3_Tube_Tube_Tone" value="0.0"/>
+  <PARAM id="bus_fx3_type" value="0.0"/>
+  <PARAM id="bus_outVol" value="0.0"/>
+  <PARAM id="bus_postMaster" value="1.0"/>
+  <PARAM id="master_fx0_Cab_Cab_Gain" value="0.0"/>
+  <PARAM id="master_fx0_Cab_Cab_IRL" value="1.0"/>
+  <PARAM id="master_fx0_Cab_Cab_IRR" value="2.0"/>
+  <PARAM id="master_fx0_Cab_Cab_On" value="1.0"/>
+  <PARAM id="master_fx0_Comp_Comp_Attack" value="10.0"/>
+  <PARAM id="master_fx0_Comp_Comp_Gain" value="0.0"/>
+  <PARAM id="master_fx0_Comp_Comp_Knee" value="0.0"/>
+  <PARAM id="master_fx0_Comp_Comp_On" value="0.0"/>
+  <PARAM id="master_fx0_Comp_Comp_PeakRms" value="0.0"/>
+  <PARAM id="master_fx0_Comp_Comp_PreGain" value="0.0"/>
+  <PARAM id="master_fx0_Comp_Comp_Ratio" value="1.0"/>
+  <PARAM id="master_fx0_Comp_Comp_RelMode" value="0.0"/>
+  <PARAM id="master_fx0_Comp_Comp_Release" value="100.0"/>
+  <PARAM id="master_fx0_Comp_Comp_Thresh" value="0.0"/>
+  <PARAM id="master_fx0_Delay_Del_CrossFdbk" value="-60.0"/>
+  <PARAM id="master_fx0_Delay_Del_DelayL" value="0.5"/>
+  <PARAM id="master_fx0_Delay_Del_DelayR" value="0.75"/>
+  <PARAM id="master_fx0_Delay_Del_DryGain" value="0.0"/>
+  <PARAM id="master_fx0_Delay_Del_FdbkL" value="-6.0"/>
+  <PARAM id="master_fx0_Delay_Del_FdbkR" value="-6.0"/>
+  <PARAM id="master_fx0_Delay_Del_FilterCutoff" value="20000.0"/>
+  <PARAM id="master_fx0_Delay_Del_FilterQ" value="0.7100000381469727"/>
+  <PARAM id="master_fx0_Delay_Del_On" value="1.0"/>
+  <PARAM id="master_fx0_Delay_Del_WetGain" value="-6.0"/>
+  <PARAM id="master_fx0_EQ_EQ_B1_Freq" value="500.0"/>
+  <PARAM id="master_fx0_EQ_EQ_B1_Gain" value="0.0"/>
+  <PARAM id="master_fx0_EQ_EQ_B1_Q" value="1.0"/>
+  <PARAM id="master_fx0_EQ_EQ_B1_Type" value="2.0"/>
+  <PARAM id="master_fx0_EQ_EQ_B2_Freq" value="2000.0"/>
+  <PARAM id="master_fx0_EQ_EQ_B2_Gain" value="0.0"/>
+  <PARAM id="master_fx0_EQ_EQ_B2_Q" value="1.0"/>
+  <PARAM id="master_fx0_EQ_EQ_B2_Type" value="2.0"/>
+  <PARAM id="master_fx0_EQ_EQ_B3_Freq" value="3500.0"/>
+  <PARAM id="master_fx0_EQ_EQ_B3_Gain" value="0.0"/>
+  <PARAM id="master_fx0_EQ_EQ_B3_Q" value="1.0"/>
+  <PARAM id="master_fx0_EQ_EQ_B3_Type" value="2.0"/>
+  <PARAM id="master_fx0_EQ_EQ_HS_Freq" value="5000.0"/>
+  <PARAM id="master_fx0_EQ_EQ_HS_Gain" value="0.0"/>
+  <PARAM id="master_fx0_EQ_EQ_HS_Q" value="1.0"/>
+  <PARAM id="master_fx0_EQ_EQ_HS_Type" value="4.0"/>
+  <PARAM id="master_fx0_EQ_EQ_LS_Freq" value="100.0"/>
+  <PARAM id="master_fx0_EQ_EQ_LS_Gain" value="0.0"/>
+  <PARAM id="master_fx0_EQ_EQ_LS_Q" value="1.0"/>
+  <PARAM id="master_fx0_EQ_EQ_LS_Type" value="3.0"/>
+  <PARAM id="master_fx0_EQ_EQ_On" value="0.0"/>
+  <PARAM id="master_fx0_EQ_EQ_PostGain" value="0.0"/>
+  <PARAM id="master_fx0_Limit_Lim_Ceiling" value="-0.2999992370605469"/>
+  <PARAM id="master_fx0_Limit_Lim_Drive" value="0.0"/>
+  <PARAM id="master_fx0_Limit_Lim_On" value="0.0"/>
+  <PARAM id="master_fx0_Limit_Lim_Release" value="50.0"/>
+  <PARAM id="master_fx0_Oct_Oct_Detect" value="399.9999694824219"/>
+  <PARAM id="master_fx0_Oct_Oct_Dry" value="0.0"/>
+  <PARAM id="master_fx0_Oct_Oct_Oct1" value="-6.0"/>
+  <PARAM id="master_fx0_Oct_Oct_Oct2" value="-60.0"/>
+  <PARAM id="master_fx0_Oct_Oct_On" value="1.0"/>
+  <PARAM id="master_fx0_Oct_Oct_Tone" value="2000.0"/>
+  <PARAM id="master_fx0_Reverb_Rev_DryGain" value="-60.0"/>
+  <PARAM id="master_fx0_Reverb_Rev_IR" value="1.0"/>
+  <PARAM id="master_fx0_Reverb_Rev_Length" value="1.0"/>
+  <PARAM id="master_fx0_Reverb_Rev_On" value="1.0"/>
+  <PARAM id="master_fx0_Reverb_Rev_Shape" value="0.0"/>
+  <PARAM id="master_fx0_Reverb_Rev_StartOffset" value="0.0"/>
+  <PARAM id="master_fx0_Reverb_Rev_WetGain" value="0.0"/>
+  <PARAM id="master_fx0_Transient_Trans_Attack" value="0.0"/>
+  <PARAM id="master_fx0_Transient_Trans_Character" value="1.0"/>
+  <PARAM id="master_fx0_Transient_Trans_Gain" value="0.0"/>
+  <PARAM id="master_fx0_Transient_Trans_On" value="0.0"/>
+  <PARAM id="master_fx0_Transient_Trans_PreGain" value="0.0"/>
+  <PARAM id="master_fx0_Transient_Trans_Sustain" value="0.0"/>
+  <PARAM id="master_fx0_Tube_Tube_Bias" value="0.0"/>
+  <PARAM id="master_fx0_Tube_Tube_Drive" value="28.04999923706055"/>
+  <PARAM id="master_fx0_Tube_Tube_Model" value="2.0"/>
+  <PARAM id="master_fx0_Tube_Tube_On" value="1.0"/>
+  <PARAM id="master_fx0_Tube_Tube_Out" value="-9.75"/>
+  <PARAM id="master_fx0_Tube_Tube_Sag" value="0.5"/>
+  <PARAM id="master_fx0_Tube_Tube_Tone" value="-0.7300000190734863"/>
+  <PARAM id="master_fx0_type" value="2.0"/>
+  <PARAM id="master_fx1_Cab_Cab_Gain" value="0.0"/>
+  <PARAM id="master_fx1_Cab_Cab_IRL" value="1.0"/>
+  <PARAM id="master_fx1_Cab_Cab_IRR" value="2.0"/>
+  <PARAM id="master_fx1_Cab_Cab_On" value="1.0"/>
+  <PARAM id="master_fx1_Comp_Comp_Attack" value="10.0"/>
+  <PARAM id="master_fx1_Comp_Comp_Gain" value="0.0"/>
+  <PARAM id="master_fx1_Comp_Comp_Knee" value="0.0"/>
+  <PARAM id="master_fx1_Comp_Comp_On" value="0.0"/>
+  <PARAM id="master_fx1_Comp_Comp_PeakRms" value="0.0"/>
+  <PARAM id="master_fx1_Comp_Comp_PreGain" value="0.0"/>
+  <PARAM id="master_fx1_Comp_Comp_Ratio" value="1.0"/>
+  <PARAM id="master_fx1_Comp_Comp_RelMode" value="0.0"/>
+  <PARAM id="master_fx1_Comp_Comp_Release" value="100.0"/>
+  <PARAM id="master_fx1_Comp_Comp_Thresh" value="0.0"/>
+  <PARAM id="master_fx1_Delay_Del_CrossFdbk" value="-60.0"/>
+  <PARAM id="master_fx1_Delay_Del_DelayL" value="0.5"/>
+  <PARAM id="master_fx1_Delay_Del_DelayR" value="0.75"/>
+  <PARAM id="master_fx1_Delay_Del_DryGain" value="0.0"/>
+  <PARAM id="master_fx1_Delay_Del_FdbkL" value="-6.0"/>
+  <PARAM id="master_fx1_Delay_Del_FdbkR" value="-6.0"/>
+  <PARAM id="master_fx1_Delay_Del_FilterCutoff" value="20000.0"/>
+  <PARAM id="master_fx1_Delay_Del_FilterQ" value="0.7100000381469727"/>
+  <PARAM id="master_fx1_Delay_Del_On" value="1.0"/>
+  <PARAM id="master_fx1_Delay_Del_WetGain" value="-6.0"/>
+  <PARAM id="master_fx1_EQ_EQ_B1_Freq" value="500.0"/>
+  <PARAM id="master_fx1_EQ_EQ_B1_Gain" value="0.0"/>
+  <PARAM id="master_fx1_EQ_EQ_B1_Q" value="1.0"/>
+  <PARAM id="master_fx1_EQ_EQ_B1_Type" value="2.0"/>
+  <PARAM id="master_fx1_EQ_EQ_B2_Freq" value="2000.0"/>
+  <PARAM id="master_fx1_EQ_EQ_B2_Gain" value="0.0"/>
+  <PARAM id="master_fx1_EQ_EQ_B2_Q" value="1.0"/>
+  <PARAM id="master_fx1_EQ_EQ_B2_Type" value="2.0"/>
+  <PARAM id="master_fx1_EQ_EQ_B3_Freq" value="3500.0"/>
+  <PARAM id="master_fx1_EQ_EQ_B3_Gain" value="0.0"/>
+  <PARAM id="master_fx1_EQ_EQ_B3_Q" value="1.0"/>
+  <PARAM id="master_fx1_EQ_EQ_B3_Type" value="2.0"/>
+  <PARAM id="master_fx1_EQ_EQ_HS_Freq" value="5000.0"/>
+  <PARAM id="master_fx1_EQ_EQ_HS_Gain" value="0.0"/>
+  <PARAM id="master_fx1_EQ_EQ_HS_Q" value="1.0"/>
+  <PARAM id="master_fx1_EQ_EQ_HS_Type" value="4.0"/>
+  <PARAM id="master_fx1_EQ_EQ_LS_Freq" value="100.0"/>
+  <PARAM id="master_fx1_EQ_EQ_LS_Gain" value="0.0"/>
+  <PARAM id="master_fx1_EQ_EQ_LS_Q" value="1.0"/>
+  <PARAM id="master_fx1_EQ_EQ_LS_Type" value="3.0"/>
+  <PARAM id="master_fx1_EQ_EQ_On" value="0.0"/>
+  <PARAM id="master_fx1_EQ_EQ_PostGain" value="0.0"/>
+  <PARAM id="master_fx1_Limit_Lim_Ceiling" value="-0.2999992370605469"/>
+  <PARAM id="master_fx1_Limit_Lim_Drive" value="0.0"/>
+  <PARAM id="master_fx1_Limit_Lim_On" value="0.0"/>
+  <PARAM id="master_fx1_Limit_Lim_Release" value="50.0"/>
+  <PARAM id="master_fx1_Oct_Oct_Detect" value="399.9999694824219"/>
+  <PARAM id="master_fx1_Oct_Oct_Dry" value="0.0"/>
+  <PARAM id="master_fx1_Oct_Oct_Oct1" value="-6.0"/>
+  <PARAM id="master_fx1_Oct_Oct_Oct2" value="-60.0"/>
+  <PARAM id="master_fx1_Oct_Oct_On" value="1.0"/>
+  <PARAM id="master_fx1_Oct_Oct_Tone" value="2000.0"/>
+  <PARAM id="master_fx1_Reverb_Rev_DryGain" value="0.0"/>
+  <PARAM id="master_fx1_Reverb_Rev_IR" value="6.0"/>
+  <PARAM id="master_fx1_Reverb_Rev_Length" value="1.0"/>
+  <PARAM id="master_fx1_Reverb_Rev_On" value="1.0"/>
+  <PARAM id="master_fx1_Reverb_Rev_Shape" value="0.0"/>
+  <PARAM id="master_fx1_Reverb_Rev_StartOffset" value="0.0"/>
+  <PARAM id="master_fx1_Reverb_Rev_WetGain" value="-6.0"/>
+  <PARAM id="master_fx1_Transient_Trans_Attack" value="0.0"/>
+  <PARAM id="master_fx1_Transient_Trans_Character" value="1.0"/>
+  <PARAM id="master_fx1_Transient_Trans_Gain" value="0.0"/>
+  <PARAM id="master_fx1_Transient_Trans_On" value="0.0"/>
+  <PARAM id="master_fx1_Transient_Trans_PreGain" value="0.0"/>
+  <PARAM id="master_fx1_Transient_Trans_Sustain" value="0.0"/>
+  <PARAM id="master_fx1_Tube_Tube_Bias" value="0.0"/>
+  <PARAM id="master_fx1_Tube_Tube_Drive" value="0.0"/>
+  <PARAM id="master_fx1_Tube_Tube_Model" value="0.0"/>
+  <PARAM id="master_fx1_Tube_Tube_On" value="0.0"/>
+  <PARAM id="master_fx1_Tube_Tube_Out" value="0.0"/>
+  <PARAM id="master_fx1_Tube_Tube_Sag" value="0.5"/>
+  <PARAM id="master_fx1_Tube_Tube_Tone" value="0.0"/>
+  <PARAM id="master_fx1_type" value="9.0"/>
+  <PARAM id="master_fx2_Cab_Cab_Gain" value="0.0"/>
+  <PARAM id="master_fx2_Cab_Cab_IRL" value="13.0"/>
+  <PARAM id="master_fx2_Cab_Cab_IRR" value="14.0"/>
+  <PARAM id="master_fx2_Cab_Cab_On" value="1.0"/>
+  <PARAM id="master_fx2_Comp_Comp_Attack" value="10.0"/>
+  <PARAM id="master_fx2_Comp_Comp_Gain" value="0.0"/>
+  <PARAM id="master_fx2_Comp_Comp_Knee" value="0.0"/>
+  <PARAM id="master_fx2_Comp_Comp_On" value="0.0"/>
+  <PARAM id="master_fx2_Comp_Comp_PeakRms" value="0.0"/>
+  <PARAM id="master_fx2_Comp_Comp_PreGain" value="0.0"/>
+  <PARAM id="master_fx2_Comp_Comp_Ratio" value="1.0"/>
+  <PARAM id="master_fx2_Comp_Comp_RelMode" value="0.0"/>
+  <PARAM id="master_fx2_Comp_Comp_Release" value="100.0"/>
+  <PARAM id="master_fx2_Comp_Comp_Thresh" value="0.0"/>
+  <PARAM id="master_fx2_Delay_Del_CrossFdbk" value="-60.0"/>
+  <PARAM id="master_fx2_Delay_Del_DelayL" value="0.5"/>
+  <PARAM id="master_fx2_Delay_Del_DelayR" value="0.75"/>
+  <PARAM id="master_fx2_Delay_Del_DryGain" value="0.0"/>
+  <PARAM id="master_fx2_Delay_Del_FdbkL" value="-6.0"/>
+  <PARAM id="master_fx2_Delay_Del_FdbkR" value="-6.0"/>
+  <PARAM id="master_fx2_Delay_Del_FilterCutoff" value="20000.0"/>
+  <PARAM id="master_fx2_Delay_Del_FilterQ" value="0.7100000381469727"/>
+  <PARAM id="master_fx2_Delay_Del_On" value="1.0"/>
+  <PARAM id="master_fx2_Delay_Del_WetGain" value="-6.0"/>
+  <PARAM id="master_fx2_EQ_EQ_B1_Freq" value="500.0"/>
+  <PARAM id="master_fx2_EQ_EQ_B1_Gain" value="0.0"/>
+  <PARAM id="master_fx2_EQ_EQ_B1_Q" value="1.0"/>
+  <PARAM id="master_fx2_EQ_EQ_B1_Type" value="2.0"/>
+  <PARAM id="master_fx2_EQ_EQ_B2_Freq" value="2000.0"/>
+  <PARAM id="master_fx2_EQ_EQ_B2_Gain" value="0.0"/>
+  <PARAM id="master_fx2_EQ_EQ_B2_Q" value="1.0"/>
+  <PARAM id="master_fx2_EQ_EQ_B2_Type" value="2.0"/>
+  <PARAM id="master_fx2_EQ_EQ_B3_Freq" value="3500.0"/>
+  <PARAM id="master_fx2_EQ_EQ_B3_Gain" value="0.0"/>
+  <PARAM id="master_fx2_EQ_EQ_B3_Q" value="1.0"/>
+  <PARAM id="master_fx2_EQ_EQ_B3_Type" value="2.0"/>
+  <PARAM id="master_fx2_EQ_EQ_HS_Freq" value="2015.669921875"/>
+  <PARAM id="master_fx2_EQ_EQ_HS_Gain" value="-9.700000762939453"/>
+  <PARAM id="master_fx2_EQ_EQ_HS_Q" value="1.0"/>
+  <PARAM id="master_fx2_EQ_EQ_HS_Type" value="4.0"/>
+  <PARAM id="master_fx2_EQ_EQ_LS_Freq" value="506.3099975585938"/>
+  <PARAM id="master_fx2_EQ_EQ_LS_Gain" value="-24.0"/>
+  <PARAM id="master_fx2_EQ_EQ_LS_Q" value="1.0"/>
+  <PARAM id="master_fx2_EQ_EQ_LS_Type" value="3.0"/>
+  <PARAM id="master_fx2_EQ_EQ_On" value="0.0"/>
+  <PARAM id="master_fx2_EQ_EQ_PostGain" value="0.0"/>
+  <PARAM id="master_fx2_Limit_Lim_Ceiling" value="-0.2999992370605469"/>
+  <PARAM id="master_fx2_Limit_Lim_Drive" value="0.0"/>
+  <PARAM id="master_fx2_Limit_Lim_On" value="1.0"/>
+  <PARAM id="master_fx2_Limit_Lim_Release" value="50.0"/>
+  <PARAM id="master_fx2_Oct_Oct_Detect" value="399.9999694824219"/>
+  <PARAM id="master_fx2_Oct_Oct_Dry" value="0.0"/>
+  <PARAM id="master_fx2_Oct_Oct_Oct1" value="-6.0"/>
+  <PARAM id="master_fx2_Oct_Oct_Oct2" value="-60.0"/>
+  <PARAM id="master_fx2_Oct_Oct_On" value="1.0"/>
+  <PARAM id="master_fx2_Oct_Oct_Tone" value="2000.0"/>
+  <PARAM id="master_fx2_Reverb_Rev_DryGain" value="-60.0"/>
+  <PARAM id="master_fx2_Reverb_Rev_IR" value="1.0"/>
+  <PARAM id="master_fx2_Reverb_Rev_Length" value="1.0"/>
+  <PARAM id="master_fx2_Reverb_Rev_On" value="1.0"/>
+  <PARAM id="master_fx2_Reverb_Rev_Shape" value="0.0"/>
+  <PARAM id="master_fx2_Reverb_Rev_StartOffset" value="0.0"/>
+  <PARAM id="master_fx2_Reverb_Rev_WetGain" value="0.0"/>
+  <PARAM id="master_fx2_Transient_Trans_Attack" value="0.0"/>
+  <PARAM id="master_fx2_Transient_Trans_Character" value="1.0"/>
+  <PARAM id="master_fx2_Transient_Trans_Gain" value="0.0"/>
+  <PARAM id="master_fx2_Transient_Trans_On" value="0.0"/>
+  <PARAM id="master_fx2_Transient_Trans_PreGain" value="0.0"/>
+  <PARAM id="master_fx2_Transient_Trans_Sustain" value="0.0"/>
+  <PARAM id="master_fx2_Tube_Tube_Bias" value="0.0"/>
+  <PARAM id="master_fx2_Tube_Tube_Drive" value="0.0"/>
+  <PARAM id="master_fx2_Tube_Tube_Model" value="0.0"/>
+  <PARAM id="master_fx2_Tube_Tube_On" value="0.0"/>
+  <PARAM id="master_fx2_Tube_Tube_Out" value="0.0"/>
+  <PARAM id="master_fx2_Tube_Tube_Sag" value="0.5"/>
+  <PARAM id="master_fx2_Tube_Tube_Tone" value="0.0"/>
+  <PARAM id="master_fx2_type" value="3.0"/>
+  <PARAM id="master_fx3_Cab_Cab_Gain" value="0.0"/>
+  <PARAM id="master_fx3_Cab_Cab_IRL" value="1.0"/>
+  <PARAM id="master_fx3_Cab_Cab_IRR" value="2.0"/>
+  <PARAM id="master_fx3_Cab_Cab_On" value="1.0"/>
+  <PARAM id="master_fx3_Comp_Comp_Attack" value="10.0"/>
+  <PARAM id="master_fx3_Comp_Comp_Gain" value="0.0"/>
+  <PARAM id="master_fx3_Comp_Comp_Knee" value="0.0"/>
+  <PARAM id="master_fx3_Comp_Comp_On" value="0.0"/>
+  <PARAM id="master_fx3_Comp_Comp_PeakRms" value="0.0"/>
+  <PARAM id="master_fx3_Comp_Comp_PreGain" value="0.0"/>
+  <PARAM id="master_fx3_Comp_Comp_Ratio" value="1.0"/>
+  <PARAM id="master_fx3_Comp_Comp_RelMode" value="0.0"/>
+  <PARAM id="master_fx3_Comp_Comp_Release" value="100.0"/>
+  <PARAM id="master_fx3_Comp_Comp_Thresh" value="0.0"/>
+  <PARAM id="master_fx3_Delay_Del_CrossFdbk" value="-60.0"/>
+  <PARAM id="master_fx3_Delay_Del_DelayL" value="0.5"/>
+  <PARAM id="master_fx3_Delay_Del_DelayR" value="0.75"/>
+  <PARAM id="master_fx3_Delay_Del_DryGain" value="0.0"/>
+  <PARAM id="master_fx3_Delay_Del_FdbkL" value="-6.0"/>
+  <PARAM id="master_fx3_Delay_Del_FdbkR" value="-6.0"/>
+  <PARAM id="master_fx3_Delay_Del_FilterCutoff" value="20000.0"/>
+  <PARAM id="master_fx3_Delay_Del_FilterQ" value="0.7100000381469727"/>
+  <PARAM id="master_fx3_Delay_Del_On" value="1.0"/>
+  <PARAM id="master_fx3_Delay_Del_WetGain" value="-6.0"/>
+  <PARAM id="master_fx3_EQ_EQ_B1_Freq" value="500.0"/>
+  <PARAM id="master_fx3_EQ_EQ_B1_Gain" value="0.0"/>
+  <PARAM id="master_fx3_EQ_EQ_B1_Q" value="1.0"/>
+  <PARAM id="master_fx3_EQ_EQ_B1_Type" value="2.0"/>
+  <PARAM id="master_fx3_EQ_EQ_B2_Freq" value="2000.0"/>
+  <PARAM id="master_fx3_EQ_EQ_B2_Gain" value="0.0"/>
+  <PARAM id="master_fx3_EQ_EQ_B2_Q" value="1.0"/>
+  <PARAM id="master_fx3_EQ_EQ_B2_Type" value="2.0"/>
+  <PARAM id="master_fx3_EQ_EQ_B3_Freq" value="3500.0"/>
+  <PARAM id="master_fx3_EQ_EQ_B3_Gain" value="0.0"/>
+  <PARAM id="master_fx3_EQ_EQ_B3_Q" value="1.0"/>
+  <PARAM id="master_fx3_EQ_EQ_B3_Type" value="2.0"/>
+  <PARAM id="master_fx3_EQ_EQ_HS_Freq" value="5000.0"/>
+  <PARAM id="master_fx3_EQ_EQ_HS_Gain" value="0.0"/>
+  <PARAM id="master_fx3_EQ_EQ_HS_Q" value="1.0"/>
+  <PARAM id="master_fx3_EQ_EQ_HS_Type" value="4.0"/>
+  <PARAM id="master_fx3_EQ_EQ_LS_Freq" value="100.0"/>
+  <PARAM id="master_fx3_EQ_EQ_LS_Gain" value="0.0"/>
+  <PARAM id="master_fx3_EQ_EQ_LS_Q" value="1.0"/>
+  <PARAM id="master_fx3_EQ_EQ_LS_Type" value="3.0"/>
+  <PARAM id="master_fx3_EQ_EQ_On" value="0.0"/>
+  <PARAM id="master_fx3_EQ_EQ_PostGain" value="0.0"/>
+  <PARAM id="master_fx3_Limit_Lim_Ceiling" value="-0.2999992370605469"/>
+  <PARAM id="master_fx3_Limit_Lim_Drive" value="0.0"/>
+  <PARAM id="master_fx3_Limit_Lim_On" value="0.0"/>
+  <PARAM id="master_fx3_Limit_Lim_Release" value="50.0"/>
+  <PARAM id="master_fx3_Oct_Oct_Detect" value="399.9999694824219"/>
+  <PARAM id="master_fx3_Oct_Oct_Dry" value="0.0"/>
+  <PARAM id="master_fx3_Oct_Oct_Oct1" value="-6.0"/>
+  <PARAM id="master_fx3_Oct_Oct_Oct2" value="-60.0"/>
+  <PARAM id="master_fx3_Oct_Oct_On" value="1.0"/>
+  <PARAM id="master_fx3_Oct_Oct_Tone" value="2000.0"/>
+  <PARAM id="master_fx3_Reverb_Rev_DryGain" value="-60.0"/>
+  <PARAM id="master_fx3_Reverb_Rev_IR" value="1.0"/>
+  <PARAM id="master_fx3_Reverb_Rev_Length" value="1.0"/>
+  <PARAM id="master_fx3_Reverb_Rev_On" value="1.0"/>
+  <PARAM id="master_fx3_Reverb_Rev_Shape" value="0.0"/>
+  <PARAM id="master_fx3_Reverb_Rev_StartOffset" value="0.0"/>
+  <PARAM id="master_fx3_Reverb_Rev_WetGain" value="0.0"/>
+  <PARAM id="master_fx3_Transient_Trans_Attack" value="0.0"/>
+  <PARAM id="master_fx3_Transient_Trans_Character" value="1.0"/>
+  <PARAM id="master_fx3_Transient_Trans_Gain" value="0.0"/>
+  <PARAM id="master_fx3_Transient_Trans_On" value="0.0"/>
+  <PARAM id="master_fx3_Transient_Trans_PreGain" value="0.0"/>
+  <PARAM id="master_fx3_Transient_Trans_Sustain" value="0.0"/>
+  <PARAM id="master_fx3_Tube_Tube_Bias" value="0.0"/>
+  <PARAM id="master_fx3_Tube_Tube_Drive" value="0.0"/>
+  <PARAM id="master_fx3_Tube_Tube_Model" value="0.0"/>
+  <PARAM id="master_fx3_Tube_Tube_On" value="0.0"/>
+  <PARAM id="master_fx3_Tube_Tube_Out" value="0.0"/>
+  <PARAM id="master_fx3_Tube_Tube_Sag" value="0.5"/>
+  <PARAM id="master_fx3_Tube_Tube_Tone" value="0.0"/>
+  <PARAM id="master_fx3_type" value="0.0"/>
+  <PARAM id="mod0_amount" value="1.0"/>
+  <PARAM id="mod0_attack" value="0.009999999776482582"/>
+  <PARAM id="mod0_decay" value="0.1000000014901161"/>
+  <PARAM id="mod0_depth" value="0.2040001153945923"/>
+  <PARAM id="mod0_polarity" value="0.0"/>
+  <PARAM id="mod0_rate" value="0.1059999987483025"/>
+  <PARAM id="mod0_release" value="0.2000000029802322"/>
+  <PARAM id="mod0_shape" value="1.0"/>
+  <PARAM id="mod0_sustain" value="0.800000011920929"/>
+  <PARAM id="mod0_sync" value="0.0"/>
+  <PARAM id="mod0_syncrate" value="2.0"/>
+  <PARAM id="mod0_target" value="192"/>
+  <PARAM id="mod0_type" value="0.0"/>
+  <PARAM id="mod10_amount" value="1.0"/>
+  <PARAM id="mod10_attack" value="0.009999999776482582"/>
+  <PARAM id="mod10_decay" value="0.1000000014901161"/>
+  <PARAM id="mod10_depth" value="0.0"/>
+  <PARAM id="mod10_polarity" value="0.0"/>
+  <PARAM id="mod10_rate" value="1.00000011920929"/>
+  <PARAM id="mod10_release" value="0.2000000029802322"/>
+  <PARAM id="mod10_shape" value="0.0"/>
+  <PARAM id="mod10_sustain" value="0.800000011920929"/>
+  <PARAM id="mod10_sync" value="0.0"/>
+  <PARAM id="mod10_syncrate" value="2.0"/>
+  <PARAM id="mod10_target" value="0"/>
+  <PARAM id="mod10_type" value="0.0"/>
+  <PARAM id="mod11_amount" value="1.0"/>
+  <PARAM id="mod11_attack" value="0.009999999776482582"/>
+  <PARAM id="mod11_decay" value="0.1000000014901161"/>
+  <PARAM id="mod11_depth" value="0.0"/>
+  <PARAM id="mod11_polarity" value="0.0"/>
+  <PARAM id="mod11_rate" value="1.00000011920929"/>
+  <PARAM id="mod11_release" value="0.2000000029802322"/>
+  <PARAM id="mod11_shape" value="0.0"/>
+  <PARAM id="mod11_sustain" value="0.800000011920929"/>
+  <PARAM id="mod11_sync" value="0.0"/>
+  <PARAM id="mod11_syncrate" value="2.0"/>
+  <PARAM id="mod11_target" value="0"/>
+  <PARAM id="mod11_type" value="0.0"/>
+  <PARAM id="mod1_amount" value="1.0"/>
+  <PARAM id="mod1_attack" value="0.009999999776482582"/>
+  <PARAM id="mod1_decay" value="0.1000000014901161"/>
+  <PARAM id="mod1_depth" value="-0.1799999475479126"/>
+  <PARAM id="mod1_polarity" value="0.0"/>
+  <PARAM id="mod1_rate" value="0.1059999987483025"/>
+  <PARAM id="mod1_release" value="0.2000000029802322"/>
+  <PARAM id="mod1_shape" value="1.0"/>
+  <PARAM id="mod1_sustain" value="0.800000011920929"/>
+  <PARAM id="mod1_sync" value="0.0"/>
+  <PARAM id="mod1_syncrate" value="2.0"/>
+  <PARAM id="mod1_target" value="238"/>
+  <PARAM id="mod1_type" value="0.0"/>
+  <PARAM id="mod2_amount" value="1.0"/>
+  <PARAM id="mod2_attack" value="0.203000009059906"/>
+  <PARAM id="mod2_decay" value="0.1000000014901161"/>
+  <PARAM id="mod2_depth" value="0.0"/>
+  <PARAM id="mod2_polarity" value="0.0"/>
+  <PARAM id="mod2_rate" value="1.00000011920929"/>
+  <PARAM id="mod2_release" value="4.66100025177002"/>
+  <PARAM id="mod2_shape" value="0.0"/>
+  <PARAM id="mod2_sustain" value="1.0"/>
+  <PARAM id="mod2_sync" value="0.0"/>
+  <PARAM id="mod2_syncrate" value="2.0"/>
+  <PARAM id="mod2_target" value="76.0"/>
+  <PARAM id="mod2_type" value="1.0"/>
+  <PARAM id="mod3_amount" value="1.0"/>
+  <PARAM id="mod3_attack" value="0.009999999776482582"/>
+  <PARAM id="mod3_decay" value="0.1000000014901161"/>
+  <PARAM id="mod3_depth" value="0.0"/>
+  <PARAM id="mod3_polarity" value="0.0"/>
+  <PARAM id="mod3_rate" value="1.00000011920929"/>
+  <PARAM id="mod3_release" value="0.2000000029802322"/>
+  <PARAM id="mod3_shape" value="0.0"/>
+  <PARAM id="mod3_sustain" value="0.800000011920929"/>
+  <PARAM id="mod3_sync" value="0.0"/>
+  <PARAM id="mod3_syncrate" value="2.0"/>
+  <PARAM id="mod3_target" value="0"/>
+  <PARAM id="mod3_type" value="0.0"/>
+  <PARAM id="mod4_amount" value="1.0"/>
+  <PARAM id="mod4_attack" value="0.009999999776482582"/>
+  <PARAM id="mod4_decay" value="0.1000000014901161"/>
+  <PARAM id="mod4_depth" value="0.0"/>
+  <PARAM id="mod4_polarity" value="0.0"/>
+  <PARAM id="mod4_rate" value="1.00000011920929"/>
+  <PARAM id="mod4_release" value="0.2000000029802322"/>
+  <PARAM id="mod4_shape" value="0.0"/>
+  <PARAM id="mod4_sustain" value="0.800000011920929"/>
+  <PARAM id="mod4_sync" value="0.0"/>
+  <PARAM id="mod4_syncrate" value="2.0"/>
+  <PARAM id="mod4_target" value="0"/>
+  <PARAM id="mod4_type" value="0.0"/>
+  <PARAM id="mod5_amount" value="1.0"/>
+  <PARAM id="mod5_attack" value="0.009999999776482582"/>
+  <PARAM id="mod5_decay" value="0.1000000014901161"/>
+  <PARAM id="mod5_depth" value="0.0"/>
+  <PARAM id="mod5_polarity" value="0.0"/>
+  <PARAM id="mod5_rate" value="1.00000011920929"/>
+  <PARAM id="mod5_release" value="0.2000000029802322"/>
+  <PARAM id="mod5_shape" value="0.0"/>
+  <PARAM id="mod5_sustain" value="0.800000011920929"/>
+  <PARAM id="mod5_sync" value="0.0"/>
+  <PARAM id="mod5_syncrate" value="2.0"/>
+  <PARAM id="mod5_target" value="0"/>
+  <PARAM id="mod5_type" value="0.0"/>
+  <PARAM id="mod6_amount" value="1.0"/>
+  <PARAM id="mod6_attack" value="0.009999999776482582"/>
+  <PARAM id="mod6_decay" value="0.1000000014901161"/>
+  <PARAM id="mod6_depth" value="0.0"/>
+  <PARAM id="mod6_polarity" value="0.0"/>
+  <PARAM id="mod6_rate" value="1.00000011920929"/>
+  <PARAM id="mod6_release" value="0.2000000029802322"/>
+  <PARAM id="mod6_shape" value="0.0"/>
+  <PARAM id="mod6_sustain" value="0.800000011920929"/>
+  <PARAM id="mod6_sync" value="0.0"/>
+  <PARAM id="mod6_syncrate" value="2.0"/>
+  <PARAM id="mod6_target" value="0"/>
+  <PARAM id="mod6_type" value="0.0"/>
+  <PARAM id="mod7_amount" value="1.0"/>
+  <PARAM id="mod7_attack" value="0.009999999776482582"/>
+  <PARAM id="mod7_decay" value="0.1000000014901161"/>
+  <PARAM id="mod7_depth" value="0.0"/>
+  <PARAM id="mod7_polarity" value="0.0"/>
+  <PARAM id="mod7_rate" value="1.00000011920929"/>
+  <PARAM id="mod7_release" value="0.2000000029802322"/>
+  <PARAM id="mod7_shape" value="0.0"/>
+  <PARAM id="mod7_sustain" value="0.800000011920929"/>
+  <PARAM id="mod7_sync" value="0.0"/>
+  <PARAM id="mod7_syncrate" value="2.0"/>
+  <PARAM id="mod7_target" value="0"/>
+  <PARAM id="mod7_type" value="0.0"/>
+  <PARAM id="mod8_amount" value="1.0"/>
+  <PARAM id="mod8_attack" value="0.009999999776482582"/>
+  <PARAM id="mod8_decay" value="0.1000000014901161"/>
+  <PARAM id="mod8_depth" value="0.0"/>
+  <PARAM id="mod8_polarity" value="0.0"/>
+  <PARAM id="mod8_rate" value="1.00000011920929"/>
+  <PARAM id="mod8_release" value="0.2000000029802322"/>
+  <PARAM id="mod8_shape" value="0.0"/>
+  <PARAM id="mod8_sustain" value="0.800000011920929"/>
+  <PARAM id="mod8_sync" value="0.0"/>
+  <PARAM id="mod8_syncrate" value="2.0"/>
+  <PARAM id="mod8_target" value="0"/>
+  <PARAM id="mod8_type" value="0.0"/>
+  <PARAM id="mod9_amount" value="1.0"/>
+  <PARAM id="mod9_attack" value="0.009999999776482582"/>
+  <PARAM id="mod9_decay" value="0.1000000014901161"/>
+  <PARAM id="mod9_depth" value="0.0"/>
+  <PARAM id="mod9_polarity" value="0.0"/>
+  <PARAM id="mod9_rate" value="1.00000011920929"/>
+  <PARAM id="mod9_release" value="0.2000000029802322"/>
+  <PARAM id="mod9_shape" value="0.0"/>
+  <PARAM id="mod9_sustain" value="0.800000011920929"/>
+  <PARAM id="mod9_sync" value="0.0"/>
+  <PARAM id="mod9_syncrate" value="2.0"/>
+  <PARAM id="mod9_target" value="0"/>
+  <PARAM id="mod9_type" value="0.0"/>
+  <PARAM id="mtx_g_0_0" value="0.8030000925064087"/>
+  <PARAM id="mtx_g_0_1" value="0.9240001440048218"/>
+  <PARAM id="mtx_g_0_2" value="0.0"/>
+  <PARAM id="mtx_g_0_3" value="0.0"/>
+  <PARAM id="mtx_g_0_5" value="0.0"/>
+  <PARAM id="mtx_g_0_6" value="0.0"/>
+  <PARAM id="mtx_g_0_7" value="0.0"/>
+  <PARAM id="mtx_g_0_8" value="0.0"/>
+  <PARAM id="mtx_g_1_0" value="0.8030000925064087"/>
+  <PARAM id="mtx_g_1_1" value="0.9240001440048218"/>
+  <PARAM id="mtx_g_1_2" value="0.0"/>
+  <PARAM id="mtx_g_1_3" value="0.0"/>
+  <PARAM id="mtx_g_1_4" value="0.0"/>
+  <PARAM id="mtx_g_1_6" value="0.0"/>
+  <PARAM id="mtx_g_1_7" value="0.0"/>
+  <PARAM id="mtx_g_1_8" value="0.0"/>
+  <PARAM id="mtx_g_2_0" value="0.0"/>
+  <PARAM id="mtx_g_2_1" value="0.0"/>
+  <PARAM id="mtx_g_2_2" value="0.0"/>
+  <PARAM id="mtx_g_2_3" value="0.0"/>
+  <PARAM id="mtx_g_2_4" value="0.9570001363754272"/>
+  <PARAM id="mtx_g_2_5" value="0.752000093460083"/>
+  <PARAM id="mtx_g_2_7" value="0.0"/>
+  <PARAM id="mtx_g_2_8" value="0.0"/>
+  <PARAM id="mtx_g_3_0" value="0.0"/>
+  <PARAM id="mtx_g_3_1" value="0.0"/>
+  <PARAM id="mtx_g_3_2" value="0.0"/>
+  <PARAM id="mtx_g_3_3" value="0.0"/>
+  <PARAM id="mtx_g_3_4" value="0.7600001096725464"/>
+  <PARAM id="mtx_g_3_5" value="0.752000093460083"/>
+  <PARAM id="mtx_g_3_6" value="0.0"/>
+  <PARAM id="mtx_g_3_8" value="0.0"/>
+  <PARAM id="mtx_level_0" value="-0.1200027465820312"/>
+  <PARAM id="mtx_level_1" value="-0.3300018310546875"/>
+  <PARAM id="mtx_level_2" value="0.0"/>
+  <PARAM id="mtx_level_3" value="0.0"/>
+  <PARAM id="mtx_pan_0" value="0.0"/>
+  <PARAM id="mtx_pan_1" value="0.0"/>
+  <PARAM id="mtx_pan_2" value="0.03299999237060547"/>
+  <PARAM id="mtx_pan_3" value="1.0"/>
+  <PARAM id="mtx_send_0" value="-60.0"/>
+  <PARAM id="mtx_send_1" value="-60.0"/>
+  <PARAM id="mtx_send_2" value="-60.0"/>
+  <PARAM id="mtx_send_3" value="-60.0"/>
+  <PARAM id="numVoices" value="3.0"/>
+  <PARAM id="outputVolume" value="0.0"/>
+  <PARAM id="portamento" value="0.0"/>
+  <PARAM id="res0_BeamString_coarse" value="0.0"/>
+  <PARAM id="res0_BeamString_fine" value="0.0"/>
+  <PARAM id="res0_BeamString_inPos" value="0.1200000047683716"/>
+  <PARAM id="res0_BeamString_mix" value="0.0"/>
+  <PARAM id="res0_BeamString_modes" value="32.0"/>
+  <PARAM id="res0_BeamString_noteRel" value="300.0000305175781"/>
+  <PARAM id="res0_BeamString_outPos" value="0.8500000238418579"/>
+  <PARAM id="res0_BeamString_resOff" value="20.0"/>
+  <PARAM id="res0_BeamString_resOn" value="60.00000381469727"/>
+  <PARAM id="res0_BeamString_resSlopeOff" value="40.0"/>
+  <PARAM id="res0_BeamString_resSlopeOn" value="60.00000381469727"/>
+  <PARAM id="res0_Membrane_aspect" value="1.0"/>
+  <PARAM id="res0_Membrane_coarse" value="0.0"/>
+  <PARAM id="res0_Membrane_fine" value="0.0"/>
+  <PARAM id="res0_Membrane_inX" value="0.300000011920929"/>
+  <PARAM id="res0_Membrane_inY" value="0.300000011920929"/>
+  <PARAM id="res0_Membrane_modes" value="32.0"/>
+  <PARAM id="res0_Membrane_noteRel" value="300.0000305175781"/>
+  <PARAM id="res0_Membrane_outX" value="0.7000000476837158"/>
+  <PARAM id="res0_Membrane_outY" value="0.6000000238418579"/>
+  <PARAM id="res0_Membrane_resOff" value="20.0"/>
+  <PARAM id="res0_Membrane_resOn" value="60.00000381469727"/>
+  <PARAM id="res0_Membrane_resSlopeOff" value="40.0"/>
+  <PARAM id="res0_Membrane_resSlopeOn" value="60.00000381469727"/>
+  <PARAM id="res0_Plate_aspect" value="1.0"/>
+  <PARAM id="res0_Plate_coarse" value="0.0"/>
+  <PARAM id="res0_Plate_fine" value="0.0"/>
+  <PARAM id="res0_Plate_inX" value="0.300000011920929"/>
+  <PARAM id="res0_Plate_inY" value="0.300000011920929"/>
+  <PARAM id="res0_Plate_modes" value="32.0"/>
+  <PARAM id="res0_Plate_noteRel" value="300.0000305175781"/>
+  <PARAM id="res0_Plate_outX" value="0.7000000476837158"/>
+  <PARAM id="res0_Plate_outY" value="0.6000000238418579"/>
+  <PARAM id="res0_Plate_resOff" value="20.0"/>
+  <PARAM id="res0_Plate_resOn" value="60.00000381469727"/>
+  <PARAM id="res0_Plate_resSlopeOff" value="40.0"/>
+  <PARAM id="res0_Plate_resSlopeOn" value="60.00000381469727"/>
+  <PARAM id="res0_Waveguide_coarse" value="0.0"/>
+  <PARAM id="res0_Waveguide_dispersion" value="0.0"/>
+  <PARAM id="res0_Waveguide_fbCutoffOff" value="2000.0"/>
+  <PARAM id="res0_Waveguide_fbCutoffOn" value="20000.0"/>
+  <PARAM id="res0_Waveguide_fbGainOff" value="0.8999999761581421"/>
+  <PARAM id="res0_Waveguide_fbGainOn" value="0.9838999509811401"/>
+  <PARAM id="res0_Waveguide_fine" value="-0.02399992942810059"/>
+  <PARAM id="res0_Waveguide_inPos" value="0.1200000047683716"/>
+  <PARAM id="res0_Waveguide_noteRel" value="300.0000305175781"/>
+  <PARAM id="res0_Waveguide_outPos" value="0.8500000238418579"/>
+  <PARAM id="res0_global" value="0.0"/>
+  <PARAM id="res0_globalFreq" value="110.0"/>
+  <PARAM id="res0_level" value="0.0"/>
+  <PARAM id="res0_type" value="2.0"/>
+  <PARAM id="res1_BeamString_coarse" value="0.0"/>
+  <PARAM id="res1_BeamString_fine" value="0.0"/>
+  <PARAM id="res1_BeamString_inPos" value="0.1200000047683716"/>
+  <PARAM id="res1_BeamString_mix" value="0.0"/>
+  <PARAM id="res1_BeamString_modes" value="32.0"/>
+  <PARAM id="res1_BeamString_noteRel" value="300.0000305175781"/>
+  <PARAM id="res1_BeamString_outPos" value="0.8500000238418579"/>
+  <PARAM id="res1_BeamString_resOff" value="20.0"/>
+  <PARAM id="res1_BeamString_resOn" value="60.00000381469727"/>
+  <PARAM id="res1_BeamString_resSlopeOff" value="40.0"/>
+  <PARAM id="res1_BeamString_resSlopeOn" value="60.00000381469727"/>
+  <PARAM id="res1_Membrane_aspect" value="1.0"/>
+  <PARAM id="res1_Membrane_coarse" value="0.0"/>
+  <PARAM id="res1_Membrane_fine" value="0.0"/>
+  <PARAM id="res1_Membrane_inX" value="0.300000011920929"/>
+  <PARAM id="res1_Membrane_inY" value="0.300000011920929"/>
+  <PARAM id="res1_Membrane_modes" value="32.0"/>
+  <PARAM id="res1_Membrane_noteRel" value="300.0000305175781"/>
+  <PARAM id="res1_Membrane_outX" value="0.7000000476837158"/>
+  <PARAM id="res1_Membrane_outY" value="0.6000000238418579"/>
+  <PARAM id="res1_Membrane_resOff" value="20.0"/>
+  <PARAM id="res1_Membrane_resOn" value="60.00000381469727"/>
+  <PARAM id="res1_Membrane_resSlopeOff" value="40.0"/>
+  <PARAM id="res1_Membrane_resSlopeOn" value="60.00000381469727"/>
+  <PARAM id="res1_Plate_aspect" value="1.0"/>
+  <PARAM id="res1_Plate_coarse" value="0.0"/>
+  <PARAM id="res1_Plate_fine" value="0.0"/>
+  <PARAM id="res1_Plate_inX" value="0.300000011920929"/>
+  <PARAM id="res1_Plate_inY" value="0.300000011920929"/>
+  <PARAM id="res1_Plate_modes" value="32.0"/>
+  <PARAM id="res1_Plate_noteRel" value="300.0000305175781"/>
+  <PARAM id="res1_Plate_outX" value="0.7000000476837158"/>
+  <PARAM id="res1_Plate_outY" value="0.6000000238418579"/>
+  <PARAM id="res1_Plate_resOff" value="20.0"/>
+  <PARAM id="res1_Plate_resOn" value="60.00000381469727"/>
+  <PARAM id="res1_Plate_resSlopeOff" value="40.0"/>
+  <PARAM id="res1_Plate_resSlopeOn" value="60.00000381469727"/>
+  <PARAM id="res1_Waveguide_coarse" value="0.0"/>
+  <PARAM id="res1_Waveguide_dispersion" value="0.0"/>
+  <PARAM id="res1_Waveguide_fbCutoffOff" value="2000.0"/>
+  <PARAM id="res1_Waveguide_fbCutoffOn" value="17034.0"/>
+  <PARAM id="res1_Waveguide_fbGainOff" value="0.8999999761581421"/>
+  <PARAM id="res1_Waveguide_fbGainOn" value="0.9994999766349792"/>
+  <PARAM id="res1_Waveguide_fine" value="0.04000008106231689"/>
+  <PARAM id="res1_Waveguide_inPos" value="0.1200000047683716"/>
+  <PARAM id="res1_Waveguide_noteRel" value="300.0000305175781"/>
+  <PARAM id="res1_Waveguide_outPos" value="0.8500000238418579"/>
+  <PARAM id="res1_global" value="0.0"/>
+  <PARAM id="res1_globalFreq" value="110.0"/>
+  <PARAM id="res1_level" value="0.0"/>
+  <PARAM id="res1_type" value="0.0"/>
+  <PARAM id="res2_BeamString_coarse" value="0.0"/>
+  <PARAM id="res2_BeamString_fine" value="0.0"/>
+  <PARAM id="res2_BeamString_inPos" value="0.1200000047683716"/>
+  <PARAM id="res2_BeamString_mix" value="0.0"/>
+  <PARAM id="res2_BeamString_modes" value="32.0"/>
+  <PARAM id="res2_BeamString_noteRel" value="300.0000305175781"/>
+  <PARAM id="res2_BeamString_outPos" value="0.8500000238418579"/>
+  <PARAM id="res2_BeamString_resOff" value="20.0"/>
+  <PARAM id="res2_BeamString_resOn" value="60.00000381469727"/>
+  <PARAM id="res2_BeamString_resSlopeOff" value="40.0"/>
+  <PARAM id="res2_BeamString_resSlopeOn" value="60.00000381469727"/>
+  <PARAM id="res2_Membrane_aspect" value="1.0"/>
+  <PARAM id="res2_Membrane_coarse" value="0.0"/>
+  <PARAM id="res2_Membrane_fine" value="0.0"/>
+  <PARAM id="res2_Membrane_inX" value="0.300000011920929"/>
+  <PARAM id="res2_Membrane_inY" value="0.300000011920929"/>
+  <PARAM id="res2_Membrane_modes" value="32.0"/>
+  <PARAM id="res2_Membrane_noteRel" value="300.0000305175781"/>
+  <PARAM id="res2_Membrane_outX" value="0.7000000476837158"/>
+  <PARAM id="res2_Membrane_outY" value="0.6000000238418579"/>
+  <PARAM id="res2_Membrane_resOff" value="20.0"/>
+  <PARAM id="res2_Membrane_resOn" value="60.00000381469727"/>
+  <PARAM id="res2_Membrane_resSlopeOff" value="40.0"/>
+  <PARAM id="res2_Membrane_resSlopeOn" value="60.00000381469727"/>
+  <PARAM id="res2_Plate_aspect" value="1.700000047683716"/>
+  <PARAM id="res2_Plate_coarse" value="12.0"/>
+  <PARAM id="res2_Plate_fine" value="0.0"/>
+  <PARAM id="res2_Plate_inX" value="0.300000011920929"/>
+  <PARAM id="res2_Plate_inY" value="0.300000011920929"/>
+  <PARAM id="res2_Plate_modes" value="112.0"/>
+  <PARAM id="res2_Plate_noteRel" value="300.0000305175781"/>
+  <PARAM id="res2_Plate_outX" value="0.7000000476837158"/>
+  <PARAM id="res2_Plate_outY" value="0.6000000238418579"/>
+  <PARAM id="res2_Plate_resOff" value="20.0"/>
+  <PARAM id="res2_Plate_resOn" value="80.59999847412109"/>
+  <PARAM id="res2_Plate_resSlopeOff" value="40.0"/>
+  <PARAM id="res2_Plate_resSlopeOn" value="60.00000381469727"/>
+  <PARAM id="res2_Waveguide_coarse" value="-12.0"/>
+  <PARAM id="res2_Waveguide_dispersion" value="0.0"/>
+  <PARAM id="res2_Waveguide_fbCutoffOff" value="2000.0"/>
+  <PARAM id="res2_Waveguide_fbCutoffOn" value="20000.0"/>
+  <PARAM id="res2_Waveguide_fbGainOff" value="0.8999999761581421"/>
+  <PARAM id="res2_Waveguide_fbGainOn" value="0.9994999766349792"/>
+  <PARAM id="res2_Waveguide_fine" value="-0.08799993991851807"/>
+  <PARAM id="res2_Waveguide_inPos" value="0.1200000047683716"/>
+  <PARAM id="res2_Waveguide_noteRel" value="300.0000305175781"/>
+  <PARAM id="res2_Waveguide_outPos" value="0.8500000238418579"/>
+  <PARAM id="res2_global" value="0.0"/>
+  <PARAM id="res2_globalFreq" value="30.40000152587891"/>
+  <PARAM id="res2_level" value="0.0"/>
+  <PARAM id="res2_type" value="1.0"/>
+  <PARAM id="res3_BeamString_coarse" value="0.0"/>
+  <PARAM id="res3_BeamString_fine" value="0.0"/>
+  <PARAM id="res3_BeamString_inPos" value="0.1200000047683716"/>
+  <PARAM id="res3_BeamString_mix" value="0.0"/>
+  <PARAM id="res3_BeamString_modes" value="32.0"/>
+  <PARAM id="res3_BeamString_noteRel" value="300.0000305175781"/>
+  <PARAM id="res3_BeamString_outPos" value="0.8500000238418579"/>
+  <PARAM id="res3_BeamString_resOff" value="20.0"/>
+  <PARAM id="res3_BeamString_resOn" value="60.00000381469727"/>
+  <PARAM id="res3_BeamString_resSlopeOff" value="40.0"/>
+  <PARAM id="res3_BeamString_resSlopeOn" value="60.00000381469727"/>
+  <PARAM id="res3_Membrane_aspect" value="1.0"/>
+  <PARAM id="res3_Membrane_coarse" value="0.0"/>
+  <PARAM id="res3_Membrane_fine" value="0.0"/>
+  <PARAM id="res3_Membrane_inX" value="0.300000011920929"/>
+  <PARAM id="res3_Membrane_inY" value="0.300000011920929"/>
+  <PARAM id="res3_Membrane_modes" value="32.0"/>
+  <PARAM id="res3_Membrane_noteRel" value="300.0000305175781"/>
+  <PARAM id="res3_Membrane_outX" value="0.7000000476837158"/>
+  <PARAM id="res3_Membrane_outY" value="0.6000000238418579"/>
+  <PARAM id="res3_Membrane_resOff" value="20.0"/>
+  <PARAM id="res3_Membrane_resOn" value="60.00000381469727"/>
+  <PARAM id="res3_Membrane_resSlopeOff" value="40.0"/>
+  <PARAM id="res3_Membrane_resSlopeOn" value="60.00000381469727"/>
+  <PARAM id="res3_Plate_aspect" value="1.0"/>
+  <PARAM id="res3_Plate_coarse" value="0.0"/>
+  <PARAM id="res3_Plate_fine" value="0.0"/>
+  <PARAM id="res3_Plate_inX" value="0.300000011920929"/>
+  <PARAM id="res3_Plate_inY" value="0.300000011920929"/>
+  <PARAM id="res3_Plate_modes" value="32.0"/>
+  <PARAM id="res3_Plate_noteRel" value="300.0000305175781"/>
+  <PARAM id="res3_Plate_outX" value="0.7000000476837158"/>
+  <PARAM id="res3_Plate_outY" value="0.6000000238418579"/>
+  <PARAM id="res3_Plate_resOff" value="20.0"/>
+  <PARAM id="res3_Plate_resOn" value="60.00000381469727"/>
+  <PARAM id="res3_Plate_resSlopeOff" value="40.0"/>
+  <PARAM id="res3_Plate_resSlopeOn" value="60.00000381469727"/>
+  <PARAM id="res3_Waveguide_coarse" value="-12.0"/>
+  <PARAM id="res3_Waveguide_dispersion" value="0.0"/>
+  <PARAM id="res3_Waveguide_fbCutoffOff" value="2000.0"/>
+  <PARAM id="res3_Waveguide_fbCutoffOn" value="20000.0"/>
+  <PARAM id="res3_Waveguide_fbGainOff" value="0.8999999761581421"/>
+  <PARAM id="res3_Waveguide_fbGainOn" value="0.9994999766349792"/>
+  <PARAM id="res3_Waveguide_fine" value="0.1120001077651978"/>
+  <PARAM id="res3_Waveguide_inPos" value="0.1200000047683716"/>
+  <PARAM id="res3_Waveguide_noteRel" value="300.0000305175781"/>
+  <PARAM id="res3_Waveguide_outPos" value="0.8500000238418579"/>
+  <PARAM id="res3_global" value="0.0"/>
+  <PARAM id="res3_globalFreq" value="48.20000076293945"/>
+  <PARAM id="res3_level" value="0.0"/>
+  <PARAM id="res3_type" value="1.0"/>
+  <PARAM id="src0_Cracks_attack" value="0.01000000070780516"/>
+  <PARAM id="src0_Cracks_cutoff" value="20000.0"/>
+  <PARAM id="src0_Cracks_decay" value="0.09999999403953552"/>
+  <PARAM id="src0_Cracks_density" value="200.0"/>
+  <PARAM id="src0_Cracks_level" value="0.0"/>
+  <PARAM id="src0_Cracks_release" value="0.199999988079071"/>
+  <PARAM id="src0_Cracks_resonance" value="0.7070000767707825"/>
+  <PARAM id="src0_Cracks_sustain" value="1.0"/>
+  <PARAM id="src0_Cracks_velCutoff" value="0.0"/>
+  <PARAM id="src0_Cracks_velLevel" value="0.0"/>
+  <PARAM id="src0_Input L_attack" value="0.01000000070780516"/>
+  <PARAM id="src0_Input L_cutoff" value="20000.0"/>
+  <PARAM id="src0_Input L_decay" value="0.09999999403953552"/>
+  <PARAM id="src0_Input L_level" value="0.0"/>
+  <PARAM id="src0_Input L_release" value="0.199999988079071"/>
+  <PARAM id="src0_Input L_resonance" value="0.7070000767707825"/>
+  <PARAM id="src0_Input L_sustain" value="1.0"/>
+  <PARAM id="src0_Input L_velCutoff" value="0.0"/>
+  <PARAM id="src0_Input L_velLevel" value="0.0"/>
+  <PARAM id="src0_Input R_attack" value="0.01000000070780516"/>
+  <PARAM id="src0_Input R_cutoff" value="20000.0"/>
+  <PARAM id="src0_Input R_decay" value="0.09999999403953552"/>
+  <PARAM id="src0_Input R_level" value="0.0"/>
+  <PARAM id="src0_Input R_release" value="0.199999988079071"/>
+  <PARAM id="src0_Input R_resonance" value="0.7070000767707825"/>
+  <PARAM id="src0_Input R_sustain" value="1.0"/>
+  <PARAM id="src0_Input R_velCutoff" value="0.0"/>
+  <PARAM id="src0_Input R_velLevel" value="0.0"/>
+  <PARAM id="src0_Noise_attack" value="0.1860000044107437"/>
+  <PARAM id="src0_Noise_cutoff" value="3542.900146484375"/>
+  <PARAM id="src0_Noise_decay" value="0.09999999403953552"/>
+  <PARAM id="src0_Noise_level" value="-60.0"/>
+  <PARAM id="src0_Noise_release" value="0.199999988079071"/>
+  <PARAM id="src0_Noise_resonance" value="1.254000067710876"/>
+  <PARAM id="src0_Noise_sustain" value="0.0"/>
+  <PARAM id="src0_Noise_velCutoff" value="1.0"/>
+  <PARAM id="src0_Noise_velLevel" value="1.0"/>
+  <PARAM id="src0_Wavetable_attack" value="0.01000000070780516"/>
+  <PARAM id="src0_Wavetable_cutoff" value="20000.0"/>
+  <PARAM id="src0_Wavetable_decay" value="0.09999999403953552"/>
+  <PARAM id="src0_Wavetable_level" value="0.0"/>
+  <PARAM id="src0_Wavetable_mode" value="1.0"/>
+  <PARAM id="src0_Wavetable_release" value="0.199999988079071"/>
+  <PARAM id="src0_Wavetable_resonance" value="0.7070000767707825"/>
+  <PARAM id="src0_Wavetable_sustain" value="1.0"/>
+  <PARAM id="src0_Wavetable_tune" value="0.0"/>
+  <PARAM id="src0_Wavetable_velCutoff" value="0.0"/>
+  <PARAM id="src0_Wavetable_velLevel" value="0.0"/>
+  <PARAM id="src0_Wavetable_wave" value="0.0"/>
+  <PARAM id="src0_type" value="1.0"/>
+  <PARAM id="src1_Cracks_attack" value="0.0"/>
+  <PARAM id="src1_Cracks_cutoff" value="20000.0"/>
+  <PARAM id="src1_Cracks_decay" value="0.09999999403953552"/>
+  <PARAM id="src1_Cracks_density" value="1866.0"/>
+  <PARAM id="src1_Cracks_level" value="0.0"/>
+  <PARAM id="src1_Cracks_release" value="3.596000194549561"/>
+  <PARAM id="src1_Cracks_resonance" value="0.7070000767707825"/>
+  <PARAM id="src1_Cracks_sustain" value="1.0"/>
+  <PARAM id="src1_Cracks_velCutoff" value="0.0"/>
+  <PARAM id="src1_Cracks_velLevel" value="0.0"/>
+  <PARAM id="src1_Input L_attack" value="0.01000000070780516"/>
+  <PARAM id="src1_Input L_cutoff" value="20000.0"/>
+  <PARAM id="src1_Input L_decay" value="0.09999999403953552"/>
+  <PARAM id="src1_Input L_level" value="0.0"/>
+  <PARAM id="src1_Input L_release" value="0.199999988079071"/>
+  <PARAM id="src1_Input L_resonance" value="0.7070000767707825"/>
+  <PARAM id="src1_Input L_sustain" value="1.0"/>
+  <PARAM id="src1_Input L_velCutoff" value="0.0"/>
+  <PARAM id="src1_Input L_velLevel" value="0.0"/>
+  <PARAM id="src1_Input R_attack" value="0.01000000070780516"/>
+  <PARAM id="src1_Input R_cutoff" value="20000.0"/>
+  <PARAM id="src1_Input R_decay" value="0.09999999403953552"/>
+  <PARAM id="src1_Input R_level" value="0.0"/>
+  <PARAM id="src1_Input R_release" value="0.199999988079071"/>
+  <PARAM id="src1_Input R_resonance" value="0.7070000767707825"/>
+  <PARAM id="src1_Input R_sustain" value="1.0"/>
+  <PARAM id="src1_Input R_velCutoff" value="0.0"/>
+  <PARAM id="src1_Input R_velLevel" value="0.0"/>
+  <PARAM id="src1_Noise_attack" value="0.01000000070780516"/>
+  <PARAM id="src1_Noise_cutoff" value="20000.0"/>
+  <PARAM id="src1_Noise_decay" value="0.09999999403953552"/>
+  <PARAM id="src1_Noise_level" value="0.0"/>
+  <PARAM id="src1_Noise_release" value="0.199999988079071"/>
+  <PARAM id="src1_Noise_resonance" value="0.7070000767707825"/>
+  <PARAM id="src1_Noise_sustain" value="1.0"/>
+  <PARAM id="src1_Noise_velCutoff" value="0.0"/>
+  <PARAM id="src1_Noise_velLevel" value="0.0"/>
+  <PARAM id="src1_Wavetable_attack" value="0.01000000070780516"/>
+  <PARAM id="src1_Wavetable_cutoff" value="20000.0"/>
+  <PARAM id="src1_Wavetable_decay" value="0.09999999403953552"/>
+  <PARAM id="src1_Wavetable_level" value="0.0"/>
+  <PARAM id="src1_Wavetable_mode" value="1.0"/>
+  <PARAM id="src1_Wavetable_release" value="0.199999988079071"/>
+  <PARAM id="src1_Wavetable_resonance" value="0.7070000767707825"/>
+  <PARAM id="src1_Wavetable_sustain" value="1.0"/>
+  <PARAM id="src1_Wavetable_tune" value="0.0"/>
+  <PARAM id="src1_Wavetable_velCutoff" value="0.0"/>
+  <PARAM id="src1_Wavetable_velLevel" value="0.0"/>
+  <PARAM id="src1_Wavetable_wave" value="0.0"/>
+  <PARAM id="src1_type" value="0.0"/>
+  <PARAM id="src2_Cracks_attack" value="0.01000000070780516"/>
+  <PARAM id="src2_Cracks_cutoff" value="20000.0"/>
+  <PARAM id="src2_Cracks_decay" value="0.09999999403953552"/>
+  <PARAM id="src2_Cracks_density" value="200.0"/>
+  <PARAM id="src2_Cracks_level" value="0.0"/>
+  <PARAM id="src2_Cracks_release" value="0.199999988079071"/>
+  <PARAM id="src2_Cracks_resonance" value="0.7070000767707825"/>
+  <PARAM id="src2_Cracks_sustain" value="1.0"/>
+  <PARAM id="src2_Cracks_velCutoff" value="0.0"/>
+  <PARAM id="src2_Cracks_velLevel" value="0.0"/>
+  <PARAM id="src2_Input L_attack" value="0.01000000070780516"/>
+  <PARAM id="src2_Input L_cutoff" value="20000.0"/>
+  <PARAM id="src2_Input L_decay" value="0.09999999403953552"/>
+  <PARAM id="src2_Input L_level" value="0.0"/>
+  <PARAM id="src2_Input L_release" value="0.199999988079071"/>
+  <PARAM id="src2_Input L_resonance" value="0.7070000767707825"/>
+  <PARAM id="src2_Input L_sustain" value="1.0"/>
+  <PARAM id="src2_Input L_velCutoff" value="0.0"/>
+  <PARAM id="src2_Input L_velLevel" value="0.0"/>
+  <PARAM id="src2_Input R_attack" value="0.01000000070780516"/>
+  <PARAM id="src2_Input R_cutoff" value="20000.0"/>
+  <PARAM id="src2_Input R_decay" value="0.09999999403953552"/>
+  <PARAM id="src2_Input R_level" value="0.0"/>
+  <PARAM id="src2_Input R_release" value="0.199999988079071"/>
+  <PARAM id="src2_Input R_resonance" value="0.7070000767707825"/>
+  <PARAM id="src2_Input R_sustain" value="1.0"/>
+  <PARAM id="src2_Input R_velCutoff" value="0.0"/>
+  <PARAM id="src2_Input R_velLevel" value="0.0"/>
+  <PARAM id="src2_Noise_attack" value="0.01000000070780516"/>
+  <PARAM id="src2_Noise_cutoff" value="20000.0"/>
+  <PARAM id="src2_Noise_decay" value="0.09999999403953552"/>
+  <PARAM id="src2_Noise_level" value="0.0"/>
+  <PARAM id="src2_Noise_release" value="0.199999988079071"/>
+  <PARAM id="src2_Noise_resonance" value="0.7070000767707825"/>
+  <PARAM id="src2_Noise_sustain" value="1.0"/>
+  <PARAM id="src2_Noise_velCutoff" value="0.0"/>
+  <PARAM id="src2_Noise_velLevel" value="0.0"/>
+  <PARAM id="src2_Wavetable_attack" value="0.01000000070780516"/>
+  <PARAM id="src2_Wavetable_cutoff" value="20000.0"/>
+  <PARAM id="src2_Wavetable_decay" value="0.09999999403953552"/>
+  <PARAM id="src2_Wavetable_level" value="0.0"/>
+  <PARAM id="src2_Wavetable_mode" value="1.0"/>
+  <PARAM id="src2_Wavetable_release" value="0.199999988079071"/>
+  <PARAM id="src2_Wavetable_resonance" value="0.7070000767707825"/>
+  <PARAM id="src2_Wavetable_sustain" value="1.0"/>
+  <PARAM id="src2_Wavetable_tune" value="0.0"/>
+  <PARAM id="src2_Wavetable_velCutoff" value="0.0"/>
+  <PARAM id="src2_Wavetable_velLevel" value="0.0"/>
+  <PARAM id="src2_Wavetable_wave" value="0.0"/>
+  <PARAM id="src2_type" value="0.0"/>
+  <PARAM id="src3_Cracks_attack" value="0.01000000070780516"/>
+  <PARAM id="src3_Cracks_cutoff" value="20000.0"/>
+  <PARAM id="src3_Cracks_decay" value="0.09999999403953552"/>
+  <PARAM id="src3_Cracks_density" value="200.0"/>
+  <PARAM id="src3_Cracks_level" value="0.0"/>
+  <PARAM id="src3_Cracks_release" value="0.199999988079071"/>
+  <PARAM id="src3_Cracks_resonance" value="0.7070000767707825"/>
+  <PARAM id="src3_Cracks_sustain" value="1.0"/>
+  <PARAM id="src3_Cracks_velCutoff" value="0.0"/>
+  <PARAM id="src3_Cracks_velLevel" value="0.0"/>
+  <PARAM id="src3_Input L_attack" value="0.01000000070780516"/>
+  <PARAM id="src3_Input L_cutoff" value="20000.0"/>
+  <PARAM id="src3_Input L_decay" value="0.09999999403953552"/>
+  <PARAM id="src3_Input L_level" value="0.0"/>
+  <PARAM id="src3_Input L_release" value="0.199999988079071"/>
+  <PARAM id="src3_Input L_resonance" value="0.7070000767707825"/>
+  <PARAM id="src3_Input L_sustain" value="1.0"/>
+  <PARAM id="src3_Input L_velCutoff" value="0.0"/>
+  <PARAM id="src3_Input L_velLevel" value="0.0"/>
+  <PARAM id="src3_Input R_attack" value="0.01000000070780516"/>
+  <PARAM id="src3_Input R_cutoff" value="20000.0"/>
+  <PARAM id="src3_Input R_decay" value="0.09999999403953552"/>
+  <PARAM id="src3_Input R_level" value="0.0"/>
+  <PARAM id="src3_Input R_release" value="0.199999988079071"/>
+  <PARAM id="src3_Input R_resonance" value="0.7070000767707825"/>
+  <PARAM id="src3_Input R_sustain" value="1.0"/>
+  <PARAM id="src3_Input R_velCutoff" value="0.0"/>
+  <PARAM id="src3_Input R_velLevel" value="0.0"/>
+  <PARAM id="src3_Noise_attack" value="0.01000000070780516"/>
+  <PARAM id="src3_Noise_cutoff" value="20000.0"/>
+  <PARAM id="src3_Noise_decay" value="0.09999999403953552"/>
+  <PARAM id="src3_Noise_level" value="0.0"/>
+  <PARAM id="src3_Noise_release" value="0.199999988079071"/>
+  <PARAM id="src3_Noise_resonance" value="0.7070000767707825"/>
+  <PARAM id="src3_Noise_sustain" value="1.0"/>
+  <PARAM id="src3_Noise_velCutoff" value="0.0"/>
+  <PARAM id="src3_Noise_velLevel" value="0.0"/>
+  <PARAM id="src3_Wavetable_attack" value="0.01000000070780516"/>
+  <PARAM id="src3_Wavetable_cutoff" value="20000.0"/>
+  <PARAM id="src3_Wavetable_decay" value="0.09999999403953552"/>
+  <PARAM id="src3_Wavetable_level" value="0.0"/>
+  <PARAM id="src3_Wavetable_mode" value="1.0"/>
+  <PARAM id="src3_Wavetable_release" value="0.199999988079071"/>
+  <PARAM id="src3_Wavetable_resonance" value="0.7070000767707825"/>
+  <PARAM id="src3_Wavetable_sustain" value="1.0"/>
+  <PARAM id="src3_Wavetable_tune" value="0.0"/>
+  <PARAM id="src3_Wavetable_velCutoff" value="0.0"/>
+  <PARAM id="src3_Wavetable_velLevel" value="0.0"/>
+  <PARAM id="src3_Wavetable_wave" value="0.0"/>
+  <PARAM id="src3_type" value="0.0"/>
+  <PARAM id="bus_fx0_AlgoReverb_Verb_Damp"/>
+  <PARAM id="bus_fx0_AlgoReverb_Verb_HighCut"/>
+  <PARAM id="bus_fx0_AlgoReverb_Verb_LowCut"/>
+  <PARAM id="bus_fx0_AlgoReverb_Verb_Mix" value="100.0"/>
+  <PARAM id="bus_fx0_AlgoReverb_Verb_On"/>
+  <PARAM id="bus_fx0_AlgoReverb_Verb_Out"/>
+  <PARAM id="bus_fx0_AlgoReverb_Verb_PreDelay"/>
+  <PARAM id="bus_fx0_AlgoReverb_Verb_Size"/>
+  <PARAM id="bus_fx0_AlgoReverb_Verb_Width"/>
+  <PARAM id="bus_fx0_Cab_Cab_GainL"/>
+  <PARAM id="bus_fx0_Cab_Cab_GainR"/>
+  <PARAM id="bus_fx0_Chorus_Chorus_Delay"/>
+  <PARAM id="bus_fx0_Chorus_Chorus_Depth"/>
+  <PARAM id="bus_fx0_Chorus_Chorus_Div"/>
+  <PARAM id="bus_fx0_Chorus_Chorus_Mix"/>
+  <PARAM id="bus_fx0_Chorus_Chorus_On"/>
+  <PARAM id="bus_fx0_Chorus_Chorus_Out"/>
+  <PARAM id="bus_fx0_Chorus_Chorus_Rate"/>
+  <PARAM id="bus_fx0_Chorus_Chorus_Shape"/>
+  <PARAM id="bus_fx0_Chorus_Chorus_Sync"/>
+  <PARAM id="bus_fx0_Chorus_Chorus_Voices"/>
+  <PARAM id="bus_fx0_Chorus_Chorus_Width"/>
+  <PARAM id="bus_fx0_Comp_Comp_ScHighPass"/>
+  <PARAM id="bus_fx0_Comp_Comp_ScLowPass"/>
+  <PARAM id="bus_fx0_Crusher_Crush_Bits"/>
+  <PARAM id="bus_fx0_Crusher_Crush_Clean"/>
+  <PARAM id="bus_fx0_Crusher_Crush_Drive"/>
+  <PARAM id="bus_fx0_Crusher_Crush_Jitter" value="33.5"/>
+  <PARAM id="bus_fx0_Crusher_Crush_Mix"/>
+  <PARAM id="bus_fx0_Crusher_Crush_Mode"/>
+  <PARAM id="bus_fx0_Crusher_Crush_Noise" value="51.40000152587891"/>
+  <PARAM id="bus_fx0_Crusher_Crush_On"/>
+  <PARAM id="bus_fx0_Crusher_Crush_Out"/>
+  <PARAM id="bus_fx0_Crusher_Crush_Rate" value="2588.0"/>
+  <PARAM id="bus_fx0_Crusher_Crush_Smooth"/>
+  <PARAM id="bus_fx0_Delay_Del_ModeL"/>
+  <PARAM id="bus_fx0_Delay_Del_ModeR"/>
+  <PARAM id="bus_fx0_Delay_Del_PingPong"/>
+  <PARAM id="bus_fx0_EQ_EQ_B1_Mode"/>
+  <PARAM id="bus_fx0_EQ_EQ_B1_On"/>
+  <PARAM id="bus_fx0_EQ_EQ_B2_Mode"/>
+  <PARAM id="bus_fx0_EQ_EQ_B2_On"/>
+  <PARAM id="bus_fx0_EQ_EQ_B3_Mode"/>
+  <PARAM id="bus_fx0_EQ_EQ_B3_On"/>
+  <PARAM id="bus_fx0_EQ_EQ_HS_Mode"/>
+  <PARAM id="bus_fx0_EQ_EQ_HS_On"/>
+  <PARAM id="bus_fx0_EQ_EQ_LS_Mode"/>
+  <PARAM id="bus_fx0_EQ_EQ_LS_On"/>
+  <PARAM id="bus_fx0_Flanger_Flanger_Delay"/>
+  <PARAM id="bus_fx0_Flanger_Flanger_Depth"/>
+  <PARAM id="bus_fx0_Flanger_Flanger_Div"/>
+  <PARAM id="bus_fx0_Flanger_Flanger_Feedback"/>
+  <PARAM id="bus_fx0_Flanger_Flanger_Mix"/>
+  <PARAM id="bus_fx0_Flanger_Flanger_On"/>
+  <PARAM id="bus_fx0_Flanger_Flanger_Out"/>
+  <PARAM id="bus_fx0_Flanger_Flanger_Rate"/>
+  <PARAM id="bus_fx0_Flanger_Flanger_Shape"/>
+  <PARAM id="bus_fx0_Flanger_Flanger_Sync"/>
+  <PARAM id="bus_fx0_Flanger_Flanger_Width"/>
+  <PARAM id="bus_fx0_Limit_Lim_TruePeak"/>
+  <PARAM id="bus_fx0_Phaser_Phaser_Depth"/>
+  <PARAM id="bus_fx0_Phaser_Phaser_Div"/>
+  <PARAM id="bus_fx0_Phaser_Phaser_Feedback"/>
+  <PARAM id="bus_fx0_Phaser_Phaser_Freq"/>
+  <PARAM id="bus_fx0_Phaser_Phaser_Mix"/>
+  <PARAM id="bus_fx0_Phaser_Phaser_On"/>
+  <PARAM id="bus_fx0_Phaser_Phaser_Out"/>
+  <PARAM id="bus_fx0_Phaser_Phaser_Rate"/>
+  <PARAM id="bus_fx0_Phaser_Phaser_Shape"/>
+  <PARAM id="bus_fx0_Phaser_Phaser_Stages"/>
+  <PARAM id="bus_fx0_Phaser_Phaser_Sync"/>
+  <PARAM id="bus_fx0_Phaser_Phaser_Width"/>
+  <PARAM id="bus_fx0_Reverb_Rev_FilterLive"/>
+  <PARAM id="bus_fx0_Reverb_Rev_HighCut"/>
+  <PARAM id="bus_fx0_Reverb_Rev_LowCut"/>
+  <PARAM id="bus_fx0_Tape_Tape_Auto"/>
+  <PARAM id="bus_fx0_Tape_Tape_Bias"/>
+  <PARAM id="bus_fx0_Tape_Tape_Drive"/>
+  <PARAM id="bus_fx0_Tape_Tape_EQ"/>
+  <PARAM id="bus_fx0_Tape_Tape_Hiss"/>
+  <PARAM id="bus_fx0_Tape_Tape_Mix"/>
+  <PARAM id="bus_fx0_Tape_Tape_OS"/>
+  <PARAM id="bus_fx0_Tape_Tape_On"/>
+  <PARAM id="bus_fx0_Tape_Tape_Out"/>
+  <PARAM id="bus_fx0_Tape_Tape_Sat"/>
+  <PARAM id="bus_fx0_Tape_Tape_Speed"/>
+  <PARAM id="bus_fx0_Tape_Tape_Type"/>
+  <PARAM id="bus_fx0_Tube_Tube_Oversampling"/>
+  <PARAM id="bus_fx1_AlgoReverb_Verb_Damp"/>
+  <PARAM id="bus_fx1_AlgoReverb_Verb_HighCut"/>
+  <PARAM id="bus_fx1_AlgoReverb_Verb_LowCut"/>
+  <PARAM id="bus_fx1_AlgoReverb_Verb_Mix"/>
+  <PARAM id="bus_fx1_AlgoReverb_Verb_On"/>
+  <PARAM id="bus_fx1_AlgoReverb_Verb_Out"/>
+  <PARAM id="bus_fx1_AlgoReverb_Verb_PreDelay"/>
+  <PARAM id="bus_fx1_AlgoReverb_Verb_Size"/>
+  <PARAM id="bus_fx1_AlgoReverb_Verb_Width"/>
+  <PARAM id="bus_fx1_Cab_Cab_GainL"/>
+  <PARAM id="bus_fx1_Cab_Cab_GainR"/>
+  <PARAM id="bus_fx1_Chorus_Chorus_Delay"/>
+  <PARAM id="bus_fx1_Chorus_Chorus_Depth"/>
+  <PARAM id="bus_fx1_Chorus_Chorus_Div"/>
+  <PARAM id="bus_fx1_Chorus_Chorus_Mix"/>
+  <PARAM id="bus_fx1_Chorus_Chorus_On"/>
+  <PARAM id="bus_fx1_Chorus_Chorus_Out"/>
+  <PARAM id="bus_fx1_Chorus_Chorus_Rate"/>
+  <PARAM id="bus_fx1_Chorus_Chorus_Shape"/>
+  <PARAM id="bus_fx1_Chorus_Chorus_Sync"/>
+  <PARAM id="bus_fx1_Chorus_Chorus_Voices"/>
+  <PARAM id="bus_fx1_Chorus_Chorus_Width"/>
+  <PARAM id="bus_fx1_Comp_Comp_ScHighPass"/>
+  <PARAM id="bus_fx1_Comp_Comp_ScLowPass"/>
+  <PARAM id="bus_fx1_Crusher_Crush_Bits"/>
+  <PARAM id="bus_fx1_Crusher_Crush_Clean"/>
+  <PARAM id="bus_fx1_Crusher_Crush_Drive"/>
+  <PARAM id="bus_fx1_Crusher_Crush_Jitter"/>
+  <PARAM id="bus_fx1_Crusher_Crush_Mix"/>
+  <PARAM id="bus_fx1_Crusher_Crush_Mode"/>
+  <PARAM id="bus_fx1_Crusher_Crush_Noise"/>
+  <PARAM id="bus_fx1_Crusher_Crush_On"/>
+  <PARAM id="bus_fx1_Crusher_Crush_Out"/>
+  <PARAM id="bus_fx1_Crusher_Crush_Rate"/>
+  <PARAM id="bus_fx1_Crusher_Crush_Smooth"/>
+  <PARAM id="bus_fx1_Delay_Del_ModeL"/>
+  <PARAM id="bus_fx1_Delay_Del_ModeR"/>
+  <PARAM id="bus_fx1_Delay_Del_PingPong"/>
+  <PARAM id="bus_fx1_EQ_EQ_B1_Mode"/>
+  <PARAM id="bus_fx1_EQ_EQ_B1_On"/>
+  <PARAM id="bus_fx1_EQ_EQ_B2_Mode"/>
+  <PARAM id="bus_fx1_EQ_EQ_B2_On"/>
+  <PARAM id="bus_fx1_EQ_EQ_B3_Mode"/>
+  <PARAM id="bus_fx1_EQ_EQ_B3_On"/>
+  <PARAM id="bus_fx1_EQ_EQ_HS_Mode"/>
+  <PARAM id="bus_fx1_EQ_EQ_HS_On"/>
+  <PARAM id="bus_fx1_EQ_EQ_LS_Mode"/>
+  <PARAM id="bus_fx1_EQ_EQ_LS_On"/>
+  <PARAM id="bus_fx1_Flanger_Flanger_Delay"/>
+  <PARAM id="bus_fx1_Flanger_Flanger_Depth"/>
+  <PARAM id="bus_fx1_Flanger_Flanger_Div"/>
+  <PARAM id="bus_fx1_Flanger_Flanger_Feedback"/>
+  <PARAM id="bus_fx1_Flanger_Flanger_Mix"/>
+  <PARAM id="bus_fx1_Flanger_Flanger_On"/>
+  <PARAM id="bus_fx1_Flanger_Flanger_Out"/>
+  <PARAM id="bus_fx1_Flanger_Flanger_Rate"/>
+  <PARAM id="bus_fx1_Flanger_Flanger_Shape"/>
+  <PARAM id="bus_fx1_Flanger_Flanger_Sync"/>
+  <PARAM id="bus_fx1_Flanger_Flanger_Width"/>
+  <PARAM id="bus_fx1_Limit_Lim_TruePeak"/>
+  <PARAM id="bus_fx1_Phaser_Phaser_Depth"/>
+  <PARAM id="bus_fx1_Phaser_Phaser_Div"/>
+  <PARAM id="bus_fx1_Phaser_Phaser_Feedback"/>
+  <PARAM id="bus_fx1_Phaser_Phaser_Freq"/>
+  <PARAM id="bus_fx1_Phaser_Phaser_Mix"/>
+  <PARAM id="bus_fx1_Phaser_Phaser_On"/>
+  <PARAM id="bus_fx1_Phaser_Phaser_Out"/>
+  <PARAM id="bus_fx1_Phaser_Phaser_Rate"/>
+  <PARAM id="bus_fx1_Phaser_Phaser_Shape"/>
+  <PARAM id="bus_fx1_Phaser_Phaser_Stages"/>
+  <PARAM id="bus_fx1_Phaser_Phaser_Sync"/>
+  <PARAM id="bus_fx1_Phaser_Phaser_Width"/>
+  <PARAM id="bus_fx1_Reverb_Rev_FilterLive"/>
+  <PARAM id="bus_fx1_Reverb_Rev_HighCut"/>
+  <PARAM id="bus_fx1_Reverb_Rev_LowCut"/>
+  <PARAM id="bus_fx1_Tape_Tape_Auto"/>
+  <PARAM id="bus_fx1_Tape_Tape_Bias"/>
+  <PARAM id="bus_fx1_Tape_Tape_Drive"/>
+  <PARAM id="bus_fx1_Tape_Tape_EQ"/>
+  <PARAM id="bus_fx1_Tape_Tape_Hiss"/>
+  <PARAM id="bus_fx1_Tape_Tape_Mix"/>
+  <PARAM id="bus_fx1_Tape_Tape_OS"/>
+  <PARAM id="bus_fx1_Tape_Tape_On"/>
+  <PARAM id="bus_fx1_Tape_Tape_Out"/>
+  <PARAM id="bus_fx1_Tape_Tape_Sat"/>
+  <PARAM id="bus_fx1_Tape_Tape_Speed"/>
+  <PARAM id="bus_fx1_Tape_Tape_Type"/>
+  <PARAM id="bus_fx1_Tube_Tube_Oversampling"/>
+  <PARAM id="bus_fx2_AlgoReverb_Verb_Damp"/>
+  <PARAM id="bus_fx2_AlgoReverb_Verb_HighCut"/>
+  <PARAM id="bus_fx2_AlgoReverb_Verb_LowCut"/>
+  <PARAM id="bus_fx2_AlgoReverb_Verb_Mix"/>
+  <PARAM id="bus_fx2_AlgoReverb_Verb_On"/>
+  <PARAM id="bus_fx2_AlgoReverb_Verb_Out"/>
+  <PARAM id="bus_fx2_AlgoReverb_Verb_PreDelay"/>
+  <PARAM id="bus_fx2_AlgoReverb_Verb_Size"/>
+  <PARAM id="bus_fx2_AlgoReverb_Verb_Width"/>
+  <PARAM id="bus_fx2_Cab_Cab_GainL"/>
+  <PARAM id="bus_fx2_Cab_Cab_GainR"/>
+  <PARAM id="bus_fx2_Chorus_Chorus_Delay"/>
+  <PARAM id="bus_fx2_Chorus_Chorus_Depth"/>
+  <PARAM id="bus_fx2_Chorus_Chorus_Div"/>
+  <PARAM id="bus_fx2_Chorus_Chorus_Mix"/>
+  <PARAM id="bus_fx2_Chorus_Chorus_On"/>
+  <PARAM id="bus_fx2_Chorus_Chorus_Out"/>
+  <PARAM id="bus_fx2_Chorus_Chorus_Rate"/>
+  <PARAM id="bus_fx2_Chorus_Chorus_Shape"/>
+  <PARAM id="bus_fx2_Chorus_Chorus_Sync"/>
+  <PARAM id="bus_fx2_Chorus_Chorus_Voices"/>
+  <PARAM id="bus_fx2_Chorus_Chorus_Width"/>
+  <PARAM id="bus_fx2_Comp_Comp_ScHighPass"/>
+  <PARAM id="bus_fx2_Comp_Comp_ScLowPass"/>
+  <PARAM id="bus_fx2_Crusher_Crush_Bits"/>
+  <PARAM id="bus_fx2_Crusher_Crush_Clean"/>
+  <PARAM id="bus_fx2_Crusher_Crush_Drive"/>
+  <PARAM id="bus_fx2_Crusher_Crush_Jitter"/>
+  <PARAM id="bus_fx2_Crusher_Crush_Mix"/>
+  <PARAM id="bus_fx2_Crusher_Crush_Mode"/>
+  <PARAM id="bus_fx2_Crusher_Crush_Noise"/>
+  <PARAM id="bus_fx2_Crusher_Crush_On"/>
+  <PARAM id="bus_fx2_Crusher_Crush_Out"/>
+  <PARAM id="bus_fx2_Crusher_Crush_Rate"/>
+  <PARAM id="bus_fx2_Crusher_Crush_Smooth"/>
+  <PARAM id="bus_fx2_Delay_Del_ModeL"/>
+  <PARAM id="bus_fx2_Delay_Del_ModeR"/>
+  <PARAM id="bus_fx2_Delay_Del_PingPong"/>
+  <PARAM id="bus_fx2_EQ_EQ_B1_Mode"/>
+  <PARAM id="bus_fx2_EQ_EQ_B1_On"/>
+  <PARAM id="bus_fx2_EQ_EQ_B2_Mode"/>
+  <PARAM id="bus_fx2_EQ_EQ_B2_On"/>
+  <PARAM id="bus_fx2_EQ_EQ_B3_Mode"/>
+  <PARAM id="bus_fx2_EQ_EQ_B3_On"/>
+  <PARAM id="bus_fx2_EQ_EQ_HS_Mode"/>
+  <PARAM id="bus_fx2_EQ_EQ_HS_On"/>
+  <PARAM id="bus_fx2_EQ_EQ_LS_Mode"/>
+  <PARAM id="bus_fx2_EQ_EQ_LS_On"/>
+  <PARAM id="bus_fx2_Flanger_Flanger_Delay"/>
+  <PARAM id="bus_fx2_Flanger_Flanger_Depth"/>
+  <PARAM id="bus_fx2_Flanger_Flanger_Div"/>
+  <PARAM id="bus_fx2_Flanger_Flanger_Feedback"/>
+  <PARAM id="bus_fx2_Flanger_Flanger_Mix"/>
+  <PARAM id="bus_fx2_Flanger_Flanger_On"/>
+  <PARAM id="bus_fx2_Flanger_Flanger_Out"/>
+  <PARAM id="bus_fx2_Flanger_Flanger_Rate"/>
+  <PARAM id="bus_fx2_Flanger_Flanger_Shape"/>
+  <PARAM id="bus_fx2_Flanger_Flanger_Sync"/>
+  <PARAM id="bus_fx2_Flanger_Flanger_Width"/>
+  <PARAM id="bus_fx2_Limit_Lim_TruePeak"/>
+  <PARAM id="bus_fx2_Phaser_Phaser_Depth"/>
+  <PARAM id="bus_fx2_Phaser_Phaser_Div"/>
+  <PARAM id="bus_fx2_Phaser_Phaser_Feedback"/>
+  <PARAM id="bus_fx2_Phaser_Phaser_Freq"/>
+  <PARAM id="bus_fx2_Phaser_Phaser_Mix"/>
+  <PARAM id="bus_fx2_Phaser_Phaser_On"/>
+  <PARAM id="bus_fx2_Phaser_Phaser_Out"/>
+  <PARAM id="bus_fx2_Phaser_Phaser_Rate"/>
+  <PARAM id="bus_fx2_Phaser_Phaser_Shape"/>
+  <PARAM id="bus_fx2_Phaser_Phaser_Stages"/>
+  <PARAM id="bus_fx2_Phaser_Phaser_Sync"/>
+  <PARAM id="bus_fx2_Phaser_Phaser_Width"/>
+  <PARAM id="bus_fx2_Reverb_Rev_FilterLive"/>
+  <PARAM id="bus_fx2_Reverb_Rev_HighCut"/>
+  <PARAM id="bus_fx2_Reverb_Rev_LowCut"/>
+  <PARAM id="bus_fx2_Tape_Tape_Auto"/>
+  <PARAM id="bus_fx2_Tape_Tape_Bias"/>
+  <PARAM id="bus_fx2_Tape_Tape_Drive"/>
+  <PARAM id="bus_fx2_Tape_Tape_EQ"/>
+  <PARAM id="bus_fx2_Tape_Tape_Hiss"/>
+  <PARAM id="bus_fx2_Tape_Tape_Mix"/>
+  <PARAM id="bus_fx2_Tape_Tape_OS"/>
+  <PARAM id="bus_fx2_Tape_Tape_On"/>
+  <PARAM id="bus_fx2_Tape_Tape_Out"/>
+  <PARAM id="bus_fx2_Tape_Tape_Sat"/>
+  <PARAM id="bus_fx2_Tape_Tape_Speed"/>
+  <PARAM id="bus_fx2_Tape_Tape_Type"/>
+  <PARAM id="bus_fx2_Tube_Tube_Oversampling"/>
+  <PARAM id="bus_fx3_AlgoReverb_Verb_Damp"/>
+  <PARAM id="bus_fx3_AlgoReverb_Verb_HighCut"/>
+  <PARAM id="bus_fx3_AlgoReverb_Verb_LowCut"/>
+  <PARAM id="bus_fx3_AlgoReverb_Verb_Mix"/>
+  <PARAM id="bus_fx3_AlgoReverb_Verb_On"/>
+  <PARAM id="bus_fx3_AlgoReverb_Verb_Out"/>
+  <PARAM id="bus_fx3_AlgoReverb_Verb_PreDelay"/>
+  <PARAM id="bus_fx3_AlgoReverb_Verb_Size"/>
+  <PARAM id="bus_fx3_AlgoReverb_Verb_Width"/>
+  <PARAM id="bus_fx3_Cab_Cab_GainL"/>
+  <PARAM id="bus_fx3_Cab_Cab_GainR"/>
+  <PARAM id="bus_fx3_Chorus_Chorus_Delay"/>
+  <PARAM id="bus_fx3_Chorus_Chorus_Depth"/>
+  <PARAM id="bus_fx3_Chorus_Chorus_Div"/>
+  <PARAM id="bus_fx3_Chorus_Chorus_Mix"/>
+  <PARAM id="bus_fx3_Chorus_Chorus_On"/>
+  <PARAM id="bus_fx3_Chorus_Chorus_Out"/>
+  <PARAM id="bus_fx3_Chorus_Chorus_Rate"/>
+  <PARAM id="bus_fx3_Chorus_Chorus_Shape"/>
+  <PARAM id="bus_fx3_Chorus_Chorus_Sync"/>
+  <PARAM id="bus_fx3_Chorus_Chorus_Voices"/>
+  <PARAM id="bus_fx3_Chorus_Chorus_Width"/>
+  <PARAM id="bus_fx3_Comp_Comp_ScHighPass"/>
+  <PARAM id="bus_fx3_Comp_Comp_ScLowPass"/>
+  <PARAM id="bus_fx3_Crusher_Crush_Bits"/>
+  <PARAM id="bus_fx3_Crusher_Crush_Clean"/>
+  <PARAM id="bus_fx3_Crusher_Crush_Drive"/>
+  <PARAM id="bus_fx3_Crusher_Crush_Jitter"/>
+  <PARAM id="bus_fx3_Crusher_Crush_Mix"/>
+  <PARAM id="bus_fx3_Crusher_Crush_Mode"/>
+  <PARAM id="bus_fx3_Crusher_Crush_Noise"/>
+  <PARAM id="bus_fx3_Crusher_Crush_On"/>
+  <PARAM id="bus_fx3_Crusher_Crush_Out"/>
+  <PARAM id="bus_fx3_Crusher_Crush_Rate"/>
+  <PARAM id="bus_fx3_Crusher_Crush_Smooth"/>
+  <PARAM id="bus_fx3_Delay_Del_ModeL"/>
+  <PARAM id="bus_fx3_Delay_Del_ModeR"/>
+  <PARAM id="bus_fx3_Delay_Del_PingPong"/>
+  <PARAM id="bus_fx3_EQ_EQ_B1_Mode"/>
+  <PARAM id="bus_fx3_EQ_EQ_B1_On"/>
+  <PARAM id="bus_fx3_EQ_EQ_B2_Mode"/>
+  <PARAM id="bus_fx3_EQ_EQ_B2_On"/>
+  <PARAM id="bus_fx3_EQ_EQ_B3_Mode"/>
+  <PARAM id="bus_fx3_EQ_EQ_B3_On"/>
+  <PARAM id="bus_fx3_EQ_EQ_HS_Mode"/>
+  <PARAM id="bus_fx3_EQ_EQ_HS_On"/>
+  <PARAM id="bus_fx3_EQ_EQ_LS_Mode"/>
+  <PARAM id="bus_fx3_EQ_EQ_LS_On"/>
+  <PARAM id="bus_fx3_Flanger_Flanger_Delay"/>
+  <PARAM id="bus_fx3_Flanger_Flanger_Depth"/>
+  <PARAM id="bus_fx3_Flanger_Flanger_Div"/>
+  <PARAM id="bus_fx3_Flanger_Flanger_Feedback"/>
+  <PARAM id="bus_fx3_Flanger_Flanger_Mix"/>
+  <PARAM id="bus_fx3_Flanger_Flanger_On"/>
+  <PARAM id="bus_fx3_Flanger_Flanger_Out"/>
+  <PARAM id="bus_fx3_Flanger_Flanger_Rate"/>
+  <PARAM id="bus_fx3_Flanger_Flanger_Shape"/>
+  <PARAM id="bus_fx3_Flanger_Flanger_Sync"/>
+  <PARAM id="bus_fx3_Flanger_Flanger_Width"/>
+  <PARAM id="bus_fx3_Limit_Lim_TruePeak"/>
+  <PARAM id="bus_fx3_Phaser_Phaser_Depth"/>
+  <PARAM id="bus_fx3_Phaser_Phaser_Div"/>
+  <PARAM id="bus_fx3_Phaser_Phaser_Feedback"/>
+  <PARAM id="bus_fx3_Phaser_Phaser_Freq"/>
+  <PARAM id="bus_fx3_Phaser_Phaser_Mix"/>
+  <PARAM id="bus_fx3_Phaser_Phaser_On"/>
+  <PARAM id="bus_fx3_Phaser_Phaser_Out"/>
+  <PARAM id="bus_fx3_Phaser_Phaser_Rate"/>
+  <PARAM id="bus_fx3_Phaser_Phaser_Shape"/>
+  <PARAM id="bus_fx3_Phaser_Phaser_Stages"/>
+  <PARAM id="bus_fx3_Phaser_Phaser_Sync"/>
+  <PARAM id="bus_fx3_Phaser_Phaser_Width"/>
+  <PARAM id="bus_fx3_Reverb_Rev_FilterLive"/>
+  <PARAM id="bus_fx3_Reverb_Rev_HighCut"/>
+  <PARAM id="bus_fx3_Reverb_Rev_LowCut"/>
+  <PARAM id="bus_fx3_Tape_Tape_Auto"/>
+  <PARAM id="bus_fx3_Tape_Tape_Bias"/>
+  <PARAM id="bus_fx3_Tape_Tape_Drive"/>
+  <PARAM id="bus_fx3_Tape_Tape_EQ"/>
+  <PARAM id="bus_fx3_Tape_Tape_Hiss"/>
+  <PARAM id="bus_fx3_Tape_Tape_Mix"/>
+  <PARAM id="bus_fx3_Tape_Tape_OS"/>
+  <PARAM id="bus_fx3_Tape_Tape_On"/>
+  <PARAM id="bus_fx3_Tape_Tape_Out"/>
+  <PARAM id="bus_fx3_Tape_Tape_Sat"/>
+  <PARAM id="bus_fx3_Tape_Tape_Speed"/>
+  <PARAM id="bus_fx3_Tape_Tape_Type"/>
+  <PARAM id="bus_fx3_Tube_Tube_Oversampling"/>
+  <PARAM id="master_fx0_AlgoReverb_Verb_Damp"/>
+  <PARAM id="master_fx0_AlgoReverb_Verb_HighCut"/>
+  <PARAM id="master_fx0_AlgoReverb_Verb_LowCut"/>
+  <PARAM id="master_fx0_AlgoReverb_Verb_Mix"/>
+  <PARAM id="master_fx0_AlgoReverb_Verb_On"/>
+  <PARAM id="master_fx0_AlgoReverb_Verb_Out"/>
+  <PARAM id="master_fx0_AlgoReverb_Verb_PreDelay"/>
+  <PARAM id="master_fx0_AlgoReverb_Verb_Size"/>
+  <PARAM id="master_fx0_AlgoReverb_Verb_Width"/>
+  <PARAM id="master_fx0_Cab_Cab_GainL"/>
+  <PARAM id="master_fx0_Cab_Cab_GainR"/>
+  <PARAM id="master_fx0_Chorus_Chorus_Delay"/>
+  <PARAM id="master_fx0_Chorus_Chorus_Depth"/>
+  <PARAM id="master_fx0_Chorus_Chorus_Div"/>
+  <PARAM id="master_fx0_Chorus_Chorus_Mix"/>
+  <PARAM id="master_fx0_Chorus_Chorus_On"/>
+  <PARAM id="master_fx0_Chorus_Chorus_Out"/>
+  <PARAM id="master_fx0_Chorus_Chorus_Rate"/>
+  <PARAM id="master_fx0_Chorus_Chorus_Shape"/>
+  <PARAM id="master_fx0_Chorus_Chorus_Sync"/>
+  <PARAM id="master_fx0_Chorus_Chorus_Voices"/>
+  <PARAM id="master_fx0_Chorus_Chorus_Width"/>
+  <PARAM id="master_fx0_Comp_Comp_ScHighPass"/>
+  <PARAM id="master_fx0_Comp_Comp_ScLowPass"/>
+  <PARAM id="master_fx0_Crusher_Crush_Bits"/>
+  <PARAM id="master_fx0_Crusher_Crush_Clean"/>
+  <PARAM id="master_fx0_Crusher_Crush_Drive"/>
+  <PARAM id="master_fx0_Crusher_Crush_Jitter"/>
+  <PARAM id="master_fx0_Crusher_Crush_Mix"/>
+  <PARAM id="master_fx0_Crusher_Crush_Mode"/>
+  <PARAM id="master_fx0_Crusher_Crush_Noise"/>
+  <PARAM id="master_fx0_Crusher_Crush_On"/>
+  <PARAM id="master_fx0_Crusher_Crush_Out"/>
+  <PARAM id="master_fx0_Crusher_Crush_Rate"/>
+  <PARAM id="master_fx0_Crusher_Crush_Smooth"/>
+  <PARAM id="master_fx0_Delay_Del_ModeL"/>
+  <PARAM id="master_fx0_Delay_Del_ModeR"/>
+  <PARAM id="master_fx0_Delay_Del_PingPong"/>
+  <PARAM id="master_fx0_EQ_EQ_B1_Mode"/>
+  <PARAM id="master_fx0_EQ_EQ_B1_On"/>
+  <PARAM id="master_fx0_EQ_EQ_B2_Mode"/>
+  <PARAM id="master_fx0_EQ_EQ_B2_On"/>
+  <PARAM id="master_fx0_EQ_EQ_B3_Mode"/>
+  <PARAM id="master_fx0_EQ_EQ_B3_On"/>
+  <PARAM id="master_fx0_EQ_EQ_HS_Mode"/>
+  <PARAM id="master_fx0_EQ_EQ_HS_On"/>
+  <PARAM id="master_fx0_EQ_EQ_LS_Mode"/>
+  <PARAM id="master_fx0_EQ_EQ_LS_On"/>
+  <PARAM id="master_fx0_Flanger_Flanger_Delay"/>
+  <PARAM id="master_fx0_Flanger_Flanger_Depth"/>
+  <PARAM id="master_fx0_Flanger_Flanger_Div"/>
+  <PARAM id="master_fx0_Flanger_Flanger_Feedback"/>
+  <PARAM id="master_fx0_Flanger_Flanger_Mix"/>
+  <PARAM id="master_fx0_Flanger_Flanger_On"/>
+  <PARAM id="master_fx0_Flanger_Flanger_Out"/>
+  <PARAM id="master_fx0_Flanger_Flanger_Rate"/>
+  <PARAM id="master_fx0_Flanger_Flanger_Shape"/>
+  <PARAM id="master_fx0_Flanger_Flanger_Sync"/>
+  <PARAM id="master_fx0_Flanger_Flanger_Width"/>
+  <PARAM id="master_fx0_Limit_Lim_TruePeak"/>
+  <PARAM id="master_fx0_Phaser_Phaser_Depth"/>
+  <PARAM id="master_fx0_Phaser_Phaser_Div"/>
+  <PARAM id="master_fx0_Phaser_Phaser_Feedback"/>
+  <PARAM id="master_fx0_Phaser_Phaser_Freq"/>
+  <PARAM id="master_fx0_Phaser_Phaser_Mix"/>
+  <PARAM id="master_fx0_Phaser_Phaser_On"/>
+  <PARAM id="master_fx0_Phaser_Phaser_Out"/>
+  <PARAM id="master_fx0_Phaser_Phaser_Rate"/>
+  <PARAM id="master_fx0_Phaser_Phaser_Shape"/>
+  <PARAM id="master_fx0_Phaser_Phaser_Stages"/>
+  <PARAM id="master_fx0_Phaser_Phaser_Sync"/>
+  <PARAM id="master_fx0_Phaser_Phaser_Width"/>
+  <PARAM id="master_fx0_Reverb_Rev_FilterLive"/>
+  <PARAM id="master_fx0_Reverb_Rev_HighCut"/>
+  <PARAM id="master_fx0_Reverb_Rev_LowCut"/>
+  <PARAM id="master_fx0_Tape_Tape_Auto"/>
+  <PARAM id="master_fx0_Tape_Tape_Bias"/>
+  <PARAM id="master_fx0_Tape_Tape_Drive"/>
+  <PARAM id="master_fx0_Tape_Tape_EQ"/>
+  <PARAM id="master_fx0_Tape_Tape_Hiss"/>
+  <PARAM id="master_fx0_Tape_Tape_Mix"/>
+  <PARAM id="master_fx0_Tape_Tape_OS"/>
+  <PARAM id="master_fx0_Tape_Tape_On"/>
+  <PARAM id="master_fx0_Tape_Tape_Out"/>
+  <PARAM id="master_fx0_Tape_Tape_Sat"/>
+  <PARAM id="master_fx0_Tape_Tape_Speed"/>
+  <PARAM id="master_fx0_Tape_Tape_Type"/>
+  <PARAM id="master_fx0_Tube_Tube_Oversampling"/>
+  <PARAM id="master_fx1_AlgoReverb_Verb_Damp"/>
+  <PARAM id="master_fx1_AlgoReverb_Verb_HighCut"/>
+  <PARAM id="master_fx1_AlgoReverb_Verb_LowCut"/>
+  <PARAM id="master_fx1_AlgoReverb_Verb_Mix"/>
+  <PARAM id="master_fx1_AlgoReverb_Verb_On"/>
+  <PARAM id="master_fx1_AlgoReverb_Verb_Out"/>
+  <PARAM id="master_fx1_AlgoReverb_Verb_PreDelay"/>
+  <PARAM id="master_fx1_AlgoReverb_Verb_Size"/>
+  <PARAM id="master_fx1_AlgoReverb_Verb_Width"/>
+  <PARAM id="master_fx1_Cab_Cab_GainL"/>
+  <PARAM id="master_fx1_Cab_Cab_GainR"/>
+  <PARAM id="master_fx1_Chorus_Chorus_Delay"/>
+  <PARAM id="master_fx1_Chorus_Chorus_Depth"/>
+  <PARAM id="master_fx1_Chorus_Chorus_Div"/>
+  <PARAM id="master_fx1_Chorus_Chorus_Mix"/>
+  <PARAM id="master_fx1_Chorus_Chorus_On"/>
+  <PARAM id="master_fx1_Chorus_Chorus_Out"/>
+  <PARAM id="master_fx1_Chorus_Chorus_Rate"/>
+  <PARAM id="master_fx1_Chorus_Chorus_Shape"/>
+  <PARAM id="master_fx1_Chorus_Chorus_Sync"/>
+  <PARAM id="master_fx1_Chorus_Chorus_Voices"/>
+  <PARAM id="master_fx1_Chorus_Chorus_Width"/>
+  <PARAM id="master_fx1_Comp_Comp_ScHighPass"/>
+  <PARAM id="master_fx1_Comp_Comp_ScLowPass"/>
+  <PARAM id="master_fx1_Crusher_Crush_Bits"/>
+  <PARAM id="master_fx1_Crusher_Crush_Clean"/>
+  <PARAM id="master_fx1_Crusher_Crush_Drive"/>
+  <PARAM id="master_fx1_Crusher_Crush_Jitter"/>
+  <PARAM id="master_fx1_Crusher_Crush_Mix"/>
+  <PARAM id="master_fx1_Crusher_Crush_Mode"/>
+  <PARAM id="master_fx1_Crusher_Crush_Noise"/>
+  <PARAM id="master_fx1_Crusher_Crush_On"/>
+  <PARAM id="master_fx1_Crusher_Crush_Out"/>
+  <PARAM id="master_fx1_Crusher_Crush_Rate"/>
+  <PARAM id="master_fx1_Crusher_Crush_Smooth"/>
+  <PARAM id="master_fx1_Delay_Del_ModeL"/>
+  <PARAM id="master_fx1_Delay_Del_ModeR"/>
+  <PARAM id="master_fx1_Delay_Del_PingPong"/>
+  <PARAM id="master_fx1_EQ_EQ_B1_Mode"/>
+  <PARAM id="master_fx1_EQ_EQ_B1_On"/>
+  <PARAM id="master_fx1_EQ_EQ_B2_Mode"/>
+  <PARAM id="master_fx1_EQ_EQ_B2_On"/>
+  <PARAM id="master_fx1_EQ_EQ_B3_Mode"/>
+  <PARAM id="master_fx1_EQ_EQ_B3_On"/>
+  <PARAM id="master_fx1_EQ_EQ_HS_Mode"/>
+  <PARAM id="master_fx1_EQ_EQ_HS_On"/>
+  <PARAM id="master_fx1_EQ_EQ_LS_Mode"/>
+  <PARAM id="master_fx1_EQ_EQ_LS_On"/>
+  <PARAM id="master_fx1_Flanger_Flanger_Delay"/>
+  <PARAM id="master_fx1_Flanger_Flanger_Depth"/>
+  <PARAM id="master_fx1_Flanger_Flanger_Div"/>
+  <PARAM id="master_fx1_Flanger_Flanger_Feedback"/>
+  <PARAM id="master_fx1_Flanger_Flanger_Mix"/>
+  <PARAM id="master_fx1_Flanger_Flanger_On"/>
+  <PARAM id="master_fx1_Flanger_Flanger_Out"/>
+  <PARAM id="master_fx1_Flanger_Flanger_Rate"/>
+  <PARAM id="master_fx1_Flanger_Flanger_Shape"/>
+  <PARAM id="master_fx1_Flanger_Flanger_Sync"/>
+  <PARAM id="master_fx1_Flanger_Flanger_Width"/>
+  <PARAM id="master_fx1_Limit_Lim_TruePeak"/>
+  <PARAM id="master_fx1_Phaser_Phaser_Depth"/>
+  <PARAM id="master_fx1_Phaser_Phaser_Div"/>
+  <PARAM id="master_fx1_Phaser_Phaser_Feedback"/>
+  <PARAM id="master_fx1_Phaser_Phaser_Freq"/>
+  <PARAM id="master_fx1_Phaser_Phaser_Mix"/>
+  <PARAM id="master_fx1_Phaser_Phaser_On"/>
+  <PARAM id="master_fx1_Phaser_Phaser_Out"/>
+  <PARAM id="master_fx1_Phaser_Phaser_Rate"/>
+  <PARAM id="master_fx1_Phaser_Phaser_Shape"/>
+  <PARAM id="master_fx1_Phaser_Phaser_Stages"/>
+  <PARAM id="master_fx1_Phaser_Phaser_Sync"/>
+  <PARAM id="master_fx1_Phaser_Phaser_Width"/>
+  <PARAM id="master_fx1_Reverb_Rev_FilterLive"/>
+  <PARAM id="master_fx1_Reverb_Rev_HighCut"/>
+  <PARAM id="master_fx1_Reverb_Rev_LowCut"/>
+  <PARAM id="master_fx1_Tape_Tape_Auto"/>
+  <PARAM id="master_fx1_Tape_Tape_Bias"/>
+  <PARAM id="master_fx1_Tape_Tape_Drive"/>
+  <PARAM id="master_fx1_Tape_Tape_EQ"/>
+  <PARAM id="master_fx1_Tape_Tape_Hiss"/>
+  <PARAM id="master_fx1_Tape_Tape_Mix"/>
+  <PARAM id="master_fx1_Tape_Tape_OS"/>
+  <PARAM id="master_fx1_Tape_Tape_On"/>
+  <PARAM id="master_fx1_Tape_Tape_Out"/>
+  <PARAM id="master_fx1_Tape_Tape_Sat"/>
+  <PARAM id="master_fx1_Tape_Tape_Speed"/>
+  <PARAM id="master_fx1_Tape_Tape_Type"/>
+  <PARAM id="master_fx1_Tube_Tube_Oversampling"/>
+  <PARAM id="master_fx2_AlgoReverb_Verb_Damp"/>
+  <PARAM id="master_fx2_AlgoReverb_Verb_HighCut"/>
+  <PARAM id="master_fx2_AlgoReverb_Verb_LowCut"/>
+  <PARAM id="master_fx2_AlgoReverb_Verb_Mix"/>
+  <PARAM id="master_fx2_AlgoReverb_Verb_On"/>
+  <PARAM id="master_fx2_AlgoReverb_Verb_Out"/>
+  <PARAM id="master_fx2_AlgoReverb_Verb_PreDelay"/>
+  <PARAM id="master_fx2_AlgoReverb_Verb_Size"/>
+  <PARAM id="master_fx2_AlgoReverb_Verb_Width"/>
+  <PARAM id="master_fx2_Cab_Cab_GainL"/>
+  <PARAM id="master_fx2_Cab_Cab_GainR"/>
+  <PARAM id="master_fx2_Chorus_Chorus_Delay"/>
+  <PARAM id="master_fx2_Chorus_Chorus_Depth"/>
+  <PARAM id="master_fx2_Chorus_Chorus_Div"/>
+  <PARAM id="master_fx2_Chorus_Chorus_Mix"/>
+  <PARAM id="master_fx2_Chorus_Chorus_On"/>
+  <PARAM id="master_fx2_Chorus_Chorus_Out"/>
+  <PARAM id="master_fx2_Chorus_Chorus_Rate"/>
+  <PARAM id="master_fx2_Chorus_Chorus_Shape"/>
+  <PARAM id="master_fx2_Chorus_Chorus_Sync"/>
+  <PARAM id="master_fx2_Chorus_Chorus_Voices"/>
+  <PARAM id="master_fx2_Chorus_Chorus_Width"/>
+  <PARAM id="master_fx2_Comp_Comp_ScHighPass"/>
+  <PARAM id="master_fx2_Comp_Comp_ScLowPass"/>
+  <PARAM id="master_fx2_Crusher_Crush_Bits"/>
+  <PARAM id="master_fx2_Crusher_Crush_Clean"/>
+  <PARAM id="master_fx2_Crusher_Crush_Drive"/>
+  <PARAM id="master_fx2_Crusher_Crush_Jitter"/>
+  <PARAM id="master_fx2_Crusher_Crush_Mix"/>
+  <PARAM id="master_fx2_Crusher_Crush_Mode"/>
+  <PARAM id="master_fx2_Crusher_Crush_Noise"/>
+  <PARAM id="master_fx2_Crusher_Crush_On"/>
+  <PARAM id="master_fx2_Crusher_Crush_Out"/>
+  <PARAM id="master_fx2_Crusher_Crush_Rate"/>
+  <PARAM id="master_fx2_Crusher_Crush_Smooth"/>
+  <PARAM id="master_fx2_Delay_Del_ModeL"/>
+  <PARAM id="master_fx2_Delay_Del_ModeR"/>
+  <PARAM id="master_fx2_Delay_Del_PingPong"/>
+  <PARAM id="master_fx2_EQ_EQ_B1_Mode"/>
+  <PARAM id="master_fx2_EQ_EQ_B1_On"/>
+  <PARAM id="master_fx2_EQ_EQ_B2_Mode"/>
+  <PARAM id="master_fx2_EQ_EQ_B2_On"/>
+  <PARAM id="master_fx2_EQ_EQ_B3_Mode"/>
+  <PARAM id="master_fx2_EQ_EQ_B3_On"/>
+  <PARAM id="master_fx2_EQ_EQ_HS_Mode"/>
+  <PARAM id="master_fx2_EQ_EQ_HS_On"/>
+  <PARAM id="master_fx2_EQ_EQ_LS_Mode"/>
+  <PARAM id="master_fx2_EQ_EQ_LS_On" value="0.0"/>
+  <PARAM id="master_fx2_Flanger_Flanger_Delay"/>
+  <PARAM id="master_fx2_Flanger_Flanger_Depth"/>
+  <PARAM id="master_fx2_Flanger_Flanger_Div"/>
+  <PARAM id="master_fx2_Flanger_Flanger_Feedback"/>
+  <PARAM id="master_fx2_Flanger_Flanger_Mix"/>
+  <PARAM id="master_fx2_Flanger_Flanger_On"/>
+  <PARAM id="master_fx2_Flanger_Flanger_Out"/>
+  <PARAM id="master_fx2_Flanger_Flanger_Rate"/>
+  <PARAM id="master_fx2_Flanger_Flanger_Shape"/>
+  <PARAM id="master_fx2_Flanger_Flanger_Sync"/>
+  <PARAM id="master_fx2_Flanger_Flanger_Width"/>
+  <PARAM id="master_fx2_Limit_Lim_TruePeak"/>
+  <PARAM id="master_fx2_Phaser_Phaser_Depth"/>
+  <PARAM id="master_fx2_Phaser_Phaser_Div"/>
+  <PARAM id="master_fx2_Phaser_Phaser_Feedback"/>
+  <PARAM id="master_fx2_Phaser_Phaser_Freq"/>
+  <PARAM id="master_fx2_Phaser_Phaser_Mix"/>
+  <PARAM id="master_fx2_Phaser_Phaser_On"/>
+  <PARAM id="master_fx2_Phaser_Phaser_Out"/>
+  <PARAM id="master_fx2_Phaser_Phaser_Rate"/>
+  <PARAM id="master_fx2_Phaser_Phaser_Shape"/>
+  <PARAM id="master_fx2_Phaser_Phaser_Stages"/>
+  <PARAM id="master_fx2_Phaser_Phaser_Sync"/>
+  <PARAM id="master_fx2_Phaser_Phaser_Width"/>
+  <PARAM id="master_fx2_Reverb_Rev_FilterLive"/>
+  <PARAM id="master_fx2_Reverb_Rev_HighCut"/>
+  <PARAM id="master_fx2_Reverb_Rev_LowCut"/>
+  <PARAM id="master_fx2_Tape_Tape_Auto"/>
+  <PARAM id="master_fx2_Tape_Tape_Bias"/>
+  <PARAM id="master_fx2_Tape_Tape_Drive"/>
+  <PARAM id="master_fx2_Tape_Tape_EQ"/>
+  <PARAM id="master_fx2_Tape_Tape_Hiss"/>
+  <PARAM id="master_fx2_Tape_Tape_Mix"/>
+  <PARAM id="master_fx2_Tape_Tape_OS"/>
+  <PARAM id="master_fx2_Tape_Tape_On"/>
+  <PARAM id="master_fx2_Tape_Tape_Out"/>
+  <PARAM id="master_fx2_Tape_Tape_Sat"/>
+  <PARAM id="master_fx2_Tape_Tape_Speed"/>
+  <PARAM id="master_fx2_Tape_Tape_Type"/>
+  <PARAM id="master_fx2_Tube_Tube_Oversampling"/>
+  <PARAM id="master_fx3_AlgoReverb_Verb_Damp"/>
+  <PARAM id="master_fx3_AlgoReverb_Verb_HighCut"/>
+  <PARAM id="master_fx3_AlgoReverb_Verb_LowCut"/>
+  <PARAM id="master_fx3_AlgoReverb_Verb_Mix"/>
+  <PARAM id="master_fx3_AlgoReverb_Verb_On"/>
+  <PARAM id="master_fx3_AlgoReverb_Verb_Out"/>
+  <PARAM id="master_fx3_AlgoReverb_Verb_PreDelay"/>
+  <PARAM id="master_fx3_AlgoReverb_Verb_Size"/>
+  <PARAM id="master_fx3_AlgoReverb_Verb_Width"/>
+  <PARAM id="master_fx3_Cab_Cab_GainL"/>
+  <PARAM id="master_fx3_Cab_Cab_GainR"/>
+  <PARAM id="master_fx3_Chorus_Chorus_Delay"/>
+  <PARAM id="master_fx3_Chorus_Chorus_Depth"/>
+  <PARAM id="master_fx3_Chorus_Chorus_Div"/>
+  <PARAM id="master_fx3_Chorus_Chorus_Mix"/>
+  <PARAM id="master_fx3_Chorus_Chorus_On"/>
+  <PARAM id="master_fx3_Chorus_Chorus_Out"/>
+  <PARAM id="master_fx3_Chorus_Chorus_Rate"/>
+  <PARAM id="master_fx3_Chorus_Chorus_Shape"/>
+  <PARAM id="master_fx3_Chorus_Chorus_Sync"/>
+  <PARAM id="master_fx3_Chorus_Chorus_Voices"/>
+  <PARAM id="master_fx3_Chorus_Chorus_Width"/>
+  <PARAM id="master_fx3_Comp_Comp_ScHighPass"/>
+  <PARAM id="master_fx3_Comp_Comp_ScLowPass"/>
+  <PARAM id="master_fx3_Crusher_Crush_Bits"/>
+  <PARAM id="master_fx3_Crusher_Crush_Clean"/>
+  <PARAM id="master_fx3_Crusher_Crush_Drive"/>
+  <PARAM id="master_fx3_Crusher_Crush_Jitter"/>
+  <PARAM id="master_fx3_Crusher_Crush_Mix"/>
+  <PARAM id="master_fx3_Crusher_Crush_Mode"/>
+  <PARAM id="master_fx3_Crusher_Crush_Noise"/>
+  <PARAM id="master_fx3_Crusher_Crush_On"/>
+  <PARAM id="master_fx3_Crusher_Crush_Out"/>
+  <PARAM id="master_fx3_Crusher_Crush_Rate"/>
+  <PARAM id="master_fx3_Crusher_Crush_Smooth"/>
+  <PARAM id="master_fx3_Delay_Del_ModeL"/>
+  <PARAM id="master_fx3_Delay_Del_ModeR"/>
+  <PARAM id="master_fx3_Delay_Del_PingPong"/>
+  <PARAM id="master_fx3_EQ_EQ_B1_Mode"/>
+  <PARAM id="master_fx3_EQ_EQ_B1_On"/>
+  <PARAM id="master_fx3_EQ_EQ_B2_Mode"/>
+  <PARAM id="master_fx3_EQ_EQ_B2_On"/>
+  <PARAM id="master_fx3_EQ_EQ_B3_Mode"/>
+  <PARAM id="master_fx3_EQ_EQ_B3_On"/>
+  <PARAM id="master_fx3_EQ_EQ_HS_Mode"/>
+  <PARAM id="master_fx3_EQ_EQ_HS_On"/>
+  <PARAM id="master_fx3_EQ_EQ_LS_Mode"/>
+  <PARAM id="master_fx3_EQ_EQ_LS_On"/>
+  <PARAM id="master_fx3_Flanger_Flanger_Delay"/>
+  <PARAM id="master_fx3_Flanger_Flanger_Depth"/>
+  <PARAM id="master_fx3_Flanger_Flanger_Div"/>
+  <PARAM id="master_fx3_Flanger_Flanger_Feedback"/>
+  <PARAM id="master_fx3_Flanger_Flanger_Mix"/>
+  <PARAM id="master_fx3_Flanger_Flanger_On"/>
+  <PARAM id="master_fx3_Flanger_Flanger_Out"/>
+  <PARAM id="master_fx3_Flanger_Flanger_Rate"/>
+  <PARAM id="master_fx3_Flanger_Flanger_Shape"/>
+  <PARAM id="master_fx3_Flanger_Flanger_Sync"/>
+  <PARAM id="master_fx3_Flanger_Flanger_Width"/>
+  <PARAM id="master_fx3_Limit_Lim_TruePeak"/>
+  <PARAM id="master_fx3_Phaser_Phaser_Depth"/>
+  <PARAM id="master_fx3_Phaser_Phaser_Div"/>
+  <PARAM id="master_fx3_Phaser_Phaser_Feedback"/>
+  <PARAM id="master_fx3_Phaser_Phaser_Freq"/>
+  <PARAM id="master_fx3_Phaser_Phaser_Mix"/>
+  <PARAM id="master_fx3_Phaser_Phaser_On"/>
+  <PARAM id="master_fx3_Phaser_Phaser_Out"/>
+  <PARAM id="master_fx3_Phaser_Phaser_Rate"/>
+  <PARAM id="master_fx3_Phaser_Phaser_Shape"/>
+  <PARAM id="master_fx3_Phaser_Phaser_Stages"/>
+  <PARAM id="master_fx3_Phaser_Phaser_Sync"/>
+  <PARAM id="master_fx3_Phaser_Phaser_Width"/>
+  <PARAM id="master_fx3_Reverb_Rev_FilterLive"/>
+  <PARAM id="master_fx3_Reverb_Rev_HighCut"/>
+  <PARAM id="master_fx3_Reverb_Rev_LowCut"/>
+  <PARAM id="master_fx3_Tape_Tape_Auto"/>
+  <PARAM id="master_fx3_Tape_Tape_Bias"/>
+  <PARAM id="master_fx3_Tape_Tape_Drive"/>
+  <PARAM id="master_fx3_Tape_Tape_EQ"/>
+  <PARAM id="master_fx3_Tape_Tape_Hiss"/>
+  <PARAM id="master_fx3_Tape_Tape_Mix"/>
+  <PARAM id="master_fx3_Tape_Tape_OS"/>
+  <PARAM id="master_fx3_Tape_Tape_On"/>
+  <PARAM id="master_fx3_Tape_Tape_Out"/>
+  <PARAM id="master_fx3_Tape_Tape_Sat"/>
+  <PARAM id="master_fx3_Tape_Tape_Speed"/>
+  <PARAM id="master_fx3_Tape_Tape_Type"/>
+  <PARAM id="master_fx3_Tube_Tube_Oversampling"/>
+  <ModTargets mod0="res0_Waveguide_fine" mod1="res1_Waveguide_fine" mod2="src1_Cracks_density"
+              mod3="None" mod4="None" mod5="None" mod6="None" mod7="None" mod8="None"
+              mod9="None" mod10="None" mod11="None"/>
+</Parameters>
