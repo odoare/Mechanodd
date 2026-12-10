@@ -38,6 +38,12 @@ void EffectChain::process (juce::AudioBuffer<float>& buffer)
         slot.process (buffer);
 }
 
+void EffectChain::setTransport (double bpm, double ppqPosition, bool isPlaying)
+{
+    for (auto& slot : slots)
+        slot.setTransport (bpm, ppqPosition, isPlaying);
+}
+
 void EffectChain::addParameters (std::vector<std::unique_ptr<juce::RangedAudioParameter>>& params, const juce::String& chainPrefix)
 {
     for (int i = 0; i < numSlots; ++i)

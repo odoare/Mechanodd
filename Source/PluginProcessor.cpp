@@ -11,6 +11,8 @@
 #include "ResonatorSlot.h"
 #include "Modulation/ParamSource.h"
 #include "EffectFactory.h"
+#include "EffectChain.h"
+#include "EffectSlot.h"
 #include <BinaryData.h>
 #if FXMEFX_HAS_MODULE_PRESETS
  #include <FxmeModulePresets.h>
@@ -20,12 +22,74 @@ namespace
 {
     // The plugin state's format version, a property of the APVTS state's root
     // (so saved in sessions and in the global presets, which are dumps of that
-    // state). A state without it is version 0: everything saved up to 0.3.1
-    // and until this was added. Bump it, and convert in setStateInformation,
+    // state). Bump it, and convert in restoreModTargets / setStateInformation,
     // when a change would make an older state load wrong (a parameter renamed,
     // removed, rescaled, or an effect type moved in EffectFactory::types()).
-    constexpr int stateVersion = 1;
+    //
+    //   0  no property: everything saved up to 0.3.1 (and the development
+    //      builds of 2026-12-09/10 before version 1).
+    //   1  FxmeFX 0.6.1's effects: four float parameters more per effect slot
+    //      (Comp SC High-pass / Low-pass, Rev Low Cut / High Cut).
+    //   2  six effect types more (Chorus ... Tape), and the modulation
+    //      targets saved by parameter ID.
+    //
+    // Why the targets matter: a modulator's target is a choice parameter
+    // whose items are every float parameter in layout order, so its saved
+    // value is an index into that list, and any float parameter added before
+    // the end of the list (an effect's, in any slot) moves every target after
+    // it. From version 2 the targets are also saved by ID (a ModTargets child)
+    // and found again by ID whatever the list has become; an older state's
+    // indices are read against the list of its version, rebuilt as the
+    // current one without the parameters added since.
+    //
+    // So addedInVersion must keep knowing every float parameter added after
+    // version 1: new effect types are covered (every type from Chorus on),
+    // but a float parameter that FxmeFX adds to an existing effect (Delay to
+    // Conv Reverb) must be added to it, under a new version, or version 0
+    // and 1 states would read their targets one place off again.
+    constexpr int stateVersion = 2;
     const juce::Identifier stateVersionId { "stateVersion" };
+    const juce::Identifier modTargetsType { "ModTargets" };
+
+    // The parameters the target list gained at state version `version`.
+    bool addedInVersion (const juce::String& paramId, int version)
+    {
+        if (version == 1)
+            return paramId.endsWith ("_Comp_ScHighPass") || paramId.endsWith ("_Comp_ScLowPass")
+                || paramId.endsWith ("_Rev_LowCut")      || paramId.endsWith ("_Rev_HighCut");
+
+        if (version == 2)
+        {
+            // Every parameter of the effect types appended at version 2, in
+            // every slot (made once, never instantiating an effect).
+            static const juce::StringArray ids = []
+            {
+                constexpr size_t firstNewType = 9;   // Chorus, in EffectFactory::types()
+                juce::StringArray result;
+                const auto& types = EffectFactory::types();
+                for (const auto* chain : { "bus", "master" })
+                    for (int slot = 0; slot < EffectChain::numSlots; ++slot)
+                        for (size_t t = firstNewType; t < types.size(); ++t)
+                        {
+                            EffectTypeInfo::ParameterList params;
+                            types[t].addParameters (params, EffectSlot::perTypePrefix (EffectChain::slotPrefix (chain, slot), types[t].name));
+                            for (auto& p : params)
+                                result.add (p->getParameterID());
+                        }
+                return result;
+            }();
+            return ids.contains (paramId);
+        }
+
+        return false;
+    }
+
+    juce::StringArray modTargetChoices (juce::AudioProcessorValueTreeState& apvts)
+    {
+        if (auto* p = dynamic_cast<juce::AudioParameterChoice*> (apvts.getParameter (ModEngine::targetId (0))))
+            return p->choices;
+        return {};
+    }
 }
 
 //==============================================================================
@@ -70,6 +134,60 @@ MechanOddAudioProcessor::MechanOddAudioProcessor()
         synth.addVoice (new SynthVoice());
 
     apvts.state.setProperty (stateVersionId, stateVersion, nullptr);
+
+    // Global presets are dumps of apvts.state: the targets go in by ID, and a
+    // preset from an older version is converted as a session is.
+    presetManager.onBeforeSave = [this]
+    {
+        writeModTargetIds (apvts.state);
+        apvts.state.setProperty (stateVersionId, stateVersion, nullptr);
+    };
+    presetManager.onAfterLoad = [this]
+    {
+        restoreModTargets (apvts.state, (int) apvts.state.getProperty (stateVersionId, 0));
+        apvts.state.setProperty (stateVersionId, stateVersion, nullptr);
+    };
+}
+
+void MechanOddAudioProcessor::writeModTargetIds (juce::ValueTree& state) const
+{
+    auto& params = const_cast<juce::AudioProcessorValueTreeState&> (apvts);
+    auto node = state.getOrCreateChildWithName (modTargetsType, nullptr);
+    for (int i = 0; i < ModEngine::numModulators; ++i)
+        if (auto* p = dynamic_cast<juce::AudioParameterChoice*> (params.getParameter (ModEngine::targetId (i))))
+            node.setProperty ("mod" + juce::String (i), p->getCurrentChoiceName(), nullptr);
+}
+
+void MechanOddAudioProcessor::restoreModTargets (juce::ValueTree& state, int savedVersion) const
+{
+    const auto current = modTargetChoices (const_cast<juce::AudioProcessorValueTreeState&> (apvts));
+    if (current.isEmpty())
+        return;
+
+    const auto byId = state.getChildWithName (modTargetsType);
+
+    // An older state's list: the current one without what came after it.
+    juce::StringArray old;
+    if (! byId.isValid())
+        for (const auto& id : current)
+        {
+            bool later = false;
+            for (int v = savedVersion + 1; v <= stateVersion && ! later; ++v)
+                later = addedInVersion (id, v);
+            if (! later)
+                old.add (id);
+        }
+
+    for (int i = 0; i < ModEngine::numModulators; ++i)
+    {
+        auto param = state.getChildWithProperty ("id", ModEngine::targetId (i));
+        if (! param.isValid())
+            continue;
+
+        const auto id = byId.isValid() ? byId.getProperty ("mod" + juce::String (i)).toString()
+                                       : old[juce::roundToInt ((double) param.getProperty ("value", 0.0))];
+        param.setProperty ("value", juce::jmax (0, current.indexOf (id)), nullptr);   // not found: None
+    }
 }
 
 void MechanOddAudioProcessor::createEffectPresets()
@@ -411,6 +529,12 @@ void MechanOddAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, ju
         }
 
         modEngine.process (numSamples, bpm, ppq, playing, heldNoteCount > 0);
+
+        // The tempo-synced effects (Delay's time, the modulation effects' LFO).
+        // After checkParameters (below), a slot's active type is the one it
+        // had last block: one block late on a type change, which is harmless.
+        busChain.setTransport (bpm, ppq, playing);
+        masterChain.setTransport (bpm, ppq, playing);
     }
 
     // Pick ping-pong roles: voices read last block's global output (prev); global writes this block (cur).
@@ -605,6 +729,7 @@ void MechanOddAudioProcessor::getStateInformation (juce::MemoryBlock& destData)
 {
     auto state = apvts.copyState();
     state.setProperty (stateVersionId, stateVersion, nullptr);
+    writeModTargetIds (state);
     if (auto xml = state.createXml())
         copyXmlToBinary (*xml, destData);
 }
@@ -616,11 +741,10 @@ void MechanOddAudioProcessor::setStateInformation (const void* data, int sizeInB
         {
             auto state = juce::ValueTree::fromXml (*xml);
 
-            // 0: saved before the version existed. No conversion needed yet:
-            // up to version 1 parameters were only ever added (a missing one
-            // keeps its default).
+            // Parameters were only ever added (a missing one keeps its
+            // default); what moved is the modulation targets' list.
             const int savedVersion = (int) state.getProperty (stateVersionId, 0);
-            juce::ignoreUnused (savedVersion);
+            restoreModTargets (state, savedVersion);
 
             state.setProperty (stateVersionId, stateVersion, nullptr);   // now in the current format
             apvts.replaceState (state);

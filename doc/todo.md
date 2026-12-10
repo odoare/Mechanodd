@@ -24,7 +24,7 @@ effects. Camshaft is the reference for the build and the top bar.
 | 4 | 17 | The standard top bar, splash and icon (done) |
 | 5 | 18 | The improved look-and-feel, JUCE deprecations (done) |
 | 6 | 19 | The latest versions of the embedded FxmeFX effects (done) |
-| 7 | 20 | New FxmeFX effects in the slots |
+| 7 | 20 | New FxmeFX effects in the slots (first batch done) |
 | 8 | 21 | Docs and release |
 
 ## Phase 1: FX-Mechanics standards
@@ -33,25 +33,17 @@ Done (items 15, 16, 24, 17, 18; see [done.md](done.md)).
 
 ## Phase 2: effects
 
-20. **Step 7: new effects in the slots**, a few per commit, always appended at
-    the end of `EffectFactory::typeChoices()`: the slot type parameter stores
-    an index, so existing sessions keep their effects, and new types have
-    their own parameter IDs.
-    - First batch, the ones a synth wants most: Chorus, Flanger, Phaser,
-      Reverb (algorithmic), Crusher, Tape.
-    - Later, if wanted: Freeze (interesting on resonator tails), Gate,
-      DeEsser. NeuralAmp is its own decision (models in the binary,
+20. **Step 7, second batch (optional): more effects in the slots.** The
+    first batch is done (see done.md). Always appended at the end of
+    `EffectFactory::types()`. New types need nothing for the modulation
+    targets (`addedInVersion` takes every type from Chorus on). But a float
+    parameter FxmeFX adds to one of the first nine effects, on a later pin
+    bump, must be listed in `addedInVersion` under a new state version, or
+    0.3.1-era states would read their targets one place off (comment on
+    `stateVersion` in `PluginProcessor.cpp`).
+    - Freeze (interesting on resonator tails), Gate, DeEsser.
+    - NeuralAmp is its own decision (models in the binary,
       `FxmeNeural.cmake`).
-    - (13) **The algorithmic reverb** now exists in FxmeFX
-      (`Source/Reverb`, class `ReverbEffect` on `fxme::Reverb`): it costs
-      nothing to create, unlike the convolution reverb, which is what makes
-      MechanOdd slow to load (each slot in use decodes a 5 s, 96 kHz IR,
-      builds a convolution engine and starts a polling thread). Give the two
-      distinct names in the type list. Keep the convolution reverb: removing
-      it would load old sessions with an empty or wrong slot and lose their
-      automation. If it is ever retired, keep its entry (renamed "Reverb
-      (legacy)") and convert on load, which needs the version attribute of
-      item 19.
 
 21. **Step 8: docs and release.**
     - (5) `doc/architecture.md`: signal flow, classes, parameters, threading,

@@ -24,6 +24,7 @@ public:
     void assignParameters (juce::AudioProcessorValueTreeState& apvts, const juce::String& slotPrefix);
     void checkParameters();
     void process (juce::AudioBuffer<float>& buffer);
+    void setTransport (double bpm, double ppqPosition, bool isPlaying);   // to the active effect
 
     // Completes the deferred setup of the effect the slot is set to (see
     // Effect::ensureLoaded): an IR effect loads its IR the first time its

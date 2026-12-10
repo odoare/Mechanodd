@@ -3,6 +3,54 @@
 Implemented items, newest first. Items that came from [todo.md](todo.md) keep
 their number there.
 
+## 20 (13), first batch. Six new effects in the slots (2026-12-10)
+
+Step 7 of the roadmap.
+
+- **Chorus, Flanger, Phaser, Algo Reverb (FxmeFX's `ReverbEffect`), Crusher,
+  Tape**, appended to `EffectFactory::types()` (slot type indices 10 to 15),
+  with their module presets (`fxmefx_add_module_presets`) and panel sizes from
+  FxmeFX's editors. The registry now says APPEND ONLY, and why.
+- **Names and labels.** The name is in the parameter IDs, so the new reverb is
+  "AlgoReverb" (the convolution reverb's IDs say "Reverb"). A new optional
+  `EffectTypeInfo::label` is what the type box and the host show: "Conv
+  Reverb" and "Algo Reverb". The type is stored as an index, so relabelling
+  breaks nothing. The modulation tab looked the active effect up by its
+  shown name; it now goes through the factory index (as for resonators).
+- **`PrepareArgs`** (from Camshaft): each entry states its `prepare()`
+  arguments. The overload guess passed (rate, channels, block) in that order:
+  StereoDelay got the channel count as its block size (unused, harmless),
+  and the six new effects, `prepare (rate, block, channels)`, would have had
+  the two swapped.
+- **Host tempo to the effects**: `Effect::setTransport`, forwarded by the
+  chains to each slot's active effect every block; the adapter calls the
+  effect's `setTransport` (Chorus, Flanger, Phaser) or `setBPM` (StereoDelay).
+  Fixes the Delay's synced times, which always ran at 120 BPM here.
+- **Modulation targets by ID** (state version 2). A target was only an index
+  into "every float parameter in layout order", and effect parameters sit in
+  the middle of that list: step 1 had already moved every target after the
+  first bus slot's Compressor (FxmeFX's four new float parameters per slot),
+  and these six types would have moved them again. Now:
+  - `writeModTargetIds` saves each target's parameter ID in a `ModTargets`
+    child, in sessions (`getStateInformation`) and global presets
+    (`PresetManager::onBeforeSave`);
+  - `restoreModTargets` sets the indices again from those IDs, or, for an
+    older state, reads its indices against its version's list (the current
+    one without the parameters added since: `addedInVersion`); on session
+    restore and after a preset load (`onAfterLoad`), so the 12 factory
+    presets that use modulation (version 0) are converted too.
+  - Checked before writing it: since 0.3.1, MechanOdd's own parameters and
+    the effect order are unchanged, and FxmeFX added only StereoDelay's mode
+    choices (not floats) before the old pin, then the four floats of step 1.
+  - Not covered: development states saved between the step 1 and step 6
+    commits (2026-12-09/10) carry no version, are read as 0.3.1's, and their
+    targets past the first bus Compressor may land wrong.
+- (13) Both reverbs stay; the convolution one keeps its entry and IDs.
+
+Checked: configure. Not yet: a build, a host (an old session and the factory
+presets with modulation: targets unchanged; each new effect; Delay synced to
+a host tempo other than 120).
+
 ## 19 (6). The latest versions of the slot effects (2026-12-10)
 
 Step 6 of the roadmap. The effects themselves came with step 1 (FxmeFX 0.4.2

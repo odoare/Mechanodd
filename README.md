@@ -133,7 +133,7 @@ Two serial effect chains of four slots each:
 | **Bus** | Applied to the send signal accumulated from all voices and resonators. Its output also re-enters the feedback matrix (column 9), forming a re-entrant effect loop |
 | **Master** | Applied to the final stereo mix, after the bus chain |
 
-Available effects per slot: Delay, Tube saturation, EQ, Octaver, Compressor, Limiter/maximizer, Transient shaper, Cabinet IR, Convolution Reverb.
+Available effects per slot: Delay, Tube saturation, EQ, Octaver, Compressor, Limiter/maximizer, Transient shaper, Cabinet IR, Convolution Reverb (Conv Reverb), Chorus, Flanger, Phaser, algorithmic Reverb (Algo Reverb), Crusher (bit and rate reduction), Tape saturation. The Delay's synced times and the Chorus, Flanger and Phaser's synced rates follow the host's tempo.
 
 Each effect has presets of its own, shown in a preset bar above its panel ("..." opens the browser to save, rename and delete). They are the same presets as the effect's standalone FxmeFX plugin: a preset saved in MechanOdd shows up there and in every slot, and the other way round. They are stored in `FX-Mechanics/Modules/<Effect>/Presets` (under `~/.config` on Linux, `~/Library/Application Support` on macOS, `%APPDATA%` on Windows).
 

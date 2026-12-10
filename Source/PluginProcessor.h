@@ -121,6 +121,15 @@ private:
     std::map<juce::String, std::unique_ptr<fxme::ModulePresetTarget>> effectPresetTargets;
     void createEffectPresets();
 
+    // Modulation targets by parameter ID (see the comment on stateVersion in
+    // the .cpp). Writes each modulator's target ID into `state`'s ModTargets
+    // child, from the parameters.
+    void writeModTargetIds (juce::ValueTree& state) const;
+    // Sets each modulator's target index in `state` (its PARAM values) for
+    // the current target list: from the IDs if `state` has them, else from
+    // the indices of the list as it was at `savedVersion`.
+    void restoreModTargets (juce::ValueTree& state, int savedVersion) const;
+
     PolySynth synth;
 
     // Global (not per-voice) resonators and their matrix role.

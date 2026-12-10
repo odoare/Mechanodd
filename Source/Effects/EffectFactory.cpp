@@ -26,11 +26,24 @@
 #include "CabComponent.h"
 #include "ConvolReverb.h"
 #include "ConvolReverbComponent.h"
+#include "Chorus.h"
+#include "ChorusComponent.h"
+#include "Flanger.h"
+#include "FlangerComponent.h"
+#include "Phaser.h"
+#include "PhaserComponent.h"
+#include "Reverb.h"              // FxmeFX's algorithmic reverb, class ReverbEffect
+#include "ReverbComponent.h"
+#include "Crusher.h"
+#include "CrusherComponent.h"
+#include "Tape.h"
+#include "TapeComponent.h"
 
 namespace
 {
-    // Builds a registry entry for effect class FX with component class FXComponent.
-    template <class FX, class FXComponent>
+    // Builds a registry entry for effect class FX with component class FXComponent,
+    // whose prepare() takes the arguments Args.
+    template <class FX, class FXComponent, PrepareArgs Args>
     EffectTypeInfo makeEntry (const juce::String& name, const juce::String& moduleName, const juce::String& paramTag,
                               int preferredWidth, int preferredHeight)
     {
@@ -38,11 +51,11 @@ namespace
             name,
             moduleName,
             paramTag,
-            []                                       { return std::unique_ptr<Effect> (new EffectAdapter<FX>()); },
+            []                                       { return std::unique_ptr<Effect> (new EffectAdapter<FX, Args>()); },
             [] (EffectTypeInfo::ParameterList& params, const juce::String& prefix) { FX::addParameters (params, prefix); },
             [] (Effect& e, juce::AudioProcessorValueTreeState& apvts, const juce::String& prefix)
             {
-                auto& impl = static_cast<EffectAdapter<FX>&> (e).get();
+                auto& impl = static_cast<EffectAdapter<FX, Args>&> (e).get();
                 return std::unique_ptr<juce::Component> (new FXComponent (impl, apvts, prefix));
             },
             preferredWidth,
@@ -257,17 +270,25 @@ const std::vector<EffectTypeInfo>& EffectFactory::types()
 {
     // Panel sizes: those of FxmeFX's own editors (their kPreferredWidth and
     // kPreferredHeight, less FxmeFX's top bar), clamped to the tab's room.
+    //
+    // APPEND ONLY. A slot's type parameter stores an index in this list, so
+    // inserting, removing or reordering an entry changes the effect of every
+    // saved session and preset. The name is also part of the effect's
+    // parameter IDs (EffectSlot::perTypePrefix): never rename it either; the
+    // label (what the type box shows) may change freely.
+    using P = PrepareArgs;
     static const std::vector<EffectTypeInfo> registry = {
-        makeEntry<StereoDelay,  StereoDelayComponent>  ("Delay",     "StereoDelay", "Del",   600, 340),
-        makeEntry<Tube,         TubeComponent>          ("Tube",      "Tube",        "Tube",  500, 350),
-        makeEntry<Equalizer,    EqualizerComponent>     ("EQ",        "Equalizer",   "EQ",    600, 700),
-        makeEntry<Oct,          OctComponent>           ("Oct",       "Oct",         "Oct",   520, 320),
-        makeEntry<Compressor,   CompressorComponent>    ("Comp",      "Compressor",  "Comp",  600, 300),
-        makeEntry<Limiter,      LimiterComponent>       ("Limit",     "Limiter",     "Lim",   600, 220),
-        makeEntry<Transient,    TransientComponent>     ("Transient", "Transient",   "Trans", 480, 220),
+        makeEntry<StereoDelay,  StereoDelayComponent, P::rateBlock>    ("Delay",     "StereoDelay", "Del",   600, 340),
+        makeEntry<Tube,         TubeComponent,        P::rate>         ("Tube",      "Tube",        "Tube",  500, 350),
+        makeEntry<Equalizer,    EqualizerComponent,   P::rateChannels> ("EQ",        "Equalizer",   "EQ",    600, 700),
+        makeEntry<Oct,          OctComponent,         P::rateChannels> ("Oct",       "Oct",         "Oct",   520, 320),
+        makeEntry<Compressor,   CompressorComponent,  P::rateChannels> ("Comp",      "Compressor",  "Comp",  600, 300),
+        makeEntry<Limiter,      LimiterComponent,     P::rateChannels> ("Limit",     "Limiter",     "Lim",   600, 220),
+        makeEntry<Transient,    TransientComponent,   P::rateChannels> ("Transient", "Transient",   "Trans", 480, 220),
         makeIREntry<CabAdapter,          CabComponent>          ("Cab",    "Cab",          "Cab", 600, 400),
         [] {
             auto e = makeIREntry<ConvolReverbAdapter, ConvolReverbComponent> ("Reverb", "ConvolReverb", "Rev", 530, 460);
+            e.label = "Conv Reverb";   // the name stays "Reverb": it is in the parameter IDs
             // As FxmeFX's own reverb plugin: a module preset keeps the external
             // IR as its file's path (not the audio, which the session embeds
             // but which would make preset files heavy). Loading one puts that
@@ -290,6 +311,18 @@ const std::vector<EffectTypeInfo>& EffectFactory::types()
             };
             return e;
         }(),
+
+        // Added in 0.4 (the slot type indices 10 to 15).
+        makeEntry<Chorus,       ChorusComponent,      P::rateBlockChannels> ("Chorus",     "Chorus",  "Chorus",  560, 420),
+        makeEntry<Flanger,      FlangerComponent,     P::rateBlockChannels> ("Flanger",    "Flanger", "Flanger", 560, 420),
+        makeEntry<Phaser,       PhaserComponent,      P::rateBlockChannels> ("Phaser",     "Phaser",  "Phaser",  620, 420),
+        [] {
+            auto e = makeEntry<ReverbEffect, ReverbComponent, P::rateBlockChannels> ("AlgoReverb", "Reverb", "Verb", 560, 340);
+            e.label = "Algo Reverb";
+            return e;
+        }(),
+        makeEntry<Crusher,      CrusherComponent,     P::rateBlockChannels> ("Crusher",    "Crusher", "Crush",   560, 320),
+        makeEntry<Tape,         TapeComponent,        P::rateBlockChannels> ("Tape",       "Tape",    "Tape",    700, 340),
     };
     return registry;
 }
@@ -299,6 +332,6 @@ juce::StringArray EffectFactory::typeChoices()
     juce::StringArray choices;
     choices.add ("Off");
     for (const auto& info : types())
-        choices.add (info.name);
+        choices.add (info.label.isNotEmpty() ? info.label : info.name);
     return choices;
 }

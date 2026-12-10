@@ -8,6 +8,7 @@
 
 #include "ModulationComponent.h"
 #include "../Resonators/ResonatorFactory.h"
+#include "../Effects/EffectFactory.h"
 #include "../Tooltips.h"
 
 namespace tips = mechanodd::tips::modulation;
@@ -76,9 +77,18 @@ bool ModulationComponent::shouldShowParam (const juce::String& groupLabel,
         if (idx >= 0 && idx < (int) types.size())
             activeName = types[(size_t) idx].name;
     }
+    else if (slotPfx.startsWith ("bus_fx") || slotPfx.startsWith ("master_fx"))
+    {
+        // Effects: "Off" is index 0, then the factory's types, whose shown
+        // label may differ from the name in the parameter IDs ("Conv Reverb"
+        // for "Reverb").
+        const int idx = typeParam->getIndex() - 1;
+        const auto& types = EffectFactory::types();
+        activeName = idx >= 0 && idx < (int) types.size() ? types[(size_t) idx].name : juce::String ("Off");
+    }
     else
     {
-        // Effects and sources: "Off" is index 0, choice names equal type names.
+        // Sources: "Off" is index 0, choice names equal type names.
         activeName = typeParam->getCurrentChoiceName();
     }
 

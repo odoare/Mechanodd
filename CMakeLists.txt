@@ -94,7 +94,8 @@ target_include_directories(MechanOdd PRIVATE ${MECHANODD_INCLUDE_DIRS})
 # fails on all platforms with "'FxmeCommonBinaryData.h' file not found".
 include(${FXMEFX_DIR}/Source/Common/CommonAssets.cmake)
 target_link_libraries(MechanOdd PRIVATE FxmeCommonBinaryData)
-set(FXMEFX_EFFECTS StereoDelay Tube Equalizer Oct VuMeter Compressor Limiter Transient Cab ConvolReverb)
+set(FXMEFX_EFFECTS StereoDelay Tube Equalizer Oct VuMeter Compressor Limiter Transient Cab ConvolReverb
+                   Chorus Flanger Phaser Reverb Crusher Tape)
 set(FXMEFX_ASSETS "")
 foreach(_fx IN LISTS FXMEFX_EFFECTS)
     set(_fxdir ${FXMEFX_DIR}/Source/${_fx})
@@ -123,7 +124,8 @@ list(APPEND FXMEFX_ASSETS ${MECHANODD_ASSETS})
 # with FxmeFX's own plugins. VuMeter is a helper, not a slot effect.
 include(${FXMEFX_DIR}/cmake/FxmeModulePresets.cmake)
 fxmefx_add_module_presets(MechanOdd
-    StereoDelay Tube Equalizer Oct Compressor Limiter Transient Cab ConvolReverb)
+    StereoDelay Tube Equalizer Oct Compressor Limiter Transient Cab ConvolReverb
+    Chorus Flanger Phaser Reverb Crusher Tape)
 
 if(FXMEFX_ASSETS)
     juce_add_binary_data(MechanOddBinaryData SOURCES ${FXMEFX_ASSETS})

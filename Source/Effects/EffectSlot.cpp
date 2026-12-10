@@ -56,6 +56,12 @@ void EffectSlot::process (juce::AudioBuffer<float>& buffer)
         effects[(size_t) (activeType - 1)]->process (buffer);
 }
 
+void EffectSlot::setTransport (double bpm, double ppqPosition, bool isPlaying)
+{
+    if (activeType > 0 && activeType <= (int) effects.size())
+        effects[(size_t) (activeType - 1)]->setTransport (bpm, ppqPosition, isPlaying);
+}
+
 void EffectSlot::addParameters (std::vector<std::unique_ptr<juce::RangedAudioParameter>>& params, const juce::String& slotPrefix)
 {
     params.push_back (std::make_unique<juce::AudioParameterChoice> (

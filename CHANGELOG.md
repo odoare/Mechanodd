@@ -14,6 +14,10 @@ here (`.github/changelog-notes.sh`).
 
 ### Added
 
+- **Six new effects** for the slots, from FxmeFX: Chorus, Flanger, Phaser, an
+  algorithmic reverb (Algo Reverb, light to load, unlike the convolution
+  reverb), Crusher (bit depth and sample-rate reduction) and Tape
+  saturation, each with its factory presets.
 - **CLAP format**, beside VST3, AU and the standalone, in every package and
   in the macOS installer.
 - **A top bar** in place of the bottom bar: the FX-Mechanics logo, the name,
@@ -66,9 +70,19 @@ here (`.github/changelog-notes.sh`).
 - **Settings that do not apply are greyed out**: a modulator's Rate when it
   is synced to the tempo (and its note length when it is not), a resonator's
   Base Hz when it is not global. They follow automation and presets too.
+- The convolution reverb is now listed as "Conv Reverb", beside the new
+  "Algo Reverb". Sessions are not affected.
 - The plugin is built with JUCE 9.
 
 ### Fixed
+
+- **Tempo sync of the effects.** The Delay's synced times ran at 120 BPM
+  whatever the host's tempo; they now follow it, as do the new modulation
+  effects' synced rates.
+- **Modulation targets kept after an update.** A modulator's target was
+  saved as a position in the list of parameters, which moves whenever an
+  effect gains parameters. Targets are now saved by name, and sessions and
+  presets from earlier versions are converted, so they keep their targets.
 
 - **Cab and Reverb played their IR at the wrong speed** in any session not at
   44.1 kHz (at 48 kHz, about 1.5 semitones high and 8 % shorter), until
@@ -86,9 +100,8 @@ here (`.github/changelog-notes.sh`).
 
 ### Known issues
 
-- Tube's oversampling and the Limiter's True Peak mode delay the effect
-  chain by a few samples without reporting it to the host. Both are off by
-  default.
+- Tube's oversampling, the Limiter's True Peak mode and Tape (always) delay
+  the effect chain by a few samples without reporting it to the host.
 
 ### For developers
 
@@ -97,8 +110,13 @@ here (`.github/changelog-notes.sh`).
   a release build).
 - The version comes from the git tag (`cmake/Version.cmake`), and the release
   notes from this file.
-- The plugin state carries a format version (`stateVersion`, 1), in sessions
-  and global presets; a state without it is version 0.
+- The plugin state carries a format version (`stateVersion`, 2), in sessions
+  and global presets; a state without it is version 0. Modulation targets are
+  saved by parameter ID (a `ModTargets` child) as well as by index.
+- Each effect entry states its `prepare()` arguments (`PrepareArgs`), as in
+  Camshaft: the guess by overload had StereoDelay receive the channel count as
+  its block size, and would have swapped the new effects' block size and
+  channel count.
 
 ## [0.3.1] - 2026-08-03
 

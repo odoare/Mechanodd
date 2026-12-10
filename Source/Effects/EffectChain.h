@@ -23,6 +23,8 @@ public:
     void assignParameters (juce::AudioProcessorValueTreeState& apvts, const juce::String& chainPrefix);
     void checkParameters();
     void process (juce::AudioBuffer<float>& buffer);
+    // The host's tempo and position, each block before process() (audio thread).
+    void setTransport (double bpm, double ppqPosition, bool isPlaying);
     void loadActiveEffects();   // see EffectSlot::loadActiveEffect; never on the audio thread
     EffectSlot& getSlot (int slot) { return slots[(size_t) slot]; }
 

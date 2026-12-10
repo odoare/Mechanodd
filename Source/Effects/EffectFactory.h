@@ -18,7 +18,7 @@ struct EffectTypeInfo
 {
     using ParameterList = std::vector<std::unique_ptr<juce::RangedAudioParameter>>;
 
-    juce::String name;          // shown in the slot's type box, and part of the parameter IDs
+    juce::String name;          // part of the parameter IDs: never change it
 
     // The FxmeFX effect's module presets (FxmeFX Source/Common/EffectPresets.h):
     // the module is the effect's class name ("Compressor"), shared with the
@@ -36,6 +36,10 @@ struct EffectTypeInfo
     std::function<std::unique_ptr<juce::Component> (Effect&, juce::AudioProcessorValueTreeState&, const juce::String&)> createComponent;
     int preferredWidth  = 600;
     int preferredHeight = 400;
+
+    // Shown in the slot's type box (and to the host) when not empty, in place
+    // of the name.
+    juce::String label;
 
     // Optional: what the effect keeps in its module presets beyond its
     // parameters (ModulePresetTarget's onWriteExtra / onReadExtra), for one
