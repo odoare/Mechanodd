@@ -25,7 +25,7 @@ effects. Camshaft is the reference for the build and the top bar.
 | 5 | 18 | The improved look-and-feel, JUCE deprecations (done) |
 | 6 | 19 | The latest versions of the embedded FxmeFX effects (done) |
 | 7 | 20 | New FxmeFX effects in the slots (first batch done) |
-| 8 | 21 | Docs and release |
+| 8 | 21 | Docs and release (done; 0.4.0) |
 
 ## Phase 1: FX-Mechanics standards
 
@@ -45,11 +45,11 @@ Done (items 15, 16, 24, 17, 18; see [done.md](done.md)).
     - NeuralAmp is its own decision (models in the binary,
       `FxmeNeural.cmake`).
 
-21. **Step 8: docs and release.**
-    - (5) `doc/architecture.md`: signal flow, classes, parameters, threading,
-      state.
-    - README: the new effects, the new top bar.
-    - CHANGELOG, then the tag.
+## Docs
+
+25. **New screenshots** for the README (`doc/sources.png`, `resonators.png`,
+    `matrix.png`, `effects.png`, `modulators.png`): they show the bottom bar
+    and the old effect panels, from before 0.4.0. Needs the plugin running.
 
 ## Presets
 
@@ -76,6 +76,13 @@ Done (items 15, 16, 24, 17, 18; see [done.md](done.md)).
     `ModalResonator.h` and `FeedbackMatrix.h` are close. Only worth it if
     another plugin will reuse them; it is design work on a shared library,
     not a cleanup.
+
+27. **FxmeFX, not here: its Conv Reverb plugin does not report an external
+    IR under FxmeNet** (`Source/ConvolReverb/PluginProcessor.cpp` registers
+    nothing and never calls `notifyStateChanged()`; its Cab plugin does,
+    through `CabComponent::onExternalLoaded`). A file loaded in the DAW's
+    copy never reaches the server there. MechanOdd covers it itself (item 26,
+    `EmbeddedAudioWatcher`). Low priority, FxmeFX's own todo.
 
 ## Resonators
 

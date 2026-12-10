@@ -23,8 +23,9 @@
 5. [Feedback Matrix: Routing and Gain Encoding](#feedback-matrix-routing-and-gain-encoding)
 6. [Modulation Engine](#modulation-engine)
 7. [Effects](#effects-1)
-8. [Installing](#installing)
-9. [Building](#building)
+8. [Under FxmeNet](#under-fxmenet)
+9. [Installing](#installing)
+10. [Building](#building)
 
 ---
 
@@ -37,7 +38,7 @@ A typical path through the synth:
 1. **Sources** generate raw signals (noise bursts, wavetable oscillators, crackling textures).
 2. **Resonators** shape those signals using models of physical objects: a vibrating string, a struck plate, a drum membrane, a stiff beam.
 3. A **feedback matrix** lets resonators feed back into each other and into the sources, creating coupled systems with complex emergent behaviour.
-4. **Effects** polish the result (reverb, delay, EQ, saturation, cabinet simulation).
+4. **Effects** polish the result (reverb, delay, modulation, EQ, saturation, cabinet simulation).
 5. A **modulation engine** (LFOs + per-voice ADSRs) animates any parameter over time.
 
 The synth is fully polyphonic (up to 8 voices). Each voice runs its own set of sources, per-voice resonators, and a modulation engine. A second tier of **global resonators** receives the summed output of all voices and processes it once per audio block, suitable for room-scale resonances shared across notes.
@@ -530,17 +531,31 @@ Effects are processed in two serial chains. Each chain has four slots; each slot
 
 | Effect | Description |
 |--------|-------------|
-| **Delay** | Stereo delay with independent L/R times, feedback, and wet/dry mix |
-| **Tube** | Soft-clipping saturator modelling tube harmonic distortion |
-| **EQ** | Parametric equaliser (multiple bands, freq/gain/Q) |
-| **Octaver** | Pitch-shifted copies (up/down octave) mixed with the dry signal |
-| **Compressor** | Dynamic range compressor (threshold, ratio, attack, release, makeup) |
-| **Limiter** | Look-ahead brickwall limiter / maximizer (drive, ceiling, release) with a final hard ceiling clamp |
+| **Delay** | Stereo delay with independent L/R times (free or synced to the host tempo), feedback, ping-pong, and wet/dry mix |
+| **Tube** | Soft-clipping saturator modelling tube harmonic distortion, with optional 2x / 4x oversampling |
+| **EQ** | Parametric equaliser (multiple bands, freq/gain/Q), each band on the stereo signal, the mid or the side |
+| **Oct** | Pitch-shifted copies (up/down octave) mixed with the dry signal |
+| **Comp** | Dynamic range compressor (threshold, ratio, attack, release, makeup), with high-pass and low-pass filters on its detector |
+| **Limit** | Look-ahead brickwall limiter / maximizer (drive, ceiling, release), with a True Peak mode |
 | **Transient** | Transient shaper for independent attack and sustain control |
-| **Cabinet** | Impulse-response convolution of a guitar speaker cabinet (19 presets) |
-| **Reverb** | Convolution reverb (6 room/hall impulse responses) |
+| **Cab** | Impulse-response convolution of a guitar speaker cabinet (19 IRs, or a file of your own on each side, stored in the session) |
+| **Conv Reverb** | Convolution reverb (6 room/hall impulse responses, or a file of your own), with low and high cut |
+| **Chorus** | Stereo chorus: two to four modulated delay taps per channel; rate free or synced |
+| **Flanger** | Stereo flanger: one very short modulated delay per channel with bipolar feedback; rate free or synced |
+| **Phaser** | Stereo phaser: 2 to 12 allpass sections per channel swept by one LFO, with bipolar feedback; rate free or synced |
+| **Algo Reverb** | Algorithmic stereo reverb (Freeverb-derived): pre-delay, size, damping, width, low and high cut. Much lighter to load than the convolution reverb |
+| **Crusher** | Bit depth and sample-rate reduction after an old sampler's signal path (drive, bits, rate, jitter, dither, filters) |
+| **Tape** | Tape saturation and colour: magnetic hysteresis between record and playback EQ (speed, EQ standard, tape type, bias, hiss) |
 
 The **Bus** chain processes the resonator/voice send bus; its output is folded into the mix **and** fed back into the matrix (column 9), so the send chain is re-entrant. The **Master** chain processes the final stereo output after the bus is mixed in. Placing a **Limiter** at the end of the Master chain gives a final output ceiling.
+
+---
+
+## Under FxmeNet
+
+MechanOdd is FxmeNet-aware. [FxmeNet](https://github.com/odoare/FxmeNet) runs a plugin's audio on a server of your network while its editor stays in the DAW. Under it, MechanOdd's editor works as in a normal track: the output meter, the matrix's and the resonators' level meters, and the effects' own displays (gain reduction, analysers, the delay's read-outs, the LFO phases, the tape's loop and meters) show what the server plays. Everything you edit reaches the server: the parameters, the presets, and the impulse responses you load into a Cab or Conv Reverb slot.
+
+Both copies must be the same build. The displays are light, apart from an EQ, Crusher or Tape in a slot, whose analysers stream their signal while they run.
 
 ---
 
@@ -610,5 +625,7 @@ On macOS the architectures and deployment target are set in `CMakeLists.txt` bef
 lipo -info build/MechanOdd_artefacts/Release/VST3/MechanOdd.vst3/Contents/MacOS/MechanOdd
 # expected: Architectures in the fat file: ... x86_64 arm64
 ```
+
+How the code is organised (registries, parameter IDs, threads, state and presets) is described in [doc/architecture.md](doc/architecture.md).
 
 The plugin builds as VST3, CLAP, AU (macOS) and Standalone. Plugin binaries are placed in the standard system locations by the JUCE CMake API.

@@ -146,7 +146,57 @@ MechanOddAudioProcessor::MechanOddAudioProcessor()
     {
         restoreModTargets (apvts.state, (int) apvts.state.getProperty (stateVersionId, 0));
         apvts.state.setProperty (stateVersionId, stateVersion, nullptr);
+
+        // FxmeNet: a preset loaded in a mirror goes to the server. Its
+        // parameters would travel by themselves, but not its effects' IRs nor
+        // their module preset names.
+        if (net.isMirror())
+            net.notifyStateChanged();
     };
+
+    registerTelemetry();
+    apvts.state.addListener (&embeddedAudioWatcher);
+}
+
+void MechanOddAudioProcessor::registerTelemetry()
+{
+    // What the editor reads that is not a parameter. In a mirror, the values
+    // received are written back into these same atomics, so the editor reads
+    // them as it does locally.
+    auto& t = net.telemetry();
+    for (int ch = 0; ch < 2; ++ch)
+    {
+        t.addValue ("outLevel" + juce::String (ch), outLevel[(size_t) ch]);   // the output meter
+        t.addValue ("outHold"  + juce::String (ch), outHold [(size_t) ch]);
+    }
+    for (int c = 0; c < FeedbackMatrix::numColumns; ++c)
+        t.addValue ("column" + juce::String (c), columnLevel[(size_t) c]);    // the matrix's and resonators' meters
+
+    // Each effect's own meters and displays, for every effect in every slot
+    // (the panels are bound to these instances). Only the active effect of a
+    // slot ever updates them, so the others cost nothing but their names.
+    const auto& types = EffectFactory::types();
+    for (const auto* chain : { "bus", "master" })
+        for (int slot = 0; slot < EffectChain::numSlots; ++slot)
+            for (size_t ti = 0; ti < types.size(); ++ti)
+                if (types[ti].registerTelemetry)
+                {
+                    auto& effectChain = juce::String (chain) == "bus" ? busChain : masterChain;
+                    types[ti].registerTelemetry (effectChain.getSlot (slot).getEffect ((int) ti), t,
+                                                 EffectSlot::perTypePrefix (EffectChain::slotPrefix (chain, slot), types[ti].name));
+                }
+}
+
+void MechanOddAudioProcessor::EmbeddedAudioWatcher::check (const juce::ValueTree& a, const juce::ValueTree& b)
+{
+    using EA = fxme::EmbeddedAudio;
+    const auto isAudio = [] (const juce::ValueTree& v)
+    {
+        return v.hasType (EA::containerType) || v.hasType (EA::entryType);
+    };
+
+    if (! restoring && owner.net.isMirror() && (isAudio (a) || isAudio (b)))
+        owner.net.notifyStateChanged();
 }
 
 void MechanOddAudioProcessor::writeModTargetIds (juce::ValueTree& state) const
@@ -295,6 +345,7 @@ MechanOddAudioProcessor::~MechanOddAudioProcessor()
 {
     // Before the chains it reads go away.
     effectLoader.stopThread (-1);   // waits for an IR load in progress (a timeout would kill it mid-load)
+    apvts.state.removeListener (&embeddedAudioWatcher);
 }
 
 //==============================================================================
@@ -747,6 +798,9 @@ void MechanOddAudioProcessor::setStateInformation (const void* data, int sizeInB
             restoreModTargets (state, savedVersion);
 
             state.setProperty (stateVersionId, stateVersion, nullptr);   // now in the current format
+
+            // FxmeNet: a state handed over is no edit to report.
+            const juce::ScopedValueSetter<bool> restoring (embeddedAudioWatcher.restoring, true);
             apvts.replaceState (state);
         }
 }

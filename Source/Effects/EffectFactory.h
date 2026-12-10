@@ -12,6 +12,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include <FxmeTools/net/TelemetryRegistry.h>
 #include "Effect.h"
 
 struct EffectTypeInfo
@@ -45,6 +46,13 @@ struct EffectTypeInfo
     // parameters (ModulePresetTarget's onWriteExtra / onReadExtra), for one
     // instance and its target. Set for ConvolReverb (its external IR).
     std::function<void (Effect&, fxme::ModulePresetTarget&)> bindPresetExtras;
+
+    // Under FxmeNet: registers what the effect's panel reads from the effect
+    // besides its parameters (a meter, an analyser, a read-out), as the
+    // effect's own FxmeFX plugin does, the names starting with the prefix of
+    // the effect in its slot. Empty for an effect that shows nothing of the
+    // kind (its IR, for Cab and Conv Reverb, is state).
+    std::function<void (Effect&, fxme::net::TelemetryRegistry&, const juce::String&)> registerTelemetry;
 };
 
 namespace EffectFactory

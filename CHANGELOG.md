@@ -12,7 +12,16 @@ here (`.github/changelog-notes.sh`).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-10
+
 ### Added
+
+- **FxmeNet support.** Under [FxmeNet](https://github.com/odoare/FxmeNet),
+  MechanOdd plays on the server while its editor stays in the DAW and works
+  as usual: the output meter, the matrix's and resonators' meters and the
+  effects' own displays (gain reduction, analysers, delay read-outs, LFO
+  phases, tape) show what the server plays; parameters, presets and the IRs
+  loaded into a Cab or Conv Reverb slot reach the server.
 
 - **Six new effects** for the slots, from FxmeFX: Chorus, Flanger, Phaser, an
   algorithmic reverb (Algo Reverb, light to load, unlike the convolution
@@ -34,7 +43,7 @@ here (`.github/changelog-notes.sh`).
   own, with the same presets as the effect's FxmeFX plugin: a preset saved in
   MechanOdd shows up there, in every slot, and the other way round. They live
   in `FX-Mechanics/Modules/<Effect>/Presets`. Each effect comes with three
-  factory presets. A Reverb preset also remembers its external IR file (by
+  factory presets. A Conv Reverb preset also remembers its external IR file (by
   its path: loading the preset finds it again if it is still there).
 - **Tooltips** on every control, with a "?" switch in the gear's panel to
   turn them off (remembered for the whole machine).
@@ -58,7 +67,7 @@ here (`.github/changelog-notes.sh`).
   there on first run; the old folder is left as it was.
 - **Faster loading.** A plugin instance no longer creates every effect of
   every slot (eight convolution reverbs, each decoding a 5 s IR): an IR is
-  loaded only once a slot is set to Cab or Reverb, and an effect panel is
+  loaded only once a slot is set to Cab or Conv Reverb, and an effect panel is
   made only when shown.
 - **The new look of the FxmeFX effects**: an accent colour per effect family,
   console-style faders, reworked layouts, frequency knobs on a logarithmic
@@ -83,7 +92,6 @@ here (`.github/changelog-notes.sh`).
   saved as a position in the list of parameters, which moves whenever an
   effect gains parameters. Targets are now saved by name, and sessions and
   presets from earlier versions are converted, so they keep their targets.
-
 - **Cab and Reverb played their IR at the wrong speed** in any session not at
   44.1 kHz (at 48 kHz, about 1.5 semitones high and 8 % shorter), until
   another IR was picked. Existing sessions at 48 kHz and above now sound as
@@ -110,6 +118,8 @@ here (`.github/changelog-notes.sh`).
   a release build).
 - The version comes from the git tag (`cmake/Version.cmake`), and the release
   notes from this file.
+- `doc/architecture.md` describes the code: registries, parameter IDs, the
+  per-voice and global tiers, modulation, threads, state and presets.
 - The plugin state carries a format version (`stateVersion`, 2), in sessions
   and global presets; a state without it is version 0. Modulation targets are
   saved by parameter ID (a `ModTargets` child) as well as by index.
@@ -139,7 +149,8 @@ See the [GitHub release](https://github.com/odoare/Mechanodd/releases/tag/v0.1.0
 The releases before this file have their notes on the
 [GitHub releases page](https://github.com/odoare/Mechanodd/releases).
 
-[Unreleased]: https://github.com/odoare/Mechanodd/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/odoare/Mechanodd/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/odoare/Mechanodd/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/odoare/Mechanodd/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/odoare/Mechanodd/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/odoare/Mechanodd/compare/v0.1.0...v0.2.0

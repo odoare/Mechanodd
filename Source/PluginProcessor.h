@@ -18,6 +18,7 @@
 #include "ModEngine.h"
 #include <map>
 #include <utility>
+#include <FxmeTools/net/NetBridge.h>   // FxmeNet (not in the module's umbrella header)
 
 class MechanOddAudioProcessor  : public juce::AudioProcessor
 {
@@ -64,6 +65,9 @@ public:
     /** True the first time it is asked, for this plugin instance: the editor
         shows the splash once per instance, not each time it is reopened. */
     bool takeFirstSplash() noexcept { return ! std::exchange (splashShown, true); }
+
+    /** How FxmeNet finds the bridge in the VST3 plugin. */
+    juce::VST3ClientExtensions* getVST3ClientExtensions() override { return &net; }
 
     // The module presets of one effect in one slot (local presets, shared
     // with FxmeFX's own effect plugins: FX-Mechanics/Modules/<Effect>/Presets),
@@ -188,6 +192,36 @@ private:
 
     ModEngine modEngine;
     int       heldNoteCount { 0 };   // held MIDI notes, drives the global ADSR gate
+
+    //==========================================================================
+    // FxmeNet: the DSP on a LAN server (the "source"), the editor in the DAW
+    // (the "mirror", which never processes). Parameters travel by themselves;
+    // the rest is wired here (doc/architecture.md, "FxmeNet").
+    //
+    // The non-parameter state is the effects' embedded IRs (Cab's, Conv
+    // Reverb's): in a mirror, any change to them is reported, so the server
+    // gets the IR whichever way it came (the effect's panel, a global preset,
+    // a reverb module preset). Not while a state handed over by the host is
+    // being restored (Cab tidies a legacy entry then): the mirror would send
+    // the server back the state it just gave.
+    struct EmbeddedAudioWatcher : public juce::ValueTree::Listener
+    {
+        explicit EmbeddedAudioWatcher (MechanOddAudioProcessor& p) : owner (p) {}
+
+        void valueTreeChildAdded (juce::ValueTree& parent, juce::ValueTree& child) override       { check (parent, child); }
+        void valueTreeChildRemoved (juce::ValueTree& parent, juce::ValueTree& child, int) override { check (parent, child); }
+        void valueTreePropertyChanged (juce::ValueTree& tree, const juce::Identifier&) override    { check (tree, tree); }
+
+        void check (const juce::ValueTree& a, const juce::ValueTree& b);
+
+        MechanOddAudioProcessor& owner;
+        bool restoring = false;   // set by setStateInformation
+    };
+    EmbeddedAudioWatcher embeddedAudioWatcher { *this };
+
+    void registerTelemetry();
+
+    fxme::net::NetBridge net;   // FxmeNet: the LAST member (it holds references to what it registers)
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (MechanOddAudioProcessor)
 };

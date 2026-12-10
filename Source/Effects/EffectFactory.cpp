@@ -41,6 +41,74 @@
 
 namespace
 {
+    //==========================================================================
+    // What each effect's panel reads from it besides its parameters, as the
+    // effect's own plugin registers it for FxmeNet (FxmeFX
+    // Source/<Effect>/PluginProcessor.cpp), under "<slot prefix>_<name>".
+    // Effects with nothing of the kind take the template.
+    template <class FX>
+    void registerEffectTelemetry (FX&, fxme::net::TelemetryRegistry&, const juce::String&) {}
+
+    juce::String telemetryName (const juce::String& prefix, const char* name) { return prefix + "_" + name; }
+
+    void registerEffectTelemetry (StereoDelay& d, fxme::net::TelemetryRegistry& registry, const juce::String& prefix)
+    {
+        registry.addValue (telemetryName (prefix, "bpm"),   d.getDisplayBpm());
+        registry.addValue (telemetryName (prefix, "timeL"), d.getDisplaySeconds (false));
+        registry.addValue (telemetryName (prefix, "timeR"), d.getDisplaySeconds (true));
+        registry.addValue (telemetryName (prefix, "note"),  d.getLastNoteHzValue());
+    }
+
+    void registerEffectTelemetry (Equalizer& e, fxme::net::TelemetryRegistry& registry, const juce::String& prefix)
+    {
+        registry.addTap (telemetryName (prefix, "in"),  e.getInputTap());
+        registry.addTap (telemetryName (prefix, "out"), e.getOutputTap());
+    }
+
+    void registerEffectTelemetry (Compressor& c, fxme::net::TelemetryRegistry& registry, const juce::String& prefix)
+    {
+        registry.addMeter (telemetryName (prefix, "gr"), c.getGrMeter());
+    }
+
+    void registerEffectTelemetry (Limiter& l, fxme::net::TelemetryRegistry& registry, const juce::String& prefix)
+    {
+        registry.addMeter (telemetryName (prefix, "gr"), l.getGrMeter());
+    }
+
+    void registerEffectTelemetry (Transient& t, fxme::net::TelemetryRegistry& registry, const juce::String& prefix)
+    {
+        registry.addMeter (telemetryName (prefix, "gain"), t.getGainMeter());
+    }
+
+    void registerEffectTelemetry (Chorus& c, fxme::net::TelemetryRegistry& registry, const juce::String& prefix)
+    {
+        registry.addValue (telemetryName (prefix, "phase"), c.getDisplayPhase());
+    }
+
+    void registerEffectTelemetry (Flanger& f, fxme::net::TelemetryRegistry& registry, const juce::String& prefix)
+    {
+        registry.addValue (telemetryName (prefix, "phase"), f.getDisplayPhase());
+    }
+
+    void registerEffectTelemetry (Phaser& p, fxme::net::TelemetryRegistry& registry, const juce::String& prefix)
+    {
+        registry.addValue (telemetryName (prefix, "phase"), p.getDisplayPhase());
+    }
+
+    void registerEffectTelemetry (Crusher& c, fxme::net::TelemetryRegistry& registry, const juce::String& prefix)
+    {
+        registry.addTap (telemetryName (prefix, "in"),  c.getInputTap());
+        registry.addTap (telemetryName (prefix, "out"), c.getOutputTap());
+    }
+
+    void registerEffectTelemetry (Tape& t, fxme::net::TelemetryRegistry& registry, const juce::String& prefix)
+    {
+        registry.addMeter (telemetryName (prefix, "in"),    t.getInputMeter());
+        registry.addMeter (telemetryName (prefix, "out"),   t.getOutputMeter());
+        registry.addTap   (telemetryName (prefix, "field"), t.getFieldTap());
+        registry.addTap   (telemetryName (prefix, "mag"),   t.getMagnetisationTap());
+    }
+
     // Builds a registry entry for effect class FX with component class FXComponent,
     // whose prepare() takes the arguments Args.
     template <class FX, class FXComponent, PrepareArgs Args>
@@ -59,7 +127,13 @@ namespace
                 return std::unique_ptr<juce::Component> (new FXComponent (impl, apvts, prefix));
             },
             preferredWidth,
-            preferredHeight
+            preferredHeight,
+            {},   // label
+            {},   // bindPresetExtras
+            [] (Effect& e, fxme::net::TelemetryRegistry& registry, const juce::String& prefix)
+            {
+                registerEffectTelemetry (static_cast<EffectAdapter<FX, Args>&> (e).get(), registry, prefix);
+            }
         };
     }
 

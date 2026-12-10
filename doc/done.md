@@ -3,6 +3,52 @@
 Implemented items, newest first. Items that came from [todo.md](todo.md) keep
 their number there.
 
+## 26. FxmeNet support (2026-12-10)
+
+For 0.4.0, at the user's request, after the roadmap (FxMechanicsSuperSkill's
+`fxmenet-aware.md`; Camshaft's `aced17d` as the model, much smaller here).
+
+- `fxme::net::NetBridge net` as the processor's last member,
+  `getVST3ClientExtensions()`.
+- Editor survey: outside the APVTS it reads the output meter's atomics, the
+  column levels, and the effect panels' own displays (bound to the
+  processor's effects); it triggers nothing, so there are no events.
+- Telemetry (`registerTelemetry`): `outLevel0/1`, `outHold0/1`, `column0..8`
+  as `addValue`; each effect's own registrations in every slot through
+  `EffectTypeInfo::registerTelemetry` (Delay read-outs, EQ taps, Comp /
+  Limit gr, Transient gain, Chorus / Flanger / Phaser phase, Crusher taps,
+  Tape meters and taps; Tube, Oct, Cab and the two reverbs show nothing of
+  the kind).
+- State: `EmbeddedAudioWatcher` reports, in a mirror, any change to the
+  embedded IRs (one mechanism for the Cab and Conv Reverb panels, global
+  presets and reverb module presets: FxmeFX's own Conv Reverb plugin does not
+  report its IR, a gap there), silenced during `setStateInformation`. A
+  global preset load in a mirror is reported (`onAfterLoad`).
+- README "Under FxmeNet", CHANGELOG (0.4.0, Added), architecture.md.
+
+Checked: configure. Not yet: a build, `FxmeNetLoopback`, a DAW with
+FxmeNet.
+
+## 21 (5). Docs and release 0.4.0 (2026-12-10)
+
+Step 8, the last of the roadmap.
+
+- (5) `doc/architecture.md`: dependencies and build, code layout, the
+  registries and parameter IDs (append only, names never renamed, labels),
+  the per-voice and global tiers, modulation (global atomics, per-voice
+  shadows, the target list), threads (audio, message, `EffectLoader`), state
+  and presets (state version, `ModTargets`, module presets, embedded audio),
+  editor. Linked from the README's Building section and from the changelog.
+- README: the effect table (15 effects, the shown names, the new options),
+  the concept list.
+- CHANGELOG: `[Unreleased]` is now `[0.4.0] - 2026-12-10`, with an empty
+  `[Unreleased]` above it and the comparison links; "Reverb" where the
+  convolution reverb is meant became "Conv Reverb". The notes script
+  extracts the section.
+- Not done: new screenshots (todo 25).
+
+Next: the tag, `v0.4.0`, once this is committed and pushed.
+
 ## 20 (13), first batch. Six new effects in the slots (2026-12-10)
 
 Step 7 of the roadmap.
