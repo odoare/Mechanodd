@@ -67,6 +67,10 @@ here (`.github/changelog-notes.sh`).
   `/Library/Application Support/FX-Mechanics/MechanOdd`. The repository had
   none.
 
+- **The about box shows MechanOdd's artwork** (it was a blank placeholder),
+  and opens for 1.5 s instead of 3 s the first time the plugin window opens.
+  Clicking the top bar's logo still shows it until clicked.
+
 ### Changed
 
 - **User presets move** to `FX-Mechanics/MechanOdd/Presets` (under
@@ -157,7 +161,8 @@ See the [GitHub release](https://github.com/odoare/Mechanodd/releases/tag/v0.1.0
 The releases before this file have their notes on the
 [GitHub releases page](https://github.com/odoare/Mechanodd/releases).
 
-[Unreleased]: https://github.com/odoare/Mechanodd/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/odoare/Mechanodd/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/odoare/Mechanodd/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/odoare/Mechanodd/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/odoare/Mechanodd/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/odoare/Mechanodd/compare/v0.2.0...v0.3.0

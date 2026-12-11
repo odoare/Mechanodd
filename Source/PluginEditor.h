@@ -101,7 +101,7 @@ private:
     // entry) in a hosted window. Exactly one, declared after the children.
     fxme::TextEntryFocusFixer textEntryFixer { *this };
 
-    // The about box: 3 s once per plugin instance, and until clicked from the
+    // The about box: 1.5 s once per plugin instance, and until clicked from the
     // top bar's logo or icon. The last child, so it covers everything.
     fxme::SplashOverlay splash;
 

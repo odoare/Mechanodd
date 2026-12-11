@@ -136,13 +136,13 @@ MechanOddAudioProcessorEditor::MechanOddAudioProcessorEditor (MechanOddAudioProc
     setSize (1280, 654);
 
     // ---- Splash, last -------------------------------------------------------------
-    splash.setImage (assetImage ("splash_png"));
+    splash.setImage (assetImage ("splash_jpg"));
     splash.setLink ("fx-mechanics.com", juce::URL ("https://fx-mechanics.com"), assetImage ("logo686_png"));
     splash.setLinkColour (MechanOddTheme::modulation);
     addChildComponent (splash);
     splash.setBounds (getLocalBounds());
     if (audioProcessor.takeFirstSplash())
-        splash.show (3000);
+        splash.show (1500);   // 1.5 s, once per plugin instance
 }
 
 MechanOddAudioProcessorEditor::~MechanOddAudioProcessorEditor()

@@ -3,6 +3,12 @@
 Implemented items, newest first. Items that came from [todo.md](todo.md) keep
 their number there.
 
+## The splash art, 0.4.1 (2026-12-11)
+
+`Source/Assets/splash.jpg` (1344 x 756, the user's) replaces the blank
+placeholder `splash.png` (item 17); the editor loads `splash_jpg`. Shown
+1.5 s on the first opening per instance instead of 3 s.
+
 ## 26. FxmeNet support (2026-12-10)
 
 For 0.4.0, at the user's request, after the roadmap (FxMechanicsSuperSkill's

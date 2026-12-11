@@ -638,3 +638,5 @@ The plugin builds as VST3, CLAP, AU (macOS) and Standalone. Plugin binaries are 
 AGPL-3.0-or-later, or commercial terms from the author for holders of a commercial JUCE licence. See [LICENSE.md](LICENSE.md) for the details and the licences of the components built into the plugin (JUCE, FxmeTools, FxmeFX, WDL, the CLAP extensions); the full AGPLv3 text is in [LICENSE](LICENSE).
 
 Copyright (c) 2026 Olivier Doaré.
+
+![MechanOdd](Source/Assets/splash.jpg)

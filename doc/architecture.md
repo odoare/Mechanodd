@@ -204,7 +204,7 @@ editor and never processes. Parameters travel by themselves. The rest:
 - `fxme::TopBar`: logo, name, tagline, icon, global preset bar with its
   browser, gear (`GlobalPanel` in a callout: voices, portamento, "?"), info
   button, version, link. The logo or icon shows the `fxme::SplashOverlay`
-  (also 3 s on the first opening per instance).
+  (also 1.5 s on the first opening per instance).
 - Five tabs (Sources, Resonators, Matrix, Effects, Modulation); the output
   fader and `OutputMeter` sit over the right end of the tab row.
 - Each component owns its `fxme::FxmeLookAndFeel`; `MechanOddTheme::applyAccent`
