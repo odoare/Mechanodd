@@ -12,7 +12,16 @@ here (`.github/changelog-notes.sh`).
 
 ## [Unreleased]
 
-## [0.4.0] - 2026-12-10
+## [0.4.1] - 2026-12-11
+
+### Fixed
+
+- The Linux build (the plugin and the standalone) is made on Ubuntu 24.04
+  again: built on GitHub's newest Ubuntu, it asked for glibc 2.43 and did
+  not load on older systems. It now runs with glibc 2.39 or later
+  (Ubuntu 24.04, Debian 13 and later).
+
+## [0.4.0] - 2026-12-11
 
 ### Added
 
