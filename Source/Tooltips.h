@@ -26,7 +26,7 @@ namespace bar
     inline constexpr auto output = "Output: the final level, after the master effects. "
                                    "Right-click to type a value.";
     inline constexpr auto meter  = "Output level, left over right: peak, held peak, red over 0 dBFS.";
-    inline constexpr auto global = "Global settings: voices and portamento. "
+    inline constexpr auto global = "Global settings: voices, portamento and the GUI size. "
                                    "Its \"?\" turns these tips on and off.";
 }
 
@@ -39,6 +39,7 @@ namespace global
     inline constexpr auto portamento = "Portamento: glide time from one note's pitch to the next, "
                                        "0 for none.";
     inline constexpr auto tooltips   = "Hover help on the controls: on or off (for every instance).";
+    inline constexpr auto guiScale   = "The size of the window and everything in it, from 50 to 200 % (for every instance).";
 }
 
 //==============================================================================

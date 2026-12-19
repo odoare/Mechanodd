@@ -600,6 +600,11 @@ Unzip and copy `MechanOdd.vst3` into your VST3 folder (`~/.vst3` on Linux, `C:\P
 
 ## Building
 
+On Linux, `make` builds the plugins (Release, in `build/`) and `make install`
+copies them in: VST3 to `~/.vst3`, CLAP to `~/.clap`, the standalone app to `~/bin`. `make uninstall`
+removes them. The rest of this section is the plain CMake build that the
+Makefile wraps.
+
 Prerequisites: CMake ≥ 3.22, a C++17 compiler, git. The dependencies (JUCE 9, [FxmeTools](https://github.com/odoare/FxmeTools) and [FxmeFX](https://github.com/odoare/FxmeFX)) are pinned in `cmake/Dependencies.cmake`. There are no submodules: CMake uses a sibling clone (`../JUCE`, `../FxmeTools`, `../FxmeFX`) when there is one, and otherwise downloads the pinned commit. The configure step prints which one it took for each.
 
 ```bash

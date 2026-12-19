@@ -45,15 +45,15 @@ namespace
         "(module, then parameter).\n"
         "\n"
         "Top bar: the presets (\"...\" opens the browser to save, rename and "
-        "delete), and the gear for the voices, the portamento and the \"?\" that "
-        "turns these hover tips on and off. The output level and meter are at the "
+        "delete), and the gear for the voices, the portamento, the GUI size (for "
+        "every instance) and the \"?\" that turns these hover tips on and off. The output level and meter are at the "
         "right end of the tab row, on every tab.\n"
         "\n"
         "Right-click a knob to type a value.";
 }
 
 MechanOddAudioProcessorEditor::MechanOddAudioProcessorEditor (MechanOddAudioProcessor& p)
-    : AudioProcessorEditor (&p),
+    : fxme::ScalableEditor (p, mechanodd::appProperties()),
       audioProcessor (p),
       outputSlider (p.apvts, MechanOddAudioProcessor::outputVolumeId, "Output", MechanOddTheme::modulation)
 {

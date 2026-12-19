@@ -10,7 +10,7 @@ build/
 /CMakeCache.txt
 /cmake_install.cmake
 /CTestTestfile.cmake
-/Makefile
+# (no /Makefile here: the top-level Makefile is the repository's own)
 
 # Projucer-generated build trees
 Builds/

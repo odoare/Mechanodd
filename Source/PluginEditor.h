@@ -30,7 +30,7 @@ public:
     void paint (juce::Graphics& g) override { MechanOddTheme::paintBackground (g, getLocalBounds().toFloat()); }
 };
 
-class MechanOddAudioProcessorEditor  : public juce::AudioProcessorEditor
+class MechanOddAudioProcessorEditor  : public fxme::ScalableEditor   // the GUI size of the gear's panel
 {
 public:
     MechanOddAudioProcessorEditor (MechanOddAudioProcessor&);

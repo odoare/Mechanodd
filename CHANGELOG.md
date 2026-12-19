@@ -12,6 +12,17 @@ here (`.github/changelog-notes.sh`).
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-19
+
+### Added
+
+- **GUI size.** In the gear's settings, 50 to 200 % in steps of 10: the
+  whole window and everything in it. Saved for every instance; open windows
+  follow at once.
+- **Makefile** (Linux). `make` builds the plugins in Release; `make install`
+  also copies them in: VST3 to `~/.vst3`, CLAP to `~/.clap`, the standalone
+  app to `~/bin`. `make uninstall` removes them.
+
 ## [0.4.1] - 2026-12-11
 
 ### Fixed
@@ -170,7 +181,8 @@ See the [GitHub release](https://github.com/odoare/Mechanodd/releases/tag/v0.1.0
 The releases before this file have their notes on the
 [GitHub releases page](https://github.com/odoare/Mechanodd/releases).
 
-[Unreleased]: https://github.com/odoare/Mechanodd/compare/v0.4.1...HEAD
+[Unreleased]: https://github.com/odoare/Mechanodd/compare/v0.4.2...HEAD
+[0.4.2]: https://github.com/odoare/Mechanodd/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/odoare/Mechanodd/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/odoare/Mechanodd/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/odoare/Mechanodd/compare/v0.3.0...v0.3.1
